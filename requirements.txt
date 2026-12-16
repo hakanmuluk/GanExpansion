@@ -4,8 +4,6 @@ h5py==3.14.0
 mujoco==3.11.0
 gymnasium==1.4.0
 PyOpenGL==3.1.10
-dm-control==1.0.44
-ogbench==1.2.2
 glfw==2.11.0
 dm-env==1.6
 pygame
@@ -14,3 +12,11 @@ shapely
 matplotlib
 scipy
 imageio
+absl-py
+dm-tree
+etils[epath]
+lxml
+protobuf
+pyparsing
+requests
+tqdm

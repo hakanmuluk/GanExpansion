@@ -20,7 +20,7 @@ Each row uses 256 distinct held-out resets and one fixed Gaussian draw per reset
 
 ## Set up and download assets
 
-Use Linux with an NVIDIA GPU, headless EGL, and Python 3.13. The reported runs used PyTorch 2.14.1 with CUDA 13.0 and the simulator versions in `requirements.txt`. Start with CUDA PyTorch, its matching torchvision build, and the `uv` installer. Colab already provides `uv`. In the prepared environment, `python -c 'import torch, torchvision; print(torch.cuda.is_available())'` should print `True`.
+Use Linux with an NVIDIA GPU, headless EGL, and Python 3.13. The reported runs used PyTorch 2.14.1 with CUDA 13.0 and the simulator versions pinned below. Start with CUDA PyTorch, its matching torchvision build, and the `uv` installer. Colab already provides `uv`. In the prepared environment, `python -c 'import torch, torchvision; print(torch.cuda.is_available())'` should print `True`.
 
 ```bash
 git clone https://github.com/hakanmuluk/GanExpansion.git
@@ -28,6 +28,7 @@ cd GanExpansion
 uv venv --system-site-packages --python python3 .venv
 source .venv/bin/activate
 uv pip install -r requirements.txt
+uv pip install --no-deps 'dm-control==1.0.44' 'ogbench==1.2.2'
 uv pip install --no-deps 'stable-worldmodel @ git+https://github.com/galilai-group/stable-worldmodel.git@21446f1ede6d5284e981bd7b47f432b994e6d812'
 uv pip install -e . --no-deps
 export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl
