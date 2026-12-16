@@ -267,6 +267,21 @@ def normalize_pushbox(root, raw, out):
     return report
 
 
+def resume_pushbox(recipe, out):
+    root, raw = out / ".recipe", out / ".rendered"
+    status = json.loads((raw / "REPLAY_STATUS.json").read_text())
+    if not status.get("complete") or status.get("demonstrations") != {"pushbox": 1822}:
+        raise ValueError("PushBox can resume export once all 480 scenes were rendered")
+    with tarfile.open(recipe) as archive:
+        expected = archive.extractfile("historical_manifest.json").read()
+    if expected != (root / "historical_manifest.json").read_bytes():
+        raise ValueError("The completed replay was built with a different recipe")
+    report = normalize_pushbox(root, raw, out)
+    if not report["full"]:
+        raise ValueError(f"Expected 1,822 PushBox training episodes, found {report['episodes']}")
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task", choices=TASKS, required=True)
@@ -275,14 +290,25 @@ def main():
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--limit", type=int, help="Render a prefix of shards for a small smoke test")
     parser.add_argument("--require-original-rgb", action="store_true", help="Fail when a released RGB fingerprint differs")
+    parser.add_argument("--resume", action="store_true", help="Retry export after a completed PushBox render")
     args = parser.parse_args()
     if args.workers < 1 or (args.limit is not None and args.limit < 1):
         parser.error("--workers and --limit must be positive")
     if args.require_original_rgb and args.task == "base":
         parser.error("Full historical RGB fingerprints are unavailable for base demonstrations")
     recipe = args.recipe or Path("recipes") / f"{args.task}-replay.tar.gz"
-    args.out.mkdir(parents=True, exist_ok=False)
     root = args.out / ".recipe"
+    if args.resume:
+        if args.task != "pushbox" or args.limit is not None:
+            parser.error("--resume applies to a completed full PushBox render")
+        report = resume_pushbox(recipe, args.out)
+        if args.require_original_rgb and report["episodes"] != report["historical_rgb_fingerprint_matches"]:
+            raise SystemExit("PushBox RGB fingerprints differ from the archived training run")
+        shutil.rmtree(args.out / ".replay_source")
+        shutil.rmtree(args.out / ".rendered")
+        shutil.rmtree(root)
+        return
+    args.out.mkdir(parents=True, exist_ok=False)
     root.mkdir()
     extract(recipe, root)
     if args.task == "base":
