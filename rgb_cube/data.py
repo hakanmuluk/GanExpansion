@@ -217,12 +217,14 @@ def pushbox_replay(root, out, workers, limit):
                  source/"pushbox", raw, updates, scene) for scene in scenes]
         with ProcessPoolExecutor(max_workers=workers, mp_context=get_context("spawn")) as pool:
             write_json(out / "SMOKE_REPORT.json", list(pool.map(render, jobs)))
-    normalize_pushbox(root, raw, out, strict=False)
+    report = normalize_pushbox(root, raw, out)
+    if limit is None and not report["full"]:
+        raise ValueError(f"Expected the complete PushBox corpus; found {report['episodes']} episodes")
     shutil.rmtree(source)
     shutil.rmtree(raw)
 
 
-def normalize_pushbox(root, raw, out, strict=False):
+def normalize_pushbox(root, raw, out):
     import h5py
     from visual_data_consolidation.build import episode_content
 
@@ -232,6 +234,8 @@ def normalize_pushbox(root, raw, out, strict=False):
         examples[episode["shard"]].append(episode)
     rows = []
     for item in historical["shards"]:
+        if item["shard"] not in examples:
+            continue
         source = raw / "data/pushbox/train" / item["source_file"]
         if not source.is_file():
             continue
@@ -260,8 +264,7 @@ def normalize_pushbox(root, raw, out, strict=False):
     historical.update(episodes=rows, shards=[row for row in historical["shards"] if row["shard"] in names],
                       training_partitions={"teacher": len(rows)}, replay=report)
     write_json(out / "MANIFEST.json", historical)
-    if strict and report["historical_rgb_fingerprint_matches"] != len(rows):
-        raise SystemExit("PushBox RGB fingerprints differ from the archived training run")
+    return report
 
 
 def main():
