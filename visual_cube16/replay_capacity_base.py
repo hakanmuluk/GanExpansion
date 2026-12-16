@@ -46,7 +46,11 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=12)
     args = parser.parse_args()
-    assert os.environ.get("MUJOCO_GL") == "egl" and Path(os.environ["__EGL_VENDOR_LIBRARY_FILENAMES"]).is_file()
+    if os.environ.get("MUJOCO_GL") != "egl":
+        parser.error("Use MUJOCO_GL=egl on the NVIDIA worker")
+    vendor = os.environ.get("__EGL_VENDOR_LIBRARY_FILENAMES")
+    if vendor and not all(Path(name).is_file() for name in vendor.split(":")):
+        parser.error("__EGL_VENDOR_LIBRARY_FILENAMES contains a missing file")
     metadata = sorted((args.source / "metadata/base/train").glob("*.json"))
     assert len(metadata) == FILES
     args.output.mkdir(exist_ok=True)
