@@ -3,6 +3,7 @@ import argparse
 import importlib
 import json
 import multiprocessing as mp
+from multiprocessing.util import Finalize
 import os
 from pathlib import Path
 
@@ -44,6 +45,20 @@ def initialize(options):
         from visual_object_skills.env import ObjectEnv
         env = ObjectEnv(a.task, 256)
     STATE = a, env, Cameras(env, 256, single_sample=True)
+    Finalize(None, close_state, exitpriority=10)
+
+
+def close_state():
+    from cube.cube_gan.env import close_env
+
+    global STATE
+    if STATE is not None:
+        _, env, camera = STATE
+        STATE = None
+        try:
+            camera.close()
+        finally:
+            close_env(env)
 
 
 class PairedCamera:
@@ -181,10 +196,15 @@ def main():
     jobs = list(enumerate(case["reset_seeds"][:args.limit]))
     if args.workers == 1:
         initialize(options)
-        rows = list(map(run, jobs))
+        try:
+            rows = list(map(run, jobs))
+        finally:
+            close_state()
     else:
         with mp.get_context("spawn").Pool(args.workers, initializer=initialize, initargs=(options,)) as pool:
             rows = list(pool.imap(run, jobs))
+            pool.close()
+            pool.join()
     assert [row["reset_seed"] for row in rows] == case["reset_seeds"][:args.limit]
     count = sum(bool(row["success"]) for row in rows)
     result = dict(task=args.task, successes=count, trials=len(rows), success_rate=count / len(rows),
