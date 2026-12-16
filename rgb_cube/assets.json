@@ -1,0 +1,71 @@
+{
+  "download_root": "https://github.com/hakanmuluk/GanExpansion/releases/download/v2.0.0-rgb-cube",
+  "assets": [
+    {
+      "name": "base.pt",
+      "group": "models",
+      "bytes": 20773649,
+      "sha256": "43f1911510a2e4e34a508723f511b0979b9210f51212709b1aa457147594614c"
+    },
+    {
+      "name": "waypoint.pt",
+      "group": "models",
+      "bytes": 26318255,
+      "sha256": "abcf9466b8eda46e2cc10ae143aeff1f0050ceb760f8158f28d67089fdf17fc1"
+    },
+    {
+      "name": "keepout.pt",
+      "group": "models",
+      "bytes": 27327983,
+      "sha256": "76c73b88d9b99e1e6fd13e3bf87ec1db1fce58c8e3e6bb261575af569b08051b"
+    },
+    {
+      "name": "tshape.pt",
+      "group": "models",
+      "bytes": 27328047,
+      "sha256": "3179d05fc6286bfceebba1b9c1dd2a2f61a9dba673e1caaf1ac450acfe9f119b"
+    },
+    {
+      "name": "pushbox.pt",
+      "group": "models",
+      "bytes": 27328175,
+      "sha256": "4b0923255b589c074160158ade0feaf514168705d71925414253c2e5eb2feda8"
+    },
+    {
+      "name": "tshape_15k.pt",
+      "group": "models",
+      "bytes": 27327983,
+      "sha256": "1a920497aacbff1d43e7ecb1169d19e0d0c515af9798a264813134ca93b1ff5a"
+    },
+    {
+      "name": "base-replay.tar.gz",
+      "group": "recipes",
+      "bytes": 7977622,
+      "sha256": "ecefe9fa61b7797a1fb41bfea6e38f980a076dd379db74d4a255892bc96d5d77"
+    },
+    {
+      "name": "waypoint-replay.tar.gz",
+      "group": "recipes",
+      "bytes": 1771089,
+      "sha256": "729c61af390fa42557d56be5ea80cc89b35b55aa845d7a26882fea053e4f0e5f"
+    },
+    {
+      "name": "keepout-replay.tar.gz",
+      "group": "recipes",
+      "bytes": 6052844,
+      "sha256": "f77183879cec47f70d4c0c2d5242e4a2e20822886efc75bf1535c3dad5144eaf"
+    },
+    {
+      "name": "tshape-replay.tar.gz",
+      "group": "recipes",
+      "bytes": 57782561,
+      "sha256": "715888b5b5ea332f321070e2dea5a75462e41825895f61a20423db6f18aeca3e"
+    },
+    {
+      "name": "pushbox-replay.tar.gz",
+      "group": "recipes",
+      "bytes": 22658199,
+      "sha256": "758b31e07267f91bd5a36020b2f965af938c3f9fbf0dc3b1c022baac55cdb31a"
+    }
+  ]
+}

@@ -1,18 +1,16 @@
-# Install a suitable PyTorch build first. Setup never replaces it.
-numpy>=1.24
-scipy>=1.10
-gymnasium
-matplotlib>=3.7
-Pillow>=9
-imageio
-imageio-ffmpeg
-pytest>=7
+# Linux NVIDIA research environment. Install CUDA PyTorch and the pinned simulator per README first.
+numpy==2.4.6
+h5py==3.14.0
+mujoco==3.11.0
+gymnasium==1.4.0
+PyOpenGL==3.1.10
+dm-control==1.0.44
+ogbench==1.2.2
+glfw==2.11.0
+dm-env==1.6
 pygame
 pymunk
 shapely
-tabulate
-einops
-tqdm
-typer
-rich
-hydra-core
+matplotlib
+scipy
+imageio

@@ -5,8 +5,7 @@ https://github.com/galilai-group/stable-worldmodel
 Pinned source: 21446f1ede6d5284e981bd7b47f432b994e6d812
 License: MIT. The upstream license is retained in
 third_party/stable-worldmodel.LICENSE.
-The TwoRoom transition replica follows this upstream environment's collision
-convention. Native Cube execution uses its OGBench Cube wrapper.
+Native Cube execution uses its OGBench Cube wrapper.
 
 OGBench:
 https://github.com/seohongpark/ogbench
