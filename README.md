@@ -1,6 +1,8 @@
-# GanExpansion · RGB Cube
+# GanExpansion · RGB Cube and TwoRoom
 
 A BicycleGAN policy for simulated Cube manipulation, with independently trained adapters for four new skills. This release includes the frozen RGB base, the evaluated adapters, and replay recipes for generating the training observations locally. Researchers can reuse the same base and episode controls to compare different domain-expansion methods.
+
+The [TwoRoom benchmark](#tworoom) uses the same policy architecture and training recipe for visual navigation, with its own base and two adapters.
 
 ## Model and tasks
 
@@ -94,3 +96,84 @@ python -m rgb_cube.benchmark evaluate --task keepout \
 Implement `build(*, task, base, checkpoint, device, base_z, skill_z)` in a module importable from the checkout. The factory is called once per episode. Return an object with `predict(base_rgb, own_rgb)` that takes two uint8 camera arrays and returns a finite float array of shape `[16, 5]`. The evaluator supplies the native task cues and checks success externally. It supplies no simulator state to the policy. The base and skill checkpoint paths point to the files you specify.
 
 To call the frozen base directly in your implementation, use `base, metadata = visual_latent16.models.load_base("models/base.pt", device)`. The `vision` module consumes `[batch, observed_time, 2, 3, 256, 256]` RGB and returns visual features and the next recurrent state. Its `generator` consumes the 128-dimensional feature and a 16-dimensional latent code. Use `visual_latent16.policy.Agent` if you want the released spatial wrappers and gripper conversion.
+
+## TwoRoom
+
+The agent navigates two rooms connected by two doorways in stable-worldmodel. It sees the agent and goal in an overhead RGB frame, which fills both 256 × 256 camera slots. The unchanged Cube model predicts a `16 × 5` action chunk. TwoRoom executes the horizontal and vertical movement entries and uses fixed training targets `(0, 0, -1)` for the remaining entries. It re-observes every eight actions. Keepout adds a red region that the agent's body must avoid. Waypoint adds a green region that the agent must enter before reaching the goal. The skill cue goes into the marked RGB stream. Both adapters use the same frozen TwoRoom base, the original Cube loss recipe, and their own learned 16-dimensional latent codes.
+
+| Task | Training demonstrations | Updates | LoRA rank | Confirmation success | Same room | Different rooms | Frozen base on skill cases |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Base navigation | 8,192 | 5,000 | — | 256/256 (100%) | 128/128 | 128/128 | — |
+| Keepout | 16,384 | 16,500 | 64 | 196/256 (76.6%) | 98/128 | 98/128 | 104/256 (40.6%) |
+| Waypoint | 8,192 | 7,500 | 64 | 181/256 (70.7%) | 100/128 | 81/128 | 25/256 (9.8%) |
+
+Each panel has 256 distinct held-out scenes per task, half with the start and goal in different rooms. A case uses one seeded Gaussian draw and one rollout. The original panel scored 256/256 for the base, 196/256 for Keepout, and 184/256 for Waypoint. The stricter metric also requires zero wall or border contacts. On the confirmation panel it scored 213/256, 169/256, and 155/256 respectively. The base comparison sees the unmarked views and uses the same cases as the adapter.
+
+### Download and run the TwoRoom checkpoints
+
+Use the [Python and CUDA setup above](#set-up-and-download-assets) through `uv pip install -e . --no-deps`, including the pinned stable-worldmodel revision. TwoRoom uses SDL in headless mode. Its checkpoints, the Waypoint demonstration teacher, and both frozen test panels are in the [TwoRoom release](https://github.com/hakanmuluk/GanExpansion/releases/tag/v2.1.0-rgb-tworoom). The downloader verifies each file by SHA-256.
+
+```bash
+export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m tworoom_rgb.fetch all
+
+base=models/tworoom/base.pt
+cases=cases/tworoom-256-confirmation.json
+python -m tworoom_rgb.benchmark --task base --protocol "$cases" \
+  --split heldout --base "$base" --out runs/tworoom/confirmation/base.json
+for skill in keepout waypoint; do
+  python -m tworoom_rgb.benchmark --task "$skill" --protocol "$cases" \
+    --split heldout --base "$base" --checkpoint "models/tworoom/$skill.pt" \
+    --out "runs/tworoom/confirmation/$skill.json"
+  python -m tworoom_rgb.benchmark --task "$skill" --protocol "$cases" \
+    --split heldout --base "$base" --out "runs/tworoom/confirmation/${skill}_base.json"
+done
+```
+
+Set `cases=cases/tworoom-256-original.json` and use a separate output folder to evaluate the original panel. For inference only, download `models` and `cases` instead of `all`.
+
+### Generate the TwoRoom test cases
+
+```bash
+python -m tworoom_rgb.protocol --out cases/tworoom-256-original.json
+python -m tworoom_rgb.protocol --confirmation --out cases/tworoom-256-confirmation.json
+```
+
+Each manifest stores start and goal coordinates, skill geometry, and latent seeds. It includes the same 96 development cases per task for checkpoint selection and its own independent 256 held-out cases per task.
+
+### Generate the TwoRoom training data
+
+```bash
+python -m tworoom_rgb.data --task base --profile diverse_base \
+  --out data/tworoom/base --episodes 8192 --workers 8
+python -m tworoom_rgb.data --task keepout --profile contrast_same_room \
+  --out data/tworoom/keepout --episodes 16384 --workers 8
+python -m tworoom_rgb.data --task waypoint \
+  --out data/tworoom/waypoint-scripted --episodes 4096 --workers 8
+python -m tworoom_rgb.waypoint_demonstrations --existing data/tworoom/waypoint-scripted \
+  --base models/tworoom/teacher/base.pt --policy models/tworoom/teacher/waypoint.pt \
+  --out data/tworoom/waypoint --episodes 4096
+```
+
+The base and Keepout use a scripted geometric teacher in the native simulator. The base learns from direct routes and detours. The Keepout corpus puts more training examples in the same-room setting. The Waypoint corpus merges 4,096 scripted episodes with 4,096 successful policy-teacher demonstrations on separate training scenes. Each adapter uses one fixed training corpus. The learner reads the RGB frames and actions from HDF5, and `dataset.json` records the episode counts and shard checksums. The policy teacher requires a CUDA GPU. For a quick check, use `--episodes 8 --workers 2` for the scripted data, `--episodes 8` for the teacher, and fresh output directories.
+
+### Train a TwoRoom base or adapter
+
+```bash
+python -m visual_cube16.train_base_width --task base --action-width 768 \
+  --wide-base-vision --data data/tworoom/base --run runs/tworoom/base \
+  --steps 5000 --save-every 1000 --batch 8 --seed 42
+
+base=runs/tworoom/base/step_005000.pt
+python -m visual_cube16.train_posterior_sample --task keepout \
+  --base "$base" --data data/tworoom/keepout --run runs/tworoom/keepout \
+  --replace-base-latent --cache-frozen-visual --shared-skill-recipe \
+  --batch 8 --adapter-rank 64 --seed 43 --steps 16500 --save-every 1500
+python -m visual_cube16.train_posterior_sample --task waypoint \
+  --base "$base" --data data/tworoom/waypoint --run runs/tworoom/waypoint \
+  --replace-base-latent --cache-frozen-visual --shared-skill-recipe \
+  --batch 8 --adapter-rank 64 --seed 44 --steps 7500 --save-every 1500
+```
+
+Set `base=models/tworoom/base.pt` to train on the released base, and use the same base checkpoint for the corresponding adapter at evaluation time. The released Keepout run resumed its own optimizer at 12,000 updates with the same dataset. For a training smoke test, use small generated datasets, `--steps 1 --batch 1`, and fresh run directories.

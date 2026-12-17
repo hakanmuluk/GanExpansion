@@ -1,0 +1,54 @@
+{
+  "download_root": "https://github.com/hakanmuluk/GanExpansion/releases/download/v2.1.0-rgb-tworoom",
+  "assets": [
+    {
+      "name": "base.pt",
+      "group": "models",
+      "path": "models/tworoom/base.pt",
+      "bytes": 20773649,
+      "sha256": "909a41a8075de122c94d8f1bc877d04f8f8780a843acc2f57a00a6759c64cae7"
+    },
+    {
+      "name": "keepout.pt",
+      "group": "models",
+      "path": "models/tworoom/keepout.pt",
+      "bytes": 27328047,
+      "sha256": "1f606bcbb7467b9118870720f67c67e869621fc13859397cf6727e63afad871e"
+    },
+    {
+      "name": "waypoint.pt",
+      "group": "models",
+      "path": "models/tworoom/waypoint.pt",
+      "bytes": 27327919,
+      "sha256": "7964843fc3a040295b08f60690b62186cabec762df7476457acdb1450824b631"
+    },
+    {
+      "name": "teacher-base.pt",
+      "group": "teacher",
+      "path": "models/tworoom/teacher/base.pt",
+      "bytes": 20773649,
+      "sha256": "e3a6a6dc1a9a72d08fd5882265604c509134ab2d7543922269744c52a3ecbdae"
+    },
+    {
+      "name": "teacher-waypoint.pt",
+      "group": "teacher",
+      "path": "models/tworoom/teacher/waypoint.pt",
+      "bytes": 26318255,
+      "sha256": "6a17f24b337463127c7546c002d132e1b5498cfabbaaca794ed07cbbfe31757b"
+    },
+    {
+      "name": "tworoom-256-original.json",
+      "group": "cases",
+      "path": "cases/tworoom-256-original.json",
+      "bytes": 455348,
+      "sha256": "777ee58dc4f7546d01d90169dbaca47b7e32312c686758ed56634622731c437d"
+    },
+    {
+      "name": "tworoom-256-confirmation.json",
+      "group": "cases",
+      "path": "cases/tworoom-256-confirmation.json",
+      "bytes": 455066,
+      "sha256": "9eadd39bb8c9328b4f3693096652eb96f33ee16386c0fb4e4492d89eca023074"
+    }
+  ]
+}
