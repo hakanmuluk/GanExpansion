@@ -1,9 +1,13 @@
 """Download and verify the public TwoRoom checkpoints and test cases."""
 import argparse
+from http.client import IncompleteRead
 import json
 from pathlib import Path
 import shutil
+import sys
 from tempfile import NamedTemporaryFile
+import time
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from rgb_cube.fetch import digest
@@ -30,6 +34,22 @@ def verify(path, asset):
         raise ValueError(f"TwoRoom release checksum mismatch for {asset['name']}: {path}")
 
 
+def fetch_asset(url, path, asset):
+    for attempt in range(1, 4):
+        try:
+            download(url, path, asset)
+            return
+        except HTTPError as error:
+            transient = error.code in (408, 429, 500, 502, 503, 504)
+            if attempt == 3 or not transient:
+                raise
+        except (ConnectionError, IncompleteRead, TimeoutError, URLError):
+            if attempt == 3:
+                raise
+        print(f"Retrying {asset['name']} after a network error", file=sys.stderr)
+        time.sleep(2 * attempt)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("group", nargs="?", default="all", choices=("all", "models", "teacher", "cases"))
@@ -43,7 +63,7 @@ def main():
         if path.exists():
             verify(path, asset)
         else:
-            download(f"{spec['download_root']}/{asset['name']}", path, asset)
+            fetch_asset(f"{spec['download_root']}/{asset['name']}", path, asset)
         print(path)
 
 
