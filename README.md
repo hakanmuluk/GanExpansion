@@ -52,6 +52,8 @@ Add `--limit 1` and use a separate output directory for a quick rendering check.
 
 The replay assets preserve the training scene membership, action targets, and supervised intervals. EGL drivers can change rendered pixels. For the skill datasets, `REPLAY_REPORT.json` reports how many archived fingerprints (the action sequence, supervised interval, and initial camera images) were reproduced, plus exact HDF5 byte matches where available. Some early T-shape trajectories only have their reset seeds and controls, so their frames are rebuilt with the seeded native reset. Use `--require-original-rgb` to stop if a skill fingerprint differs. The frozen test draws and released checkpoints are independent of the renderer used to regenerate training data.
 
+In the clean GitHub-to-Colab L4 verification, replay matched the archived initial-image and action fingerprints for **1,021/1,021 Waypoint**, **3,032/3,034 Keepout**, and **7,244/7,244 T-shape** demonstrations. All **1,822 PushBox action sequences** matched exactly, while the initial-image fingerprints differed from the original A100 render. Use the same regenerated corpus for methods you compare, and record the renderer and replay report with your results.
+
 ## Train the base or one adapter
 
 ```bash
@@ -91,4 +93,4 @@ python -m rgb_cube.benchmark evaluate --task keepout \
 
 Implement `build(*, task, base, checkpoint, device, base_z, skill_z)` in a module importable from the checkout. The factory is called once per episode. Return an object with `predict(base_rgb, own_rgb)` that takes two uint8 camera arrays and returns a finite float array of shape `[16, 5]`. The evaluator supplies the native task cues and checks success externally. It supplies no simulator state to the policy. The base and skill checkpoint paths point to the files you specify.
 
-To call the frozen base directly in your implementation, load it with `visual_latent16.models.load_base("models/base.pt", device)`. Its `vision` module consumes `[batch, observed_time, 2, 3, 256, 256]` RGB and returns visual features and the next recurrent state. Its `generator` consumes the 128-dimensional feature and a 16-dimensional latent code. Use `visual_latent16.policy.Agent` if you want the released spatial wrappers and gripper conversion.
+To call the frozen base directly in your implementation, use `base, metadata = visual_latent16.models.load_base("models/base.pt", device)`. The `vision` module consumes `[batch, observed_time, 2, 3, 256, 256]` RGB and returns visual features and the next recurrent state. Its `generator` consumes the 128-dimensional feature and a 16-dimensional latent code. Use `visual_latent16.policy.Agent` if you want the released spatial wrappers and gripper conversion.
