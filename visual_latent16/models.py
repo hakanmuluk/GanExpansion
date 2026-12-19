@@ -247,9 +247,11 @@ class ActionAdapter(GatedGenerator):
         self.active_backbone=None
         self.mapping=nn.Sequential(nn.Linear(c.new_z_dim+int(c.sign_feature),c.style_dim),nn.LeakyReLU(.2),nn.Linear(c.style_dim,c.style_dim),nn.LeakyReLU(.2),nn.Linear(c.style_dim,c.style_dim))
         self.context=nn.Sequential(nn.Linear(c.style_dim+b.obs_dim+c.context_dim+b.z_dim,c.context_hidden),nn.LeakyReLU(.2),nn.Linear(c.context_hidden,c.context_hidden),nn.LeakyReLU(.2))
-        self.input_lora=LowRank(b.obs_dim,b.hidden,c.rank)
-        self.layer_lora=nn.ModuleList([LowRank(b.hidden,b.hidden,c.rank) for _ in self.base.blocks])
-        self.output_lora=LowRank(b.hidden,b.horizon*b.action_dim,c.rank)
+        if c.rank < 0:
+            raise ValueError('LoRA rank must be nonnegative')
+        self.input_lora=LowRank(b.obs_dim,b.hidden,c.rank) if c.rank else None
+        self.layer_lora=nn.ModuleList([LowRank(b.hidden,b.hidden,c.rank) for _ in self.base.blocks]) if c.rank else None
+        self.output_lora=LowRank(b.hidden,b.horizon*b.action_dim,c.rank) if c.rank else None
         self.modulations=nn.ModuleList([zero_modulation(c.context_hidden,c.modulation_rank,2*b.hidden) for _ in self.base.blocks])
         self.output_modulation=zero_modulation(c.context_hidden,c.output_rank,2*b.horizon*b.action_dim)
         self.execute_steps=8
@@ -286,7 +288,7 @@ class PrivateEncoder(nn.Module):
 
 class SkillPolicy(nn.Module):
     def __init__(self,base,adapter_config=None,encoder_layer_masks=False,initialize_discriminator=False,
-                 *,spatial_grid_size=0,orientation_moments=False):
+                 *,spatial_grid_size=0,orientation_moments=False,actor_factory=ActionAdapter):
         super().__init__();base.eval().requires_grad_(False)
         self.visual_precision=getattr(base,'visual_precision','legacy');self.full_fp32=getattr(base,'full_fp32',False)
         self.base_vision=base.vision
@@ -295,7 +297,7 @@ class SkillPolicy(nn.Module):
             self.enable_spatial_grid(spatial_grid_size)
         if orientation_moments:
             self.vision.enable_orientation_moments()
-        self.actor=ActionAdapter(base,adapter_config)
+        self.actor=actor_factory(base,adapter_config)
         adapter = self.actor.config
         self.encoder=PrivateEncoder(encoder_layer_masks,base.config.action_dim,
                                     0 if adapter.replace_base_latent else base.config.z_dim, adapter.new_z_dim)
@@ -339,7 +341,9 @@ def checkpoint_info(model,info=None):
             del adapter["replace_base_latent"]
         result.update(frozen_reference=model.frozen_reference,
                       adapter_config=adapter,
-                      encoder_layer_masks=model.encoder.masked_layers)
+                      encoder_layer_masks=getattr(model.encoder,'masked_layers',False))
+        if hasattr(model, 'waypoint_ablation_mode'):
+            result['waypoint_ablation_mode'] = model.waypoint_ablation_mode
         if model.vision.precision != vision.precision:
             result['skill_visual_precision']=model.vision.precision
         if model.vision.spatial_grid_size:
@@ -405,7 +409,12 @@ def load_skill(path,base,device='cpu',*,allow_legacy_2d=False):
     assert info.get('image_size',128)==(getattr(base,'image_size',None) or 128),'Skill/base RGB resolution mismatch'
     expected=fingerprint(base.vision,base.generator,base.encoder)
     assert info.get('frozen_reference')==expected,'Skill was trained with a different frozen base'
-    model=SkillPolicy(base,info.get('adapter_config'),info.get('encoder_layer_masks',False))
+    if info.get('waypoint_ablation_mode') is not None:
+        from .waypoint_ablation import build_policy
+        model=build_policy(base,AdapterConfig(**info['adapter_config']),info['waypoint_ablation_mode'],
+                           info.get('encoder_layer_masks',False),initialize_discriminator=False)
+    else:
+        model=SkillPolicy(base,info.get('adapter_config'),info.get('encoder_layer_masks',False))
     skill_precision=info.get('skill_visual_precision')
     if skill_precision is not None:
         widening={'fine':'fine_wide','fine_wide':'fine_wider'}

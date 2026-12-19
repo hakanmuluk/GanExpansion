@@ -197,6 +197,8 @@ def main():
                         help='Scale the existing code-reconstruction loss for a full-latent skill')
     parser.add_argument('--shared-skill-recipe', action='store_true',
                         help='Train a fresh RGB adapter with the common Waypoint encoder and objective')
+    parser.add_argument('--waypoint-ablation', choices=('rank', 'input_conditioning', 'deterministic'),
+                        help='Matched standalone Cube Waypoint architecture experiment')
     parser.add_argument('--lr', type=float, default=.00005)
     parser.add_argument('--warmup', type=int, default=500)
     parser.add_argument('--seed', type=int, default=42)
@@ -279,6 +281,7 @@ def main():
     parser.add_argument('--goal-marker-only', action='store_true')
     parser.add_argument('--device', default='cuda')
     args = parser.parse_args()
+    deterministic = args.waypoint_ablation == 'deterministic'
     torch.set_num_threads(2)
     torch.manual_seed(args.seed)
     random.seed(args.seed)
@@ -445,14 +448,27 @@ def main():
         parser.error('Use logged rollout latents for the approach-only correction comparison')
     if args.shared_skill_recipe:
         permitted = {'shared_skill_recipe', 'task', 'data', 'run', 'base', 'steps', 'save_every', 'seed',
-                     'batch', 'device', 'cache_frozen_visual', 'replace_base_latent', 'adapter_rank'}
+                     'batch', 'device', 'cache_frozen_visual', 'replace_base_latent', 'adapter_rank',
+                     'waypoint_ablation'}
+        if args.waypoint_ablation:
+            permitted.add('resume')
         changed = [name for name, value in vars(args).items()
                    if name not in permitted and value != parser.get_default(name)]
         if task == 'base' or not args.replace_base_latent or (args.adapter_rank or 8) > 64 or changed:
             parser.error('Shared skill training requires a fresh full-latent RGB skill and the common objective '
                          f'with LoRA rank at most 64. Unsupported overrides: {", ".join(changed)}')
+    if args.waypoint_ablation:
+        from visual_latent16.waypoint_ablation import RANKS
+        if (task != 'waypoint' or not args.shared_skill_recipe or not args.replace_base_latent
+                or not args.cache_frozen_visual or args.adapter_rank not in RANKS
+                or args.batch != 8 or args.steps > 3000
+                or (args.waypoint_ablation != 'rank' and args.adapter_rank != 32)):
+            parser.error('Use the matched Waypoint ablation recipe with batch 8, cached frozen RGB, '
+                         'a full skill latent configuration, at most 3000 updates and a supported rank')
     recipe_task = 'waypoint' if args.shared_skill_recipe or task in ('tshape', 'pushbox') else task
     cfg = recipe_for(recipe_task, 'published')
+    if deterministic:
+        cfg = replace(cfg, latent=0., kl=0.)
     if args.latent_cycle_scale!=1.:
         cfg=replace(cfg,latent=cfg.latent*args.latent_cycle_scale)
     device = args.device
@@ -472,16 +488,20 @@ def main():
         assert base.config.z_dim == 16 and not base.config.route_feature
         adapter = published_adapter_config(recipe_task)
         if args.adapter_rank is not None:
-            if args.adapter_rank < 1:
+            if args.adapter_rank < 1 and not (args.waypoint_ablation == 'rank' and args.adapter_rank == 0):
                 parser.error('Adapter rank must be positive')
             adapter = replace(adapter, rank=args.adapter_rank)
         if args.adapter_modulation_rank is not None:
             adapter = replace(adapter, modulation_rank=args.adapter_modulation_rank)
         if args.replace_base_latent:
             adapter = replace(adapter, new_z_dim=base.config.z_dim, replace_base_latent=True)
-        model = SkillPolicy(base, adapter, True, initialize_discriminator=True,
-                            spatial_grid_size=args.skill_spatial_grid,
-                            orientation_moments=args.skill_orientation_moments).to(device)
+        if args.waypoint_ablation:
+            from visual_latent16.waypoint_ablation import build_policy
+            model = build_policy(base, adapter, args.waypoint_ablation, True).to(device)
+        else:
+            model = SkillPolicy(base, adapter, True, initialize_discriminator=True,
+                                spatial_grid_size=args.skill_spatial_grid,
+                                orientation_moments=args.skill_orientation_moments).to(device)
         if args.skill_wide_encoder:
             from visual_object_diagnostic16.train_wide_skill_vision import widen
 
@@ -789,6 +809,8 @@ def main():
         del recorded_args['recovery_latent_source']
     if args.alignment_prefix_chunks == 1:
         del recorded_args['alignment_prefix_chunks']
+    if args.waypoint_ablation is None:
+        del recorded_args['waypoint_ablation']
     info = checkpoint_info(model, dict(
         image_size=dataset.image_size, args=recorded_args, episodes=len(dataset),
         parameters=sum(p.numel() for p in model.parameters()), trainable=sum(p.numel() for p in ge),
@@ -811,6 +833,15 @@ def main():
                     skill_grid_base_code='Skill posterior mean supplies the entire active latent',
                     preservation_reference='Frozen generator separately evaluated at the posterior and prior skill codes',
                     discriminator_conditioning='RGB base and skill features')
+    if args.waypoint_ablation:
+        from visual_latent16.waypoint_ablation import parameter_breakdown
+        info['parameter_breakdown'] = parameter_breakdown(model)
+        info['waypoint_ablation_mode'] = args.waypoint_ablation
+        if deterministic:
+            info.update(base_code_for_skill='Fixed zero latent in the active frozen generator',
+                        preservation_reference='Frozen generator evaluated at the same neutral zero latent',
+                        latent_semantics='Deterministic visual-only skill context; no private mapping or posterior encoder',
+                        disabled_objectives=['KL', 'latent cycle', 'stochastic posterior reconstruction'])
     if args.marker_contrast:
         info["rgb_skill_marker_delta"] = True
     if args.alternate_skill_camera:
@@ -931,12 +962,23 @@ def main():
         info['keepout_mask_supervision'] = dict(training_only=True, weight=args.keepout_mask_weight,
             frames='marked and clean RGB at verified recovery queries')
     start = 0
+    previous_seconds = 0.
+    previous_peak = 0
     if args.resume:
         checkpoint = torch.load(args.resume, map_location=device, weights_only=False)
         assert checkpoint['format'] == (BASE_FORMAT if task == 'base' else SKILL_FORMAT)
         assert checkpoint['task'] == task and checkpoint['info']['z_dim'] == 16
         assert checkpoint['info']['training_recipe'] == info['training_recipe']
         assert checkpoint['info']['episodes'] == len(dataset)
+        if args.waypoint_ablation:
+            if (checkpoint['info'].get('waypoint_ablation_mode') != args.waypoint_ablation
+                    or checkpoint['info']['adapter_config'] != info['adapter_config']
+                    or checkpoint['info']['retained_loss_recipe'] != info['retained_loss_recipe']
+                    or checkpoint['info']['args']['seed'] != args.seed
+                    or checkpoint['info']['args']['batch'] != args.batch):
+                raise ValueError('Resume with the identical ablation, seed, architecture and objective')
+            previous_seconds = checkpoint.get('ablation_elapsed_seconds', 0.)
+            previous_peak = checkpoint.get('ablation_peak_allocated_bytes', 0)
         if checkpoint['info']['args'].get('latent_cycle_scale',1.)!=args.latent_cycle_scale:
             raise ValueError('Resume with the same latent cycle scale')
         if checkpoint['info'].get('skill_spatial_context_dilation', 0) != args.skill_spatial_context_dilation:
@@ -1047,7 +1089,8 @@ def main():
 
     def save(step):
         ema.discriminator.load_state_dict(model.discriminator.state_dict())
-        ema.encoder.load_state_dict(model.encoder.state_dict())
+        if model.encoder is not None:
+            ema.encoder.load_state_dict(model.encoder.state_dict())
         if task != 'base':
             model.assert_frozen()
             ema.assert_frozen()
@@ -1059,6 +1102,9 @@ def main():
             python_rng=random.getstate(), batches=batches.state_dict(),
             grid_batches=grid_batches.state_dict() if grid_batches else None,
             feedback_batches=feedback_batches.state_dict() if feedback_batches else None, info=info)
+        if args.waypoint_ablation:
+            checkpoint['ablation_elapsed_seconds'] = previous_seconds + time.time() - started
+            checkpoint['ablation_peak_allocated_bytes'] = peak_allocated()
         if corrective_batches:
             checkpoint['corrective_batches'] = corrective_batches.state_dict()
             checkpoint['corrective_rng'] = corrective_rng.get_state()
@@ -1093,6 +1139,12 @@ def main():
         torch.save(inference, temporary)
         temporary.replace(milestone)
 
+    def peak_allocated():
+        current_peak = torch.cuda.max_memory_allocated(device) if torch.device(device).type == 'cuda' else 0
+        return max(previous_peak, current_peak)
+
+    if args.waypoint_ablation and torch.device(device).type == 'cuda':
+        torch.cuda.reset_peak_memory_stats(device)
     started = time.time()
     last_route_pair_loss = None
     with (run / 'train.jsonl').open('a', buffering=1) as log:
@@ -1138,12 +1190,19 @@ def main():
                     return output.tanh(), output
                 return model.actor(visual[:count], expand(base_code[:count]), expand(code), context[:count], return_logits=True)
 
-            mu, logvar = encode(actions)
-            noise_scale = min(1., step / cfg.posterior_warmup) if cfg.posterior_noise_ramp else 1.
-            posterior = mu + torch.randn_like(mu) * (.5 * logvar).exp() * noise_scale
-            rec, rec_logits = generate(posterior)
-            prior = torch.randn_like(mu)
-            generated_prior, _ = generate(prior)
+            if deterministic:
+                mu = visual.new_zeros((len(actions), base.config.z_dim))
+                logvar = torch.zeros_like(mu)
+                posterior = prior = mu
+                rec, rec_logits = generate(posterior)
+                generated_prior = rec
+            else:
+                mu, logvar = encode(actions)
+                noise_scale = min(1., step / cfg.posterior_warmup) if cfg.posterior_noise_ramp else 1.
+                posterior = mu + torch.randn_like(mu) * (.5 * logvar).exp() * noise_scale
+                rec, rec_logits = generate(posterior)
+                prior = torch.randn_like(mu)
+                generated_prior, _ = generate(prior)
             flat = lambda value: value.flatten(0, 1)
             discriminate = lambda v, a, c, z, m: discriminator(v, a, m) if c is None else discriminator(v, a, c, z, m)
             valid = flat(mask).sum(-1) > 0
@@ -1169,7 +1228,7 @@ def main():
             optimizer.zero_grad(set_to_none=True)
             rec_loss = reconstruction(rec, target, mask * batch['loss_weights'][..., None], rec_logits, legacy=cfg.legacy_gripper)
             cycle = visual.new_zeros(())
-            if step % cfg.cycle_every == 0:
+            if not deterministic and step % cfg.cycle_every == 0:
                 count = min(cfg.cycle_batch, len(actions))
                 code = torch.randn_like(mu[:count])
                 generated = generate(code, count)[0]
@@ -1178,7 +1237,7 @@ def main():
                     synthetic = torch.cat([synthetic[..., :4], torch.where(synthetic[..., 4:] >= 0, 1., -1.)], -1)
                 recovered, _ = encode(synthetic, count)
                 cycle = F.l1_loss(recovered, code)
-            kl = kl_loss(mu, logvar)
+            kl = visual.new_zeros(()) if deterministic else kl_loss(mu, logvar)
             adversarial = -discriminate(flat(visual)[valid].repeat(2, 1), torch.cat([flat(rec)[valid], flat(generated_prior)[valid]]), None if context is None else flat(context)[valid].repeat(2, 1), bz.repeat(2, 1), valid_mask.repeat(2, 1)).mean() if adv_scale else visual.new_zeros(())
             preservation = visual.new_zeros(())
             if task != 'base':
@@ -1479,6 +1538,19 @@ def main():
             if not torch.isfinite(loss):
                 raise FloatingPointError(f'Nonfinite loss at step {step}')
             loss.backward()
+            if args.waypoint_ablation and step in (2, args.warmup + 1, args.steps):
+                gradients = {}
+                for name, parameter in model.named_parameters():
+                    intended = parameter.requires_grad or (adv_scale and name.startswith('discriminator.'))
+                    if intended:
+                        gradients[name] = None if parameter.grad is None else float(parameter.grad.detach().abs().max())
+                missing = [name for name, value in gradients.items() if value is None]
+                if missing:
+                    raise RuntimeError(f'Disconnected trainable parameters: {missing}')
+                audit = dict(step=step, gradients=gradients,
+                             zero_gradient_tensors=[name for name, value in gradients.items() if value == 0.])
+                with (run / 'gradient_audit.jsonl').open('a') as journal:
+                    journal.write(json.dumps(audit) + '\n')
             if cfg.separate_clip:
                 torch.nn.utils.clip_grad_norm_(model.encoder.parameters(), 5)
                 torch.nn.utils.clip_grad_norm_([p for name, p in model.named_parameters() if p.requires_grad and not name.startswith(('encoder.', 'discriminator.'))], 5)
@@ -1499,11 +1571,13 @@ def main():
                     if live[name].requires_grad:
                         parameter.lerp_(live[name], .01 if step > 200 else .1)
             if step % 25 == 0 or step == args.steps:
-                row = dict(step=step, seconds=time.time() - started, episodes=len(dataset),
+                row = dict(step=step, seconds=previous_seconds+time.time() - started, episodes=len(dataset),
                     loss=float(loss.detach()), rec=float(rec_loss.detach()), latent=float(cycle.detach()),
                     kl=float(kl.detach()), adv=float(adversarial.detach()), D=float(d_loss.detach()),
                     preservation=float(preservation.detach()), feedback=float(feedback_loss.detach()), prefix=float(prefix.detach()),
                     posterior_mean_abs=float(mu.detach().abs().mean()), posterior_logvar_mean=float(logvar.detach().mean()))
+                if args.waypoint_ablation:
+                    row['peak_allocated_bytes'] = peak_allocated()
                 if args.nontransport_anchor:
                     row['nontransport_anchor'] = float(anchor_loss.detach())
                 if corrective_batches:
@@ -1554,8 +1628,12 @@ def main():
                 print(json.dumps(row), flush=True)
             if step % args.save_every == 0 or step == args.steps:
                 save(step)
-    (run / 'DONE.json').write_text(json.dumps(dict(complete=True, step=args.steps,
-        seconds=time.time() - started, training_complete_not_evaluation_pass=True)))
+    done = dict(complete=True, step=args.steps, seconds=previous_seconds+time.time() - started,
+                training_complete_not_evaluation_pass=True)
+    if args.waypoint_ablation:
+        done['peak_allocated_bytes'] = peak_allocated()
+        done['waypoint_ablation_mode'] = args.waypoint_ablation
+    (run / 'DONE.json').write_text(json.dumps(done))
 
 
 if __name__ == '__main__':

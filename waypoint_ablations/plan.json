@@ -1,0 +1,67 @@
+{
+  "task": "waypoint",
+  "base_sha256": "43f1911510a2e4e34a508723f511b0979b9210f51212709b1aa457147594614c",
+  "released_skill_sha256": "abcf9466b8eda46e2cc10ae143aeff1f0050ceb760f8158f28d67089fdf17fc1",
+  "archive_sha256": "80c3e5975f1f8d036ba9084cfc1ea8043bcc05f4597d772aee54e15cfd2abc4b",
+  "target_manifest_sha256": "c8d82c3fee0872ba40f3f2d1f72e77914ebad29e2ad6f579f243a32d1e1585ba",
+  "protocol_sha256": "3a13d588ca06a2d1e36598b70fd460e79718bfa9fb495043e61980dbc66fa6c4",
+  "target_demonstrations": 1021,
+  "target_shards": 451,
+  "steps": 3000,
+  "batch": 8,
+  "seed": 44,
+  "extra_seeds": [
+    45,
+    46
+  ],
+  "lr": 0.00005,
+  "warmup": 500,
+  "rank_sweep": [
+    0,
+    1,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "primary_queue": [
+    "rank_0",
+    "input_conditioning",
+    "deterministic",
+    "rank_1",
+    "rank_4",
+    "rank_8",
+    "rank_16",
+    "rank_64"
+  ],
+  "qualitative_case_indices": [
+    0,
+    64,
+    128,
+    192
+  ],
+  "qualitative_variants": [
+    "rank_32",
+    "rank_0",
+    "input_conditioning",
+    "deterministic",
+    "rank_1",
+    "rank_64"
+  ],
+  "architecture": {
+    "style_dim": 64,
+    "context_hidden": 128,
+    "modulation_rank": 8,
+    "output_rank": 64,
+    "new_z_dim": 16,
+    "context_dim": 128,
+    "replace_base_latent": true,
+    "visual_precision": "fine_wide",
+    "hidden": 768,
+    "base_style_dim": 128,
+    "blocks": 4,
+    "action_horizon": 16,
+    "execution_horizon": 8
+  }
+}
