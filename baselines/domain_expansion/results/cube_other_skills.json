@@ -1,0 +1,846 @@
+{
+  "keepout": {
+    "task": "keepout",
+    "training_demonstrations": 3034,
+    "target_verification": {
+      "demonstrations": 3034,
+      "shard_count": 865,
+      "historical_manifest_sha256": "540b05c9c61bcdc8c7b348e91e1810f5d1a745d84a02f338da46fff6b05624df",
+      "rendered_manifest_sha256": "cc71cbf6b0c409e2400297bb5d684be3ccea926bff808bd17be6f3b90683c65b",
+      "target_recipe_sha256": "f77183879cec47f70d4c0c2d5242e4a2e20822886efc75bf1535c3dad5144eaf",
+      "exact_original_hdf5": false,
+      "historical_hdf5_matches": 0,
+      "exact_original_action_labels": true,
+      "original_action_episodes_verified": 3034,
+      "exact_original_episode_membership": true,
+      "historical_initial_rgb_and_action_fingerprint_matches": 3034,
+      "historical_fingerprint_scope": "full expert actions and supervision interval, first frame of both RGB streams",
+      "unmarked_and_marked_hdf5_links": 0,
+      "observations": "Native replay of the original selected training episodes; all rendered shards hashed for this run"
+    },
+    "initial_same_tensors": true,
+    "training": {
+      "full": {
+        "complete": true,
+        "step": 4500,
+        "seconds": 12815.247000467001,
+        "smoke": false,
+        "source_demonstrations_processed": 36000,
+        "target_demonstrations_processed": 36000,
+        "parameters_inference": 3850768,
+        "parameters_trainable_ge": 4085808,
+        "parameters_trainable_d": {
+          "target": 1059073,
+          "source": 1059073
+        },
+        "frozen_teacher_bytes": 15405636,
+        "extra_trainable_parameters_per_added_skill": 0,
+        "saved_projection_bytes_per_reserved_direction": 512,
+        "frozen_teacher_fingerprint": "3f4dd44f0ebc77a975b53ba9cac40f40c0152f7e39ba3c188254819f5ecd59cd",
+        "checkpoint_sha256": "eddd214f7425b016b59021b2df8af3e6e371384bc5d5f8e672c66333c62f7fa4",
+        "checkpoint_bytes": 15428530,
+        "peak_gpu_allocated_bytes": 1348064256,
+        "peak_gpu_reserved_bytes": 6513754112,
+        "gpu": "NVIDIA L4",
+        "torch_version": "2.14.1+cu130",
+        "source_visual_cache": {
+          "verified_original_base_only": true,
+          "episodes_cached": 7860
+        }
+      },
+      "source_data_free": {
+        "complete": true,
+        "step": 4500,
+        "seconds": 14251.164806158,
+        "smoke": false,
+        "source_demonstrations_processed": 0,
+        "target_demonstrations_processed": 36000,
+        "parameters_inference": 3850768,
+        "parameters_trainable_ge": 4085808,
+        "parameters_trainable_d": {
+          "target": 1059073
+        },
+        "frozen_teacher_bytes": 15405636,
+        "extra_trainable_parameters_per_added_skill": 0,
+        "saved_projection_bytes_per_reserved_direction": 512,
+        "frozen_teacher_fingerprint": "3f4dd44f0ebc77a975b53ba9cac40f40c0152f7e39ba3c188254819f5ecd59cd",
+        "checkpoint_sha256": "82889c30d78494ae1c1ea61deced196b0de583c3935e75c5f0f310cc00cb8007",
+        "checkpoint_bytes": 15428466,
+        "peak_gpu_allocated_bytes": 1532789760,
+        "peak_gpu_reserved_bytes": 9183428608,
+        "gpu": "NVIDIA L4",
+        "torch_version": "2.14.1+cu130",
+        "source_data_free": true,
+        "alignment_observations": "target.images",
+        "alignment_episode_draws": 36000,
+        "source_objective_updates": 0,
+        "target_objective_updates": 4500
+      }
+    },
+    "references": {
+      "base": {
+        "successes": 215,
+        "trials": 256,
+        "rate": 0.83984375,
+        "wilson_95": [
+          0.7899445744170772,
+          0.8796945231684632
+        ],
+        "seconds": 133.18620809599997
+      },
+      "unadapted_skill": {
+        "successes": 101,
+        "trials": 256,
+        "rate": 0.39453125,
+        "wilson_95": [
+          0.33664349360941154,
+          0.45553747610542067
+        ],
+        "seconds": 142.22613945599983
+      },
+      "adapter": {
+        "successes": 189,
+        "trials": 256,
+        "rate": 0.73828125,
+        "wilson_95": [
+          0.6811957065092896,
+          0.7883213619127559
+        ],
+        "seconds": 226.43865381
+      }
+    },
+    "scores": {
+      "Our frozen Base + adapter": {
+        "base": {
+          "successes": 215,
+          "trials": 256,
+          "rate": 0.83984375,
+          "wilson_95": [
+            0.7899445744170772,
+            0.8796945231684632
+          ],
+          "seconds": 133.18620809599997
+        },
+        "skill": {
+          "successes": 189,
+          "trials": 256,
+          "rate": 0.73828125,
+          "wilson_95": [
+            0.6811957065092896,
+            0.7883213619127559
+          ],
+          "seconds": 226.43865381
+        },
+        "base_forgetting_pp": 0.0,
+        "skill_acquisition_pp": 34.375,
+        "mean_success": 0.7890625
+      },
+      "Full Domain Expansion": {
+        "base": {
+          "successes": 224,
+          "trials": 256,
+          "rate": 0.875,
+          "wilson_95": [
+            0.8288639408674391,
+            0.9100481668131574
+          ],
+          "seconds": 108.03979548299867
+        },
+        "skill": {
+          "successes": 232,
+          "trials": 256,
+          "rate": 0.90625,
+          "wilson_95": [
+            0.8642979648370562,
+            0.9361901518169232
+          ],
+          "seconds": 145.11746503199902
+        },
+        "base_forgetting_pp": -3.515625,
+        "skill_acquisition_pp": 51.171875,
+        "mean_success": 0.890625
+      },
+      "Source-data-free Domain Expansion": {
+        "base": {
+          "successes": 85,
+          "trials": 256,
+          "rate": 0.33203125,
+          "wilson_95": [
+            0.2771993280647148,
+            0.3918296237033514
+          ],
+          "seconds": 141.49620938299995
+        },
+        "skill": {
+          "successes": 201,
+          "trials": 256,
+          "rate": 0.78515625,
+          "wilson_95": [
+            0.7308246699718836,
+            0.8310564119102367
+          ],
+          "seconds": 149.78689552200012
+        },
+        "base_forgetting_pp": 50.78125,
+        "skill_acquisition_pp": 39.0625,
+        "mean_success": 0.55859375
+      }
+    },
+    "paired": {
+      "full_base_vs_original": {
+        "delta_percentage_points": 3.515625,
+        "paired_bootstrap_95_percentage_points": [
+          -0.78125,
+          7.8125
+        ],
+        "original_only_success": 11,
+        "comparison_only_success": 20,
+        "exact_mcnemar_p": 0.14961278438568115
+      },
+      "free_base_vs_original": {
+        "delta_percentage_points": -50.78125,
+        "paired_bootstrap_95_percentage_points": [
+          -57.421875,
+          -44.140625
+        ],
+        "original_only_success": 136,
+        "comparison_only_success": 6,
+        "exact_mcnemar_p": 3.836919038456073e-33
+      },
+      "free_base_vs_full": {
+        "delta_percentage_points": -54.296875,
+        "paired_bootstrap_95_percentage_points": [
+          -60.9375,
+          -47.65625
+        ],
+        "original_only_success": 145,
+        "comparison_only_success": 6,
+        "exact_mcnemar_p": 1.0875369892924252e-35
+      },
+      "full_skill_vs_unadapted": {
+        "delta_percentage_points": 51.171875,
+        "paired_bootstrap_95_percentage_points": [
+          44.140625,
+          57.8125
+        ],
+        "original_only_success": 9,
+        "comparison_only_success": 140,
+        "exact_mcnemar_p": 2.3329325569820177e-31
+      },
+      "free_skill_vs_unadapted": {
+        "delta_percentage_points": 39.0625,
+        "paired_bootstrap_95_percentage_points": [
+          32.03125,
+          46.484375
+        ],
+        "original_only_success": 14,
+        "comparison_only_success": 114,
+        "exact_mcnemar_p": 1.1620685422884812e-20
+      },
+      "full_skill_vs_adapter": {
+        "delta_percentage_points": 16.796875,
+        "paired_bootstrap_95_percentage_points": [
+          10.9375,
+          23.046875
+        ],
+        "original_only_success": 13,
+        "comparison_only_success": 56,
+        "exact_mcnemar_p": 1.6837633430122172e-07
+      },
+      "free_skill_vs_adapter": {
+        "delta_percentage_points": 4.6875,
+        "paired_bootstrap_95_percentage_points": [
+          -1.171875,
+          10.9375
+        ],
+        "original_only_success": 26,
+        "comparison_only_success": 38,
+        "exact_mcnemar_p": 0.16864291143970336
+      },
+      "free_skill_vs_full": {
+        "delta_percentage_points": -12.109375,
+        "paired_bootstrap_95_percentage_points": [
+          -17.1875,
+          -7.03125
+        ],
+        "original_only_success": 41,
+        "comparison_only_success": 10,
+        "exact_mcnemar_p": 1.4737715885004832e-05
+      }
+    }
+  },
+  "tshape": {
+    "task": "tshape",
+    "training_demonstrations": 7244,
+    "target_verification": {
+      "demonstrations": 7244,
+      "shard_count": 3116,
+      "historical_manifest_sha256": "12cf49cdc391a820168d1af9f53abbcdf54571175a45ada5c39470e109da99d5",
+      "rendered_manifest_sha256": "230bae4e7fe4f22c32a961b4234bd92965f0923a2c2b5b5245c4659f2080b430",
+      "target_recipe_sha256": "715888b5b5ea332f321070e2dea5a75462e41825895f61a20423db6f18aeca3e",
+      "exact_original_hdf5": false,
+      "historical_hdf5_matches": 0,
+      "exact_original_action_labels": true,
+      "original_action_episodes_verified": 7244,
+      "exact_original_episode_membership": true,
+      "historical_initial_rgb_and_action_fingerprint_matches": 7244,
+      "historical_fingerprint_scope": "full expert actions and supervision interval, first frame of both RGB streams",
+      "unmarked_and_marked_hdf5_links": 7244,
+      "observations": "Native replay of the original selected training episodes; all rendered shards hashed for this run"
+    },
+    "initial_same_tensors": true,
+    "training": {
+      "full": {
+        "complete": true,
+        "step": 24000,
+        "seconds": 34141.64177187701,
+        "smoke": false,
+        "source_demonstrations_processed": 192000,
+        "target_demonstrations_processed": 192000,
+        "parameters_inference": 3850768,
+        "parameters_trainable_ge": 4085808,
+        "parameters_trainable_d": {
+          "target": 1059073,
+          "source": 1059073
+        },
+        "frozen_teacher_bytes": 15405636,
+        "extra_trainable_parameters_per_added_skill": 0,
+        "saved_projection_bytes_per_reserved_direction": 512,
+        "frozen_teacher_fingerprint": "3f4dd44f0ebc77a975b53ba9cac40f40c0152f7e39ba3c188254819f5ecd59cd",
+        "checkpoint_sha256": "3971b5deae31f3fb708a1e3a4ba0e38e78405d14d3a402e5be6491bcd299ab49",
+        "checkpoint_bytes": 15428530,
+        "peak_gpu_allocated_bytes": 7751785472,
+        "peak_gpu_reserved_bytes": 10791944192,
+        "gpu": "NVIDIA L4",
+        "torch_version": "2.14.1+cu130",
+        "source_visual_cache": {
+          "verified_original_base_only": true,
+          "episodes_cached": 7860
+        }
+      },
+      "source_data_free": {
+        "complete": true,
+        "step": 24000,
+        "seconds": 38804.946810562,
+        "smoke": false,
+        "source_demonstrations_processed": 0,
+        "target_demonstrations_processed": 192000,
+        "parameters_inference": 3850768,
+        "parameters_trainable_ge": 4085808,
+        "parameters_trainable_d": {
+          "target": 1059073
+        },
+        "frozen_teacher_bytes": 15405636,
+        "extra_trainable_parameters_per_added_skill": 0,
+        "saved_projection_bytes_per_reserved_direction": 512,
+        "frozen_teacher_fingerprint": "3f4dd44f0ebc77a975b53ba9cac40f40c0152f7e39ba3c188254819f5ecd59cd",
+        "checkpoint_sha256": "0a92f64163ef7521f836ad7eb73baca240a31b5c7a4778908759d05c9dc1f65d",
+        "checkpoint_bytes": 15428594,
+        "peak_gpu_allocated_bytes": 9270135808,
+        "peak_gpu_reserved_bytes": 10888413184,
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "torch_version": "2.14.1+cu130",
+        "shared_target_views": "same current-batch RGB tensor and trainable representation",
+        "source_data_free": true,
+        "alignment_observations": "target.images",
+        "alignment_episode_draws": 192000,
+        "source_objective_updates": 0,
+        "target_objective_updates": 24000
+      }
+    },
+    "references": {
+      "base": {
+        "successes": 212,
+        "trials": 256,
+        "rate": 0.828125,
+        "wilson_95": [
+          0.7771462145851933,
+          0.8694018796353287
+        ],
+        "seconds": 145.85449463600025
+      },
+      "unadapted_skill": {
+        "successes": 5,
+        "trials": 256,
+        "rate": 0.01953125,
+        "wilson_95": [
+          0.008370729784579391,
+          0.04489813224965644
+        ],
+        "seconds": 232.61418948599976
+      },
+      "adapter": {
+        "successes": 150,
+        "trials": 256,
+        "rate": 0.5859375,
+        "wilson_95": [
+          0.5247637927926416,
+          0.6445702318841617
+        ],
+        "seconds": 292.6113991960001
+      }
+    },
+    "scores": {
+      "Our frozen Base + adapter": {
+        "base": {
+          "successes": 212,
+          "trials": 256,
+          "rate": 0.828125,
+          "wilson_95": [
+            0.7771462145851933,
+            0.8694018796353287
+          ],
+          "seconds": 145.85449463600025
+        },
+        "skill": {
+          "successes": 150,
+          "trials": 256,
+          "rate": 0.5859375,
+          "wilson_95": [
+            0.5247637927926416,
+            0.6445702318841617
+          ],
+          "seconds": 292.6113991960001
+        },
+        "base_forgetting_pp": 0.0,
+        "skill_acquisition_pp": 56.640625,
+        "mean_success": 0.70703125
+      },
+      "Full Domain Expansion": {
+        "base": {
+          "successes": 225,
+          "trials": 256,
+          "rate": 0.87890625,
+          "wilson_95": [
+            0.8332442794764335,
+            0.9133648293258357
+          ],
+          "seconds": 116.10683340900141
+        },
+        "skill": {
+          "successes": 144,
+          "trials": 256,
+          "rate": 0.5625,
+          "wilson_95": [
+            0.5012513172897817,
+            0.6219007006569843
+          ],
+          "seconds": 149.7055599679952
+        },
+        "base_forgetting_pp": -5.078125,
+        "skill_acquisition_pp": 54.296875,
+        "mean_success": 0.720703125
+      },
+      "Source-data-free Domain Expansion": {
+        "base": {
+          "successes": 29,
+          "trials": 256,
+          "rate": 0.11328125,
+          "wilson_95": [
+            0.0800407222974869,
+            0.15795616665689804
+          ],
+          "seconds": 171.68517324600543
+        },
+        "skill": {
+          "successes": 115,
+          "trials": 256,
+          "rate": 0.44921875,
+          "wilson_95": [
+            0.389484750270348,
+            0.5104542351479046
+          ],
+          "seconds": 154.7861039510026
+        },
+        "base_forgetting_pp": 71.484375,
+        "skill_acquisition_pp": 42.96875,
+        "mean_success": 0.28125
+      }
+    },
+    "paired": {
+      "full_base_vs_original": {
+        "delta_percentage_points": 5.078125,
+        "paired_bootstrap_95_percentage_points": [
+          0.390625,
+          9.765625
+        ],
+        "original_only_success": 13,
+        "comparison_only_success": 26,
+        "exact_mcnemar_p": 0.05325191409792751
+      },
+      "free_base_vs_original": {
+        "delta_percentage_points": -71.484375,
+        "paired_bootstrap_95_percentage_points": [
+          -77.34375,
+          -65.234375
+        ],
+        "original_only_success": 188,
+        "comparison_only_success": 5,
+        "exact_mcnemar_p": 3.4653423151281805e-49
+      },
+      "free_base_vs_full": {
+        "delta_percentage_points": -76.5625,
+        "paired_bootstrap_95_percentage_points": [
+          -81.640625,
+          -71.09375
+        ],
+        "original_only_success": 197,
+        "comparison_only_success": 1,
+        "exact_mcnemar_p": 9.907040322354938e-58
+      },
+      "full_skill_vs_unadapted": {
+        "delta_percentage_points": 54.296875,
+        "paired_bootstrap_95_percentage_points": [
+          48.046875,
+          60.546875
+        ],
+        "original_only_success": 0,
+        "comparison_only_success": 139,
+        "exact_mcnemar_p": 2.8698592549372254e-42
+      },
+      "free_skill_vs_unadapted": {
+        "delta_percentage_points": 42.96875,
+        "paired_bootstrap_95_percentage_points": [
+          37.109375,
+          49.21875
+        ],
+        "original_only_success": 0,
+        "comparison_only_success": 110,
+        "exact_mcnemar_p": 1.5407439555097887e-33
+      },
+      "full_skill_vs_adapter": {
+        "delta_percentage_points": -2.34375,
+        "paired_bootstrap_95_percentage_points": [
+          -10.15625,
+          5.46875
+        ],
+        "original_only_success": 56,
+        "comparison_only_success": 50,
+        "exact_mcnemar_p": 0.6274309770786334
+      },
+      "free_skill_vs_adapter": {
+        "delta_percentage_points": -13.671875,
+        "paired_bootstrap_95_percentage_points": [
+          -21.09375,
+          -6.25
+        ],
+        "original_only_success": 70,
+        "comparison_only_success": 35,
+        "exact_mcnemar_p": 0.00082145253889575
+      },
+      "free_skill_vs_full": {
+        "delta_percentage_points": -11.328125,
+        "paired_bootstrap_95_percentage_points": [
+          -19.140625,
+          -3.515625
+        ],
+        "original_only_success": 69,
+        "comparison_only_success": 40,
+        "exact_mcnemar_p": 0.007040750835507646
+      }
+    },
+    "migration": {
+      "variant": "full",
+      "source_gpu": "NVIDIA A100-SXM4-80GB",
+      "continuation_gpu": "NVIDIA L4",
+      "initial_updates": 3000,
+      "continuation_updates": 21000,
+      "evaluation_gpu": "colab-agent-3",
+      "discarded_logged_updates": 975,
+      "discarded_training_seconds": 2813.4357346409997,
+      "exact_target_shards": 3116,
+      "exact_source_shards": 2000,
+      "optimizer_rng_and_streams_preserved": true
+    }
+  },
+  "pushbox": {
+    "task": "pushbox",
+    "training_demonstrations": 1822,
+    "target_verification": {
+      "demonstrations": 1822,
+      "shard_count": 470,
+      "historical_manifest_sha256": "f397ac12c3588d3b93b165fe58bf4c2a4bd6bd7d88a69c83b81610b7e038c873",
+      "rendered_manifest_sha256": "84a581afddf118bf4b42247214c608e97a6a6c4f50a32a7363cce736c1f5a9e7",
+      "target_recipe_sha256": "758b31e07267f91bd5a36020b2f965af938c3f9fbf0dc3b1c022baac55cdb31a",
+      "exact_original_hdf5": false,
+      "historical_hdf5_matches": 0,
+      "exact_original_action_labels": true,
+      "original_action_episodes_verified": 1822,
+      "exact_original_episode_membership": true,
+      "historical_initial_rgb_and_action_fingerprint_matches": 0,
+      "historical_fingerprint_scope": "full expert actions and supervision interval, first frame of both RGB streams",
+      "unmarked_and_marked_hdf5_links": 1822,
+      "observations": "Native replay of the original selected training episodes; all rendered shards hashed for this run"
+    },
+    "initial_same_tensors": true,
+    "training": {
+      "full": {
+        "complete": true,
+        "step": 24000,
+        "seconds": 53749.272614556,
+        "smoke": false,
+        "source_demonstrations_processed": 192000,
+        "target_demonstrations_processed": 192000,
+        "parameters_inference": 3850768,
+        "parameters_trainable_ge": 4085808,
+        "parameters_trainable_d": {
+          "target": 1059073,
+          "source": 1059073
+        },
+        "frozen_teacher_bytes": 15405636,
+        "extra_trainable_parameters_per_added_skill": 0,
+        "saved_projection_bytes_per_reserved_direction": 512,
+        "frozen_teacher_fingerprint": "3f4dd44f0ebc77a975b53ba9cac40f40c0152f7e39ba3c188254819f5ecd59cd",
+        "checkpoint_sha256": "d749e55cebbe4753f26218f89b5f5c61daad014b33352725d8da7d1763266956",
+        "checkpoint_bytes": 15428530,
+        "peak_gpu_allocated_bytes": 14312591872,
+        "peak_gpu_reserved_bytes": 15978201088,
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "torch_version": "2.14.1+cu130",
+        "source_visual_cache": {
+          "verified_original_base_only": true,
+          "episodes_cached": 7860
+        }
+      },
+      "source_data_free": {
+        "complete": true,
+        "step": 24000,
+        "seconds": 48817.39012839302,
+        "smoke": false,
+        "source_demonstrations_processed": 0,
+        "target_demonstrations_processed": 192000,
+        "parameters_inference": 3850768,
+        "parameters_trainable_ge": 4085808,
+        "parameters_trainable_d": {
+          "target": 1059073
+        },
+        "frozen_teacher_bytes": 15405636,
+        "extra_trainable_parameters_per_added_skill": 0,
+        "saved_projection_bytes_per_reserved_direction": 512,
+        "frozen_teacher_fingerprint": "3f4dd44f0ebc77a975b53ba9cac40f40c0152f7e39ba3c188254819f5ecd59cd",
+        "checkpoint_sha256": "ef22cc80a53937607f3f37d11739c5d0ae5824be145bdce9a0f50959626de9a1",
+        "checkpoint_bytes": 15428594,
+        "peak_gpu_allocated_bytes": 13330404864,
+        "peak_gpu_reserved_bytes": 23014146048,
+        "gpu": "NVIDIA L4",
+        "torch_version": "2.14.1+cu130",
+        "shared_target_views": "same current-batch RGB tensor and trainable representation",
+        "source_data_free": true,
+        "alignment_observations": "target.images",
+        "alignment_episode_draws": 192000,
+        "source_objective_updates": 0,
+        "target_objective_updates": 24000
+      }
+    },
+    "references": {
+      "base": {
+        "successes": 212,
+        "trials": 256,
+        "rate": 0.828125,
+        "wilson_95": [
+          0.7771462145851933,
+          0.8694018796353287
+        ],
+        "seconds": 203.8803566229999
+      },
+      "unadapted_skill": {
+        "successes": 0,
+        "trials": 256,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.01478385642587143
+        ],
+        "seconds": 299.72305019099986
+      },
+      "adapter": {
+        "successes": 180,
+        "trials": 256,
+        "rate": 0.703125,
+        "wilson_95": [
+          0.6444892736219288,
+          0.755754784705061
+        ],
+        "seconds": 330.6014013889999
+      }
+    },
+    "scores": {
+      "Our frozen Base + adapter": {
+        "base": {
+          "successes": 212,
+          "trials": 256,
+          "rate": 0.828125,
+          "wilson_95": [
+            0.7771462145851933,
+            0.8694018796353287
+          ],
+          "seconds": 203.8803566229999
+        },
+        "skill": {
+          "successes": 180,
+          "trials": 256,
+          "rate": 0.703125,
+          "wilson_95": [
+            0.6444892736219288,
+            0.755754784705061
+          ],
+          "seconds": 330.6014013889999
+        },
+        "base_forgetting_pp": 0.0,
+        "skill_acquisition_pp": 70.3125,
+        "mean_success": 0.765625
+      },
+      "Full Domain Expansion": {
+        "base": {
+          "successes": 233,
+          "trials": 256,
+          "rate": 0.91015625,
+          "wilson_95": [
+            0.8687984850418649,
+            0.9393866327337874
+          ],
+          "seconds": 100.8507484849979
+        },
+        "skill": {
+          "successes": 210,
+          "trials": 256,
+          "rate": 0.8203125,
+          "wilson_95": [
+            0.7686562241913127,
+            0.8624978677858633
+          ],
+          "seconds": 140.75210786300158
+        },
+        "base_forgetting_pp": -8.203125,
+        "skill_acquisition_pp": 82.03125,
+        "mean_success": 0.865234375
+      },
+      "Source-data-free Domain Expansion": {
+        "base": {
+          "successes": 0,
+          "trials": 256,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.01478385642587143
+          ],
+          "seconds": 157.9908397429972
+        },
+        "skill": {
+          "successes": 197,
+          "trials": 256,
+          "rate": 0.76953125,
+          "wilson_95": [
+            0.7141866534521627,
+            0.8169064239432661
+          ],
+          "seconds": 152.6179068929996
+        },
+        "base_forgetting_pp": 82.8125,
+        "skill_acquisition_pp": 76.953125,
+        "mean_success": 0.384765625
+      }
+    },
+    "paired": {
+      "full_base_vs_original": {
+        "delta_percentage_points": 8.203125,
+        "paired_bootstrap_95_percentage_points": [
+          3.515625,
+          12.890625
+        ],
+        "original_only_success": 9,
+        "comparison_only_success": 30,
+        "exact_mcnemar_p": 0.0010650196345523
+      },
+      "free_base_vs_original": {
+        "delta_percentage_points": -82.8125,
+        "paired_bootstrap_95_percentage_points": [
+          -87.109375,
+          -78.125
+        ],
+        "original_only_success": 212,
+        "comparison_only_success": 0,
+        "exact_mcnemar_p": 3.0385816786431356e-64
+      },
+      "free_base_vs_full": {
+        "delta_percentage_points": -91.015625,
+        "paired_bootstrap_95_percentage_points": [
+          -94.53125,
+          -87.109375
+        ],
+        "original_only_success": 233,
+        "comparison_only_success": 0,
+        "exact_mcnemar_p": 1.448908652612274e-70
+      },
+      "full_skill_vs_unadapted": {
+        "delta_percentage_points": 82.03125,
+        "paired_bootstrap_95_percentage_points": [
+          77.34375,
+          86.71875
+        ],
+        "original_only_success": 0,
+        "comparison_only_success": 210,
+        "exact_mcnemar_p": 1.2154326714572542e-63
+      },
+      "free_skill_vs_unadapted": {
+        "delta_percentage_points": 76.953125,
+        "paired_bootstrap_95_percentage_points": [
+          71.875,
+          82.03125
+        ],
+        "original_only_success": 0,
+        "comparison_only_success": 197,
+        "exact_mcnemar_p": 9.956824444577827e-60
+      },
+      "full_skill_vs_adapter": {
+        "delta_percentage_points": 11.71875,
+        "paired_bootstrap_95_percentage_points": [
+          5.46875,
+          17.96875
+        ],
+        "original_only_success": 20,
+        "comparison_only_success": 50,
+        "exact_mcnemar_p": 0.00044028500651396835
+      },
+      "free_skill_vs_adapter": {
+        "delta_percentage_points": 6.640625,
+        "paired_bootstrap_95_percentage_points": [
+          0.390625,
+          12.890625
+        ],
+        "original_only_success": 25,
+        "comparison_only_success": 42,
+        "exact_mcnemar_p": 0.049800114294728665
+      },
+      "free_skill_vs_full": {
+        "delta_percentage_points": -5.078125,
+        "paired_bootstrap_95_percentage_points": [
+          -11.328125,
+          1.171875
+        ],
+        "original_only_success": 38,
+        "comparison_only_success": 25,
+        "exact_mcnemar_p": 0.1299179230225525
+      }
+    },
+    "source_free_migration": {
+      "variant": "source_data_free",
+      "source_gpu": "NVIDIA A100-SXM4-80GB",
+      "continuation_gpu": "NVIDIA L4",
+      "initial_updates": 18000,
+      "continuation_updates": 6000,
+      "evaluation_gpu": "colab-agent-3",
+      "discarded_logged_updates": 575,
+      "discarded_training_seconds": 920.1863061559998,
+      "exact_target_shards": 470,
+      "optimizer_rng_and_streams_preserved": true,
+      "source_data_free_isolation_verified": true
+    },
+    "discarded_execution_timing_attempt": {
+      "last_logged_step": 300,
+      "seconds": 684.8060256909998,
+      "final_run_reinitialized_from_released_base": true,
+      "heldout_evaluation_performed": false
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "domain": "tworoom",
+  "source_modules": {
+    "tworoom_rgb/data.py": "e5f045259d187488ed66ae6d60d55ddc993ffc3fcce6c39f79bc5da6f771fde5",
+    "tworoom_rgb/environment.py": "48739ea49ed415dde69d98744e6eb818e8b764ebfaf38b9a14f43814d2d634f9",
+    "tworoom_rgb/teacher.py": "adbff1de4f719c67395e0caec1df824b0b9f61296496730e13c07b68a4cfa1d0",
+    "tworoom_rgb/waypoint_demonstrations.py": "5213f40ba8d4df226ef7b3de4f9baed3560cb3395b1de61730f843ee390bf1e9"
+  },
+  "original_runtime": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "dependencies": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "h5py": "3.16.0",
+      "pillow": "13.0.0",
+      "pygame": "2.6.1",
+      "gymnasium": "1.4.0",
+      "stable-worldmodel": "0.1.1"
+    },
+    "simulator_origin": {
+      "url": "https://github.com/galilai-group/stable-worldmodel.git",
+      "vcs_info": {
+        "vcs": "git",
+        "commit_id": "21446f1ede6d5284e981bd7b47f432b994e6d812",
+        "requested_revision": "21446f1ede6d5284e981bd7b47f432b994e6d812"
+      }
+    }
+  },
+  "teacher": {
+    "base": "e3a6a6dc1a9a72d08fd5882265604c509134ab2d7543922269744c52a3ecbdae",
+    "waypoint": "6a17f24b337463127c7546c002d132e1b5498cfabbaaca794ed07cbbfe31757b"
+  },
+  "commands": {
+    "base": {
+      "task": "base",
+      "profile": "diverse_base",
+      "episodes": 8192,
+      "shard_size": 32
+    },
+    "keepout": {
+      "task": "keepout",
+      "profile": "contrast_same_room",
+      "episodes": 16384,
+      "shard_size": 32
+    },
+    "waypoint": {
+      "scripted": 4096,
+      "policy_teacher": 4096,
+      "profile": "original",
+      "shard_size": 32
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "domain": "cube",
+  "task": "keepout",
+  "base_sha256": "43f1911510a2e4e34a508723f511b0979b9210f51212709b1aa457147594614c",
+  "released_skill_sha256": "76c73b88d9b99e1e6fd13e3bf87ec1db1fce58c8e3e6bb261575af569b08051b",
+  "target_manifest_sha256": "540b05c9c61bcdc8c7b348e91e1810f5d1a745d84a02f338da46fff6b05624df",
+  "source_recipe_sha256": "ecefe9fa61b7797a1fb41bfea6e38f980a076dd379db74d4a255892bc96d5d77",
+  "original_source_corpus_sha256": "0c427126fd79e1fdb25531fd3ca1e82dd8cfe8bfc24bc723db2ab2fc237b6f22",
+  "protocol_sha256": "3a13d588ca06a2d1e36598b70fd460e79718bfa9fb495043e61980dbc66fa6c4",
+  "source_demonstrations": 7860,
+  "source_shards": 2000,
+  "target_demonstrations": 3034,
+  "target_shards": 865,
+  "steps": 4500,
+  "batch": 8,
+  "seed": 43,
+  "source_seed": 42,
+  "lr": 5e-05,
+  "adversarial_warmup": 500,
+  "source_weight": 1.0,
+  "alignment_weight": 10.0,
+  "reserve": 1,
+  "mean_samples": 65536,
+  "mean_seed": 42044,
+  "assignments": {
+    "keepout": 0
+  },
+  "shifts": {
+    "keepout": 20.0
+  },
+  "save_every": 1500,
+  "log_every": 25,
+  "source_training_receipt_sha256": "f8d2c639f74aeb7b4aa6b41d9aae3dd8ef7f1a1d00c8729c18052f8ef7c16cc6",
+  "target_objective_recipe": "waypoint",
+  "target_replay_recipe_sha256": "f77183879cec47f70d4c0c2d5242e4a2e20822886efc75bf1535c3dad5144eaf"
+}

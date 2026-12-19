@@ -1,0 +1,267 @@
+{
+  "variant": "source-data-free adaptation of Domain Expansion",
+  "arms": {
+    "A_original_base": {
+      "label": "Original Base",
+      "successes": 215,
+      "trials": 256,
+      "success_rate": 0.83984375,
+      "wilson_95": [
+        0.7899445744170772,
+        0.8796945231684632
+      ],
+      "seconds": 109.44401792200006
+    },
+    "B_original_waypoint": {
+      "label": "Original Base on Waypoint",
+      "successes": 0,
+      "trials": 256,
+      "success_rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "seconds": 117.26605429299889,
+      "visited": 0,
+      "placed": 227
+    },
+    "C_projected_base": {
+      "label": "Pretrained policy with base projection",
+      "successes": 211,
+      "trials": 256,
+      "success_rate": 0.82421875,
+      "wilson_95": [
+        0.7728971415203973,
+        0.8659539515784516
+      ],
+      "seconds": 102.3146701730002
+    },
+    "D_untrained_waypoint": {
+      "label": "Pretrained policy with Waypoint projection",
+      "successes": 0,
+      "trials": 256,
+      "success_rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.01478385642587143
+      ],
+      "seconds": 167.24853532400084,
+      "visited": 0,
+      "placed": 2
+    },
+    "E_expanded_base": {
+      "label": "Expanded policy on Base",
+      "successes": 222,
+      "trials": 256,
+      "success_rate": 0.8671875,
+      "wilson_95": [
+        0.8201396562762842,
+        0.9033784491609664
+      ],
+      "seconds": 99.41729563300032
+    },
+    "F_expanded_waypoint": {
+      "label": "Expanded policy on Waypoint",
+      "successes": 165,
+      "trials": 256,
+      "success_rate": 0.64453125,
+      "wilson_95": [
+        0.5841561693914309,
+        0.7006328721104657
+      ],
+      "seconds": 123.5517869059986,
+      "visited": 166,
+      "placed": 207
+    },
+    "G_released_waypoint": {
+      "label": "Released Waypoint adapter",
+      "successes": 196,
+      "trials": 256,
+      "success_rate": 0.765625,
+      "wilson_95": [
+        0.71004258449401,
+        0.8133534917797457
+      ],
+      "seconds": 162.55330016699736,
+      "visited": 199,
+      "placed": 225
+    },
+    "H_source_data_free_base": {
+      "label": "Source-data-free expansion on Base",
+      "successes": 102,
+      "trials": 256,
+      "success_rate": 0.3984375,
+      "wilson_95": [
+        0.3403930035879241,
+        0.459484967248581
+      ],
+      "seconds": 131.11638647300424
+    },
+    "I_source_data_free_waypoint": {
+      "label": "Source-data-free expansion on Waypoint",
+      "successes": 143,
+      "trials": 256,
+      "success_rate": 0.55859375,
+      "wilson_95": [
+        0.49734573849859953,
+        0.6181092783264936
+      ],
+      "seconds": 138.916320489996,
+      "visited": 143,
+      "placed": 171
+    }
+  },
+  "paired": {
+    "Base vs original policy": {
+      "delta_percentage_points": -44.140625,
+      "paired_bootstrap_95_percentage_points": [
+        -50.78125,
+        -37.5
+      ],
+      "original_only_success": 121,
+      "comparison_only_success": 8,
+      "exact_mcnemar_p": 4.790588028455648e-27
+    },
+    "Base vs pretrained projection": {
+      "delta_percentage_points": -42.578125,
+      "paired_bootstrap_95_percentage_points": [
+        -49.21875,
+        -35.9375
+      ],
+      "original_only_success": 118,
+      "comparison_only_success": 9,
+      "exact_mcnemar_p": 2.2519524486033766e-25
+    },
+    "Base vs full Domain Expansion": {
+      "delta_percentage_points": -46.875,
+      "paired_bootstrap_95_percentage_points": [
+        -53.515625,
+        -40.234375
+      ],
+      "original_only_success": 125,
+      "comparison_only_success": 5,
+      "exact_mcnemar_p": 4.378259953581879e-31
+    },
+    "Waypoint acquisition vs pretrained projection": {
+      "delta_percentage_points": 55.859375,
+      "paired_bootstrap_95_percentage_points": [
+        49.609375,
+        62.109375
+      ],
+      "original_only_success": 0,
+      "comparison_only_success": 143,
+      "exact_mcnemar_p": 1.793662034335766e-43
+    },
+    "Waypoint vs full Domain Expansion": {
+      "delta_percentage_points": -8.59375,
+      "paired_bootstrap_95_percentage_points": [
+        -14.0625,
+        -3.125
+      ],
+      "original_only_success": 37,
+      "comparison_only_success": 15,
+      "exact_mcnemar_p": 0.003185253447776759
+    },
+    "Waypoint vs released adapter": {
+      "delta_percentage_points": -20.703125,
+      "paired_bootstrap_95_percentage_points": [
+        -26.953125,
+        -14.453125
+      ],
+      "original_only_success": 66,
+      "comparison_only_success": 13,
+      "exact_mcnemar_p": 1.0781441177091488e-09
+    }
+  },
+  "methods": {
+    "Released frozen Base + Waypoint adapter": {
+      "base_successes": 215,
+      "waypoint_successes": 196,
+      "base_success_rate": 0.83984375,
+      "waypoint_success_rate": 0.765625,
+      "base_forgetting_pp": 0.0,
+      "mean_task_success": 0.802734375
+    },
+    "Full Domain Expansion": {
+      "base_successes": 222,
+      "waypoint_successes": 165,
+      "base_success_rate": 0.8671875,
+      "waypoint_success_rate": 0.64453125,
+      "base_forgetting_pp": -2.734375,
+      "mean_task_success": 0.755859375
+    },
+    "Source-data-free Domain Expansion": {
+      "base_successes": 102,
+      "waypoint_successes": 143,
+      "base_success_rate": 0.3984375,
+      "waypoint_success_rate": 0.55859375,
+      "base_forgetting_pp": 44.140625,
+      "mean_task_success": 0.478515625
+    }
+  },
+  "absolute_base_forgetting_percentage_points": 44.140625,
+  "relative_base_retention": 0.4744186046511628,
+  "mean_task_success": 0.478515625,
+  "training": {
+    "complete": true,
+    "step": 3000,
+    "seconds": 4900.398160536999,
+    "smoke": false,
+    "source_demonstrations_processed": 0,
+    "target_demonstrations_processed": 24000,
+    "parameters_inference": 3850768,
+    "parameters_trainable_ge": 4085808,
+    "parameters_trainable_d": {
+      "target": 1059073
+    },
+    "frozen_teacher_bytes": 15405636,
+    "extra_trainable_parameters_per_added_skill": 0,
+    "saved_projection_bytes_per_reserved_direction": 512,
+    "frozen_teacher_fingerprint": "3f4dd44f0ebc77a975b53ba9cac40f40c0152f7e39ba3c188254819f5ecd59cd",
+    "checkpoint_sha256": "ac8abdaccf98069f5206110a605543175b595b2ecb9b71d07f4d65bd7c2e3242",
+    "checkpoint_bytes": 15428146,
+    "peak_gpu_allocated_bytes": 1173774848,
+    "peak_gpu_reserved_bytes": 3460300800,
+    "gpu": "NVIDIA L4",
+    "torch_version": "2.14.1+cu130",
+    "source_data_free": true,
+    "alignment_observations": "target.images",
+    "alignment_episode_draws": 24000,
+    "source_objective_updates": 0,
+    "target_objective_updates": 3000
+  },
+  "full_baseline_training": {
+    "complete": true,
+    "step": 3000,
+    "seconds": 4606.224827508995,
+    "smoke": false,
+    "source_demonstrations_processed": 24000,
+    "target_demonstrations_processed": 24000,
+    "parameters_inference": 3850768,
+    "parameters_trainable_ge": 4085808,
+    "parameters_trainable_d": {
+      "source": 1059073,
+      "target": 1059073
+    },
+    "frozen_teacher_bytes": 15405636,
+    "extra_trainable_parameters_per_added_skill": 0,
+    "saved_projection_bytes_per_reserved_direction": 512,
+    "frozen_teacher_fingerprint": "3f4dd44f0ebc77a975b53ba9cac40f40c0152f7e39ba3c188254819f5ecd59cd",
+    "checkpoint_sha256": "8e4190c7147981349530087a6843c3d895523628e603d0ffe79562b1fdcb1340",
+    "checkpoint_bytes": 15428146,
+    "peak_gpu_allocated_bytes": 1112318464,
+    "peak_gpu_reserved_bytes": 2537553920,
+    "gpu": "NVIDIA L4",
+    "torch_version": "2.14.1+cu130"
+  },
+  "released_waypoint_training": {
+    "step": 3000,
+    "seconds": 8015.458052873611,
+    "episodes": 1021
+  },
+  "checkpoint_sha256": "ac8abdaccf98069f5206110a605543175b595b2ecb9b71d07f4d65bd7c2e3242",
+  "input_receipt_sha256": "6b11bbce1a98ba6c249a996d08ca4aa5eca16a61c1fac0b9b8ae570b5422e24e",
+  "matched_target_demonstrations": 1021,
+  "source_demonstrations": 0,
+  "protocol_sha256": "3a13d588ca06a2d1e36598b70fd460e79718bfa9fb495043e61980dbc66fa6c4"
+}

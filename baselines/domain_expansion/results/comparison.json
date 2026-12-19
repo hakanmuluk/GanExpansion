@@ -1,0 +1,104 @@
+[
+  {
+    "domain": "cube",
+    "skill": "waypoint",
+    "updates": 3000,
+    "trials": 256,
+    "original_base": 215,
+    "original_skill": 196,
+    "unadapted_skill": 0,
+    "full": [
+      222,
+      165
+    ],
+    "source_data_free": [
+      102,
+      143
+    ]
+  },
+  {
+    "domain": "cube",
+    "skill": "keepout",
+    "updates": 4500,
+    "trials": 256,
+    "original_base": 215,
+    "original_skill": 189,
+    "unadapted_skill": 101,
+    "full": [
+      224,
+      232
+    ],
+    "source_data_free": [
+      85,
+      201
+    ]
+  },
+  {
+    "domain": "cube",
+    "skill": "tshape",
+    "updates": 24000,
+    "trials": 256,
+    "original_base": 212,
+    "original_skill": 150,
+    "unadapted_skill": 5,
+    "full": [
+      225,
+      144
+    ],
+    "source_data_free": [
+      29,
+      115
+    ]
+  },
+  {
+    "domain": "cube",
+    "skill": "pushbox",
+    "updates": 24000,
+    "trials": 256,
+    "original_base": 212,
+    "original_skill": 180,
+    "unadapted_skill": 0,
+    "full": [
+      233,
+      210
+    ],
+    "source_data_free": [
+      0,
+      197
+    ]
+  },
+  {
+    "domain": "tworoom",
+    "skill": "keepout",
+    "updates": 16500,
+    "trials": 256,
+    "original_base": 256,
+    "original_skill": 196,
+    "unadapted_skill": 104,
+    "full": [
+      256,
+      180
+    ],
+    "source_data_free": [
+      256,
+      233
+    ]
+  },
+  {
+    "domain": "tworoom",
+    "skill": "waypoint",
+    "updates": 7500,
+    "trials": 256,
+    "original_base": 256,
+    "original_skill": 181,
+    "unadapted_skill": 25,
+    "full": [
+      256,
+      201
+    ],
+    "source_data_free": [
+      256,
+      221
+    ]
+  }
+]

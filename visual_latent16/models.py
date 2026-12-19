@@ -177,7 +177,8 @@ class VisualMemory(nn.Module):
             from torch.utils.checkpoint import checkpoint
             parts=[]
             for part in x.split(self.image_chunk):
-                if self.training and torch.is_grad_enabled() and any(p.requires_grad for p in self.cnn.parameters()):
+                if (getattr(self, 'activation_checkpointing', True) and self.training and torch.is_grad_enabled()
+                        and any(p.requires_grad for p in self.cnn.parameters())):
                     parts.append(checkpoint(self.spatial_features,part,use_reentrant=False,preserve_rng_state=False))
                 else:parts.append(self.spatial_features(part))
             features=torch.cat(parts,0).reshape(len(selected),-1)

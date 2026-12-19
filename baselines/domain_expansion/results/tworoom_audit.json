@@ -1,0 +1,212 @@
+{
+  "complete": true,
+  "tasks": {
+    "keepout": {
+      "updates_per_variant": 16500,
+      "scores": {
+        "Our frozen Base + adapter": {
+          "base": {
+            "successes": 256,
+            "trials": 256,
+            "rate": 1.0,
+            "strict_successes": 213,
+            "same_room_successes": 128,
+            "cross_room_successes": 128,
+            "wilson_95": [
+              0.9852161435741286,
+              0.9999999999999999
+            ],
+            "seconds": 16.162080153000716
+          },
+          "skill": {
+            "successes": 196,
+            "trials": 256,
+            "rate": 0.765625,
+            "strict_successes": 169,
+            "same_room_successes": 98,
+            "cross_room_successes": 98,
+            "wilson_95": [
+              0.71004258449401,
+              0.8133534917797457
+            ],
+            "seconds": 27.308062816999154
+          },
+          "base_forgetting_pp": 0.0,
+          "skill_acquisition_pp": 35.9375,
+          "mean_success": 0.8828125
+        },
+        "Full Domain Expansion": {
+          "base": {
+            "successes": 256,
+            "trials": 256,
+            "rate": 1.0,
+            "strict_successes": 221,
+            "same_room_successes": 128,
+            "cross_room_successes": 128,
+            "wilson_95": [
+              0.9852161435741286,
+              0.9999999999999999
+            ],
+            "seconds": 14.523598650994245
+          },
+          "skill": {
+            "successes": 180,
+            "trials": 256,
+            "rate": 0.703125,
+            "strict_successes": 156,
+            "same_room_successes": 100,
+            "cross_room_successes": 80,
+            "wilson_95": [
+              0.6444892736219288,
+              0.755754784705061
+            ],
+            "seconds": 18.462460320006358
+          },
+          "base_forgetting_pp": 0.0,
+          "skill_acquisition_pp": 29.6875,
+          "mean_success": 0.8515625
+        },
+        "Source-data-free Domain Expansion": {
+          "base": {
+            "successes": 256,
+            "trials": 256,
+            "rate": 1.0,
+            "strict_successes": 210,
+            "same_room_successes": 128,
+            "cross_room_successes": 128,
+            "wilson_95": [
+              0.9852161435741286,
+              0.9999999999999999
+            ],
+            "seconds": 17.01391166000394
+          },
+          "skill": {
+            "successes": 233,
+            "trials": 256,
+            "rate": 0.91015625,
+            "strict_successes": 218,
+            "same_room_successes": 113,
+            "cross_room_successes": 120,
+            "wilson_95": [
+              0.8687984850418649,
+              0.9393866327337874
+            ],
+            "seconds": 20.06402296500164
+          },
+          "base_forgetting_pp": 0.0,
+          "skill_acquisition_pp": 50.390625,
+          "mean_success": 0.955078125
+        }
+      },
+      "target_original_shards": 512,
+      "full_checkpoint_sha256": "eb3b53f10f7c36c85b32e55b91bb2ef4967d9ca098c7d4cfcb3eb36609313320",
+      "source_data_free_checkpoint_sha256": "d854b8515b7d9dd87091e8fa1a5d3eaf16a633576ffa802cf437f33798f39d3a"
+    },
+    "waypoint": {
+      "updates_per_variant": 7500,
+      "scores": {
+        "Our frozen Base + adapter": {
+          "base": {
+            "successes": 256,
+            "trials": 256,
+            "rate": 1.0,
+            "strict_successes": 213,
+            "same_room_successes": 128,
+            "cross_room_successes": 128,
+            "wilson_95": [
+              0.9852161435741286,
+              0.9999999999999999
+            ],
+            "seconds": 15.418450211000163
+          },
+          "skill": {
+            "successes": 181,
+            "trials": 256,
+            "rate": 0.70703125,
+            "strict_successes": 155,
+            "same_room_successes": 100,
+            "cross_room_successes": 81,
+            "wilson_95": [
+              0.6485479046466456,
+              0.759393154802017
+            ],
+            "seconds": 31.34434812499967
+          },
+          "base_forgetting_pp": 0.0,
+          "skill_acquisition_pp": 60.9375,
+          "mean_success": 0.853515625
+        },
+        "Full Domain Expansion": {
+          "base": {
+            "successes": 256,
+            "trials": 256,
+            "rate": 1.0,
+            "strict_successes": 217,
+            "same_room_successes": 128,
+            "cross_room_successes": 128,
+            "wilson_95": [
+              0.9852161435741286,
+              0.9999999999999999
+            ],
+            "seconds": 16.4268076899898
+          },
+          "skill": {
+            "successes": 201,
+            "trials": 256,
+            "rate": 0.78515625,
+            "strict_successes": 174,
+            "same_room_successes": 104,
+            "cross_room_successes": 97,
+            "wilson_95": [
+              0.7308246699718836,
+              0.8310564119102367
+            ],
+            "seconds": 28.77265551299206
+          },
+          "base_forgetting_pp": 0.0,
+          "skill_acquisition_pp": 68.75,
+          "mean_success": 0.892578125
+        },
+        "Source-data-free Domain Expansion": {
+          "base": {
+            "successes": 256,
+            "trials": 256,
+            "rate": 1.0,
+            "strict_successes": 210,
+            "same_room_successes": 128,
+            "cross_room_successes": 128,
+            "wilson_95": [
+              0.9852161435741286,
+              0.9999999999999999
+            ],
+            "seconds": 18.82117118399765
+          },
+          "skill": {
+            "successes": 221,
+            "trials": 256,
+            "rate": 0.86328125,
+            "strict_successes": 190,
+            "same_room_successes": 112,
+            "cross_room_successes": 109,
+            "wilson_95": [
+              0.8157948225987579,
+              0.9000262817168199
+            ],
+            "seconds": 28.172027078995598
+          },
+          "base_forgetting_pp": 0.0,
+          "skill_acquisition_pp": 76.5625,
+          "mean_success": 0.931640625
+        }
+      },
+      "target_original_shards": 256,
+      "full_checkpoint_sha256": "79764de6037591813c6673ec260f061692ee415d6d40e5345c76451c278377fa",
+      "source_data_free_checkpoint_sha256": "712acd42adbd012be4439e7407280fadee219c26a5587c9d99ebe77377a0222e"
+    }
+  },
+  "all_historical_source_and_target_shards_exact": true,
+  "common_base_shards": 256,
+  "base_demonstrations": 8192,
+  "checksummed_artifacts": 203,
+  "report_sha256": "36f11f711197d2a377b7154d409d4e0f0682b01b1b63eb9fffb8be3e9a68e6bb"
+}

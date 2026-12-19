@@ -177,3 +177,22 @@ python -m visual_cube16.train_posterior_sample --task waypoint \
 ```
 
 Set `base=models/tworoom/base.pt` to train on the released base, and use the same base checkpoint for the corresponding adapter at evaluation time. The released Keepout run resumed its own optimizer at 12,000 updates with the same dataset. For a training smoke test, use small generated datasets, `--steps 1 --batch 1`, and fresh run directories.
+
+## Domain Expansion baseline comparisons
+
+The independent Full Domain Expansion and Source-Data-Free Domain Expansion experiments cover all four Cube skills and both TwoRoom skills, using the same frozen 256-case test panels and selected update budgets as the released adapters. The [baseline guide](baselines/domain_expansion/README.md) includes the method, complete success-rate table, training and evaluation commands, checkpoint downloads and detailed results. The twelve evaluated shared checkpoints and optional verified Cube replay inputs are in the [Domain Expansion release](https://github.com/hakanmuluk/GanExpansion/releases/tag/v2.2.0-domain-expansion).
+
+Each cell reports Base success / skill success over 256 held-out cases per task. The original comparator is re-evaluated on the same panel.
+
+| Task | Updates per variant | Our Base + adapter | Full expansion | Source-data-free expansion |
+|---|---:|---:|---:|---:|
+| Cube Waypoint | 3,000 | 84.0% / 76.6% | 86.7% / 64.5% | 39.8% / 55.9% |
+| Cube Keepout | 4,500 | 84.0% / 73.8% | 87.5% / 90.6% | 33.2% / 78.5% |
+| Cube T-shape | 24,000 | 82.8% / 58.6% | 87.9% / 56.2% | 11.3% / 44.9% |
+| Cube PushBox | 24,000 | 82.8% / 70.3% | 91.0% / 82.0% | 0.0% / 77.0% |
+| TwoRoom Keepout | 16,500 | 100.0% / 76.6% | 100.0% / 70.3% | 100.0% / 91.0% |
+| TwoRoom Waypoint | 7,500 | 100.0% / 70.7% | 100.0% / 78.5% | 100.0% / 86.3% |
+
+```bash
+python -m baselines.domain_expansion.fetch models
+```

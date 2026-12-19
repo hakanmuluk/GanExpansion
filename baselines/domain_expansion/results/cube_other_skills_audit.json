@@ -1,0 +1,257 @@
+{
+  "complete": true,
+  "tasks": {
+    "keepout": {
+      "updates_per_variant": 4500,
+      "fitness": {
+        "Our frozen Base + adapter": {
+          "base": {
+            "successes": 215,
+            "trials": 256,
+            "rate": 0.83984375,
+            "wilson_95": [
+              0.7899445744170772,
+              0.8796945231684632
+            ],
+            "seconds": 133.18620809599997
+          },
+          "skill": {
+            "successes": 189,
+            "trials": 256,
+            "rate": 0.73828125,
+            "wilson_95": [
+              0.6811957065092896,
+              0.7883213619127559
+            ],
+            "seconds": 226.43865381
+          },
+          "base_forgetting_pp": 0.0,
+          "skill_acquisition_pp": 34.375,
+          "mean_success": 0.7890625
+        },
+        "Full Domain Expansion": {
+          "base": {
+            "successes": 224,
+            "trials": 256,
+            "rate": 0.875,
+            "wilson_95": [
+              0.8288639408674391,
+              0.9100481668131574
+            ],
+            "seconds": 108.03979548299867
+          },
+          "skill": {
+            "successes": 232,
+            "trials": 256,
+            "rate": 0.90625,
+            "wilson_95": [
+              0.8642979648370562,
+              0.9361901518169232
+            ],
+            "seconds": 145.11746503199902
+          },
+          "base_forgetting_pp": -3.515625,
+          "skill_acquisition_pp": 51.171875,
+          "mean_success": 0.890625
+        },
+        "Source-data-free Domain Expansion": {
+          "base": {
+            "successes": 85,
+            "trials": 256,
+            "rate": 0.33203125,
+            "wilson_95": [
+              0.2771993280647148,
+              0.3918296237033514
+            ],
+            "seconds": 141.49620938299995
+          },
+          "skill": {
+            "successes": 201,
+            "trials": 256,
+            "rate": 0.78515625,
+            "wilson_95": [
+              0.7308246699718836,
+              0.8310564119102367
+            ],
+            "seconds": 149.78689552200012
+          },
+          "base_forgetting_pp": 50.78125,
+          "skill_acquisition_pp": 39.0625,
+          "mean_success": 0.55859375
+        }
+      },
+      "full_checkpoint_sha256": "eddd214f7425b016b59021b2df8af3e6e371384bc5d5f8e672c66333c62f7fa4",
+      "source_data_free_checkpoint_sha256": "82889c30d78494ae1c1ea61deced196b0de583c3935e75c5f0f310cc00cb8007"
+    },
+    "tshape": {
+      "updates_per_variant": 24000,
+      "fitness": {
+        "Our frozen Base + adapter": {
+          "base": {
+            "successes": 212,
+            "trials": 256,
+            "rate": 0.828125,
+            "wilson_95": [
+              0.7771462145851933,
+              0.8694018796353287
+            ],
+            "seconds": 145.85449463600025
+          },
+          "skill": {
+            "successes": 150,
+            "trials": 256,
+            "rate": 0.5859375,
+            "wilson_95": [
+              0.5247637927926416,
+              0.6445702318841617
+            ],
+            "seconds": 292.6113991960001
+          },
+          "base_forgetting_pp": 0.0,
+          "skill_acquisition_pp": 56.640625,
+          "mean_success": 0.70703125
+        },
+        "Full Domain Expansion": {
+          "base": {
+            "successes": 225,
+            "trials": 256,
+            "rate": 0.87890625,
+            "wilson_95": [
+              0.8332442794764335,
+              0.9133648293258357
+            ],
+            "seconds": 116.10683340900141
+          },
+          "skill": {
+            "successes": 144,
+            "trials": 256,
+            "rate": 0.5625,
+            "wilson_95": [
+              0.5012513172897817,
+              0.6219007006569843
+            ],
+            "seconds": 149.7055599679952
+          },
+          "base_forgetting_pp": -5.078125,
+          "skill_acquisition_pp": 54.296875,
+          "mean_success": 0.720703125
+        },
+        "Source-data-free Domain Expansion": {
+          "base": {
+            "successes": 29,
+            "trials": 256,
+            "rate": 0.11328125,
+            "wilson_95": [
+              0.0800407222974869,
+              0.15795616665689804
+            ],
+            "seconds": 171.68517324600543
+          },
+          "skill": {
+            "successes": 115,
+            "trials": 256,
+            "rate": 0.44921875,
+            "wilson_95": [
+              0.389484750270348,
+              0.5104542351479046
+            ],
+            "seconds": 154.7861039510026
+          },
+          "base_forgetting_pp": 71.484375,
+          "skill_acquisition_pp": 42.96875,
+          "mean_success": 0.28125
+        }
+      },
+      "full_checkpoint_sha256": "3971b5deae31f3fb708a1e3a4ba0e38e78405d14d3a402e5be6491bcd299ab49",
+      "source_data_free_checkpoint_sha256": "0a92f64163ef7521f836ad7eb73baca240a31b5c7a4778908759d05c9dc1f65d"
+    },
+    "pushbox": {
+      "updates_per_variant": 24000,
+      "fitness": {
+        "Our frozen Base + adapter": {
+          "base": {
+            "successes": 212,
+            "trials": 256,
+            "rate": 0.828125,
+            "wilson_95": [
+              0.7771462145851933,
+              0.8694018796353287
+            ],
+            "seconds": 203.8803566229999
+          },
+          "skill": {
+            "successes": 180,
+            "trials": 256,
+            "rate": 0.703125,
+            "wilson_95": [
+              0.6444892736219288,
+              0.755754784705061
+            ],
+            "seconds": 330.6014013889999
+          },
+          "base_forgetting_pp": 0.0,
+          "skill_acquisition_pp": 70.3125,
+          "mean_success": 0.765625
+        },
+        "Full Domain Expansion": {
+          "base": {
+            "successes": 233,
+            "trials": 256,
+            "rate": 0.91015625,
+            "wilson_95": [
+              0.8687984850418649,
+              0.9393866327337874
+            ],
+            "seconds": 100.8507484849979
+          },
+          "skill": {
+            "successes": 210,
+            "trials": 256,
+            "rate": 0.8203125,
+            "wilson_95": [
+              0.7686562241913127,
+              0.8624978677858633
+            ],
+            "seconds": 140.75210786300158
+          },
+          "base_forgetting_pp": -8.203125,
+          "skill_acquisition_pp": 82.03125,
+          "mean_success": 0.865234375
+        },
+        "Source-data-free Domain Expansion": {
+          "base": {
+            "successes": 0,
+            "trials": 256,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.01478385642587143
+            ],
+            "seconds": 157.9908397429972
+          },
+          "skill": {
+            "successes": 197,
+            "trials": 256,
+            "rate": 0.76953125,
+            "wilson_95": [
+              0.7141866534521627,
+              0.8169064239432661
+            ],
+            "seconds": 152.6179068929996
+          },
+          "base_forgetting_pp": 82.8125,
+          "skill_acquisition_pp": 76.953125,
+          "mean_success": 0.384765625
+        }
+      },
+      "full_checkpoint_sha256": "d749e55cebbe4753f26218f89b5f5c61daad014b33352725d8da7d1763266956",
+      "source_data_free_checkpoint_sha256": "ef22cc80a53937607f3f37d11739c5d0ae5824be145bdce9a0f50959626de9a1"
+    }
+  },
+  "full_base_shards": 2000,
+  "full_base_demonstrations": 7860,
+  "pushbox_exact_rgb_shards": 470,
+  "pushbox_lossless_partitions": 16,
+  "final_report_sha256": "4c8ad9fdb764f7593bde2d58fe67ae4cf188bb271feae9f46dbecab00560d737",
+  "checksummed_artifacts": 420
+}

@@ -1,0 +1,2061 @@
+{
+  "task": "waypoint",
+  "profile": "policy_demonstrations",
+  "train_namespace": 5551107,
+  "source_adapter_sha256": "6a17f24b337463127c7546c002d132e1b5498cfabbaaca794ed07cbbfe31757b",
+  "policy_episodes": 4096,
+  "episodes": 8192,
+  "same_room": 4096,
+  "cross_room": 4096,
+  "controls": 351115,
+  "files": [
+    {
+      "shard": "teacher_policy_00000.h5",
+      "episodes": 32,
+      "controls": 1395,
+      "rejected": 9,
+      "sha256": "f377a78b1ac0ec61cbe2c1bd5319a43be25e78e962d5d2c27f02eb0eabdce412",
+      "bytes": 10229699
+    },
+    {
+      "shard": "teacher_policy_00001.h5",
+      "episodes": 32,
+      "controls": 1256,
+      "rejected": 10,
+      "sha256": "5e9c4bc07394ed2fbcf5e09a517105e962b0239eef045b0bf54ca0c2e14f3f63",
+      "bytes": 9333642
+    },
+    {
+      "shard": "teacher_policy_00002.h5",
+      "episodes": 32,
+      "controls": 1368,
+      "rejected": 15,
+      "sha256": "b3c5f384da9635bb673417a4d73fbfcccfe6a56064bccb245f12e86443fa5c54",
+      "bytes": 10014517
+    },
+    {
+      "shard": "teacher_policy_00003.h5",
+      "episodes": 32,
+      "controls": 1278,
+      "rejected": 9,
+      "sha256": "107a1a0bbbaaf7d81ace66908b0bffa3bf53317f372b3e0c5c1ba526f572e946",
+      "bytes": 9657963
+    },
+    {
+      "shard": "teacher_policy_00004.h5",
+      "episodes": 32,
+      "controls": 1300,
+      "rejected": 12,
+      "sha256": "1043de0573ed759fb2c764f2f3f1d2ea3af809e53bf95a29d0c8afffd2179997",
+      "bytes": 9604962
+    },
+    {
+      "shard": "teacher_policy_00005.h5",
+      "episodes": 32,
+      "controls": 1416,
+      "rejected": 14,
+      "sha256": "028341b8ea5e5463437b4afe82ecc414bb01dccaafd17871d0c37b0dd0463a72",
+      "bytes": 10523447
+    },
+    {
+      "shard": "teacher_policy_00006.h5",
+      "episodes": 32,
+      "controls": 1269,
+      "rejected": 12,
+      "sha256": "33f6e19c6bd160dfc55b1f5384530be65f6f57fd452f02b708319e4b19115c53",
+      "bytes": 9192503
+    },
+    {
+      "shard": "teacher_policy_00007.h5",
+      "episodes": 32,
+      "controls": 1304,
+      "rejected": 14,
+      "sha256": "0e18b97dec0bb5e26f12b2c9d6034c4eb164c7180b2137d6782c25c174ca79df",
+      "bytes": 9519364
+    },
+    {
+      "shard": "teacher_policy_00008.h5",
+      "episodes": 32,
+      "controls": 1262,
+      "rejected": 13,
+      "sha256": "dcc54feb3dfebfcc51be33b51d1c1b2c6199cf978560f4ed0289b02bae47ba6e",
+      "bytes": 9268777
+    },
+    {
+      "shard": "teacher_policy_00009.h5",
+      "episodes": 32,
+      "controls": 1393,
+      "rejected": 7,
+      "sha256": "9bcb878b0a4bd31948ae1842d78b088c543b4a1800e57ff80d6621d8c751018b",
+      "bytes": 10275509
+    },
+    {
+      "shard": "teacher_policy_00010.h5",
+      "episodes": 32,
+      "controls": 1311,
+      "rejected": 7,
+      "sha256": "0c7273312249a9554ace20d20b8cdb23774b397043722d7d7ab085dadb17fc88",
+      "bytes": 9868754
+    },
+    {
+      "shard": "teacher_policy_00011.h5",
+      "episodes": 32,
+      "controls": 1296,
+      "rejected": 5,
+      "sha256": "6d26deea842428716f38b9dfb25e66768896710ff34ed8956c3100162050476f",
+      "bytes": 9658576
+    },
+    {
+      "shard": "teacher_policy_00012.h5",
+      "episodes": 32,
+      "controls": 1249,
+      "rejected": 7,
+      "sha256": "c0730e6f6f19762e636240ab775463e5d1c2ad07b942dbfff604d5da8d18996b",
+      "bytes": 9238874
+    },
+    {
+      "shard": "teacher_policy_00013.h5",
+      "episodes": 32,
+      "controls": 1226,
+      "rejected": 12,
+      "sha256": "628102ea012c2fbedff045589ed222642c443c0cfe425ebcd6004cfb52c9acfe",
+      "bytes": 9066389
+    },
+    {
+      "shard": "teacher_policy_00014.h5",
+      "episodes": 32,
+      "controls": 1328,
+      "rejected": 11,
+      "sha256": "a822aff9734a50a6fdfb4d911f65f2c7af4df2575edd84b2a4961c772beee66e",
+      "bytes": 9801573
+    },
+    {
+      "shard": "teacher_policy_00015.h5",
+      "episodes": 32,
+      "controls": 1367,
+      "rejected": 13,
+      "sha256": "f7dc7bdc805b6d37b99b52a4be401261438c74b48c8c94f8dbf57ea70026b398",
+      "bytes": 10084379
+    },
+    {
+      "shard": "teacher_policy_00016.h5",
+      "episodes": 32,
+      "controls": 1308,
+      "rejected": 3,
+      "sha256": "78f3ec376d2a0bf0d77c53f413c0c669be116a9c74b82448fef89a5fccd27add",
+      "bytes": 9575080
+    },
+    {
+      "shard": "teacher_policy_00017.h5",
+      "episodes": 32,
+      "controls": 1242,
+      "rejected": 16,
+      "sha256": "b1f7b543ace9f968334187d3bd01eb6f49147967ed418b5997836960751af86c",
+      "bytes": 9212282
+    },
+    {
+      "shard": "teacher_policy_00018.h5",
+      "episodes": 32,
+      "controls": 1300,
+      "rejected": 6,
+      "sha256": "435faa2c5af5c42f4fdbb4d11541cf2666c8154afcb4c829b0dadf39e6a0e7ed",
+      "bytes": 9632704
+    },
+    {
+      "shard": "teacher_policy_00019.h5",
+      "episodes": 32,
+      "controls": 1405,
+      "rejected": 9,
+      "sha256": "24e45440fcab24efcbc09891d9342fcd79620f3e88069e699b67209f047da171",
+      "bytes": 10308958
+    },
+    {
+      "shard": "teacher_policy_00020.h5",
+      "episodes": 32,
+      "controls": 1356,
+      "rejected": 16,
+      "sha256": "67d3e35566ce100aeb6e251db97907b941205d881e610049de1764b597381804",
+      "bytes": 10051187
+    },
+    {
+      "shard": "teacher_policy_00021.h5",
+      "episodes": 32,
+      "controls": 1281,
+      "rejected": 14,
+      "sha256": "87685efe3af798b33b6711b97392509631a3ecea8f6cf5c88ba41f2c4162304f",
+      "bytes": 9396089
+    },
+    {
+      "shard": "teacher_policy_00022.h5",
+      "episodes": 32,
+      "controls": 1422,
+      "rejected": 11,
+      "sha256": "cd5451418149ef723eda4ddfbe4985c504bdd0146293bb5ce90bfbec03e5cfbe",
+      "bytes": 10351442
+    },
+    {
+      "shard": "teacher_policy_00023.h5",
+      "episodes": 32,
+      "controls": 1232,
+      "rejected": 9,
+      "sha256": "324678309f2226c65ec22f6a3c3060cd2f029a21cd7287b34249199fd84ba3dc",
+      "bytes": 9086736
+    },
+    {
+      "shard": "teacher_policy_00024.h5",
+      "episodes": 32,
+      "controls": 1180,
+      "rejected": 11,
+      "sha256": "1bc4dd15eca25c27fdded436ce284b315f0e84376682ba7951bda75ad6b6fe3b",
+      "bytes": 8840318
+    },
+    {
+      "shard": "teacher_policy_00025.h5",
+      "episodes": 32,
+      "controls": 1266,
+      "rejected": 22,
+      "sha256": "da4e6833de63b900d3cfff37de4436c0c8ac546b82ac7094b169e4fd173a1ab5",
+      "bytes": 9521718
+    },
+    {
+      "shard": "teacher_policy_00026.h5",
+      "episodes": 32,
+      "controls": 1209,
+      "rejected": 10,
+      "sha256": "065e99942a7d690a5955a5c348bbe8d24225885295898fac9f946abcb7d5719e",
+      "bytes": 9043197
+    },
+    {
+      "shard": "teacher_policy_00027.h5",
+      "episodes": 32,
+      "controls": 1205,
+      "rejected": 12,
+      "sha256": "a788175737902fc3cd59ddd0720bcf4adbdc046514967054f7fcc9615f9e5252",
+      "bytes": 8938371
+    },
+    {
+      "shard": "teacher_policy_00028.h5",
+      "episodes": 32,
+      "controls": 1293,
+      "rejected": 10,
+      "sha256": "444104bf4889fcb2ee749676638de98dce090ca10119c91fbeda9c120bdf4496",
+      "bytes": 9490919
+    },
+    {
+      "shard": "teacher_policy_00029.h5",
+      "episodes": 32,
+      "controls": 1414,
+      "rejected": 5,
+      "sha256": "39ef4b8259a02de264b6b9a115561db0cd49cb5114327cf5ca2f3ccc0217ae2b",
+      "bytes": 10428498
+    },
+    {
+      "shard": "teacher_policy_00030.h5",
+      "episodes": 32,
+      "controls": 1440,
+      "rejected": 8,
+      "sha256": "6111347990f220b0362ecc9c8ef99a02d2f5a998b165a3efb2d92f5f9f77af55",
+      "bytes": 10574527
+    },
+    {
+      "shard": "teacher_policy_00031.h5",
+      "episodes": 32,
+      "controls": 1406,
+      "rejected": 9,
+      "sha256": "8b755100c39892184c7d7b6407c03df316c91e04b911cc78977784b6e3c5d9c6",
+      "bytes": 10443159
+    },
+    {
+      "shard": "teacher_policy_00032.h5",
+      "episodes": 32,
+      "controls": 1377,
+      "rejected": 7,
+      "sha256": "ba8235ec2d3abc3e856c19337026316f854c17ff6abb2a8cd8772335f6250ea1",
+      "bytes": 10206809
+    },
+    {
+      "shard": "teacher_policy_00033.h5",
+      "episodes": 32,
+      "controls": 1321,
+      "rejected": 13,
+      "sha256": "97995fc30f8eb95bbaaabbc3a823f6e81e431f8ebf1e373abe1fae29393ad534",
+      "bytes": 9697995
+    },
+    {
+      "shard": "teacher_policy_00034.h5",
+      "episodes": 32,
+      "controls": 1341,
+      "rejected": 17,
+      "sha256": "7d4e2fe59d56297a9f236e843958f54ce01f2f5338fdc0fecd63e4e7ed93feb3",
+      "bytes": 10004597
+    },
+    {
+      "shard": "teacher_policy_00035.h5",
+      "episodes": 32,
+      "controls": 1326,
+      "rejected": 11,
+      "sha256": "635ced1a371b04a78221da8f3da83f6ecf53e1d827589f2d344bcf2cb46f27a6",
+      "bytes": 9680650
+    },
+    {
+      "shard": "teacher_policy_00036.h5",
+      "episodes": 32,
+      "controls": 1405,
+      "rejected": 11,
+      "sha256": "a82e218da760a5ccf6268e027fd2a26da8507bf2b28de641c1ca711fe8266bf0",
+      "bytes": 10357443
+    },
+    {
+      "shard": "teacher_policy_00037.h5",
+      "episodes": 32,
+      "controls": 1421,
+      "rejected": 4,
+      "sha256": "818846b816da7292c9a47851eb949004c30abd83dec2a83fc6b776cc4621e622",
+      "bytes": 10503315
+    },
+    {
+      "shard": "teacher_policy_00038.h5",
+      "episodes": 32,
+      "controls": 1275,
+      "rejected": 14,
+      "sha256": "3dc4bf7a0abb899f0fb5dab4cee68012e89c49cf81fdb1a0de56abe837b59a7e",
+      "bytes": 9263975
+    },
+    {
+      "shard": "teacher_policy_00039.h5",
+      "episodes": 32,
+      "controls": 1371,
+      "rejected": 7,
+      "sha256": "52bf0a198243811a3a737f40a8705645e52beecfe8b7e54d28178f8f45907982",
+      "bytes": 9987811
+    },
+    {
+      "shard": "teacher_policy_00040.h5",
+      "episodes": 32,
+      "controls": 1394,
+      "rejected": 7,
+      "sha256": "5c1497a8df7bcc41f9685186f75fb8f53e1f315546f407326616d1a14946f70b",
+      "bytes": 10325416
+    },
+    {
+      "shard": "teacher_policy_00041.h5",
+      "episodes": 32,
+      "controls": 1292,
+      "rejected": 13,
+      "sha256": "0a0bffda95b02ded1230765bbb08a6b661a69a67ba47005b7fea4da83993e48c",
+      "bytes": 9474825
+    },
+    {
+      "shard": "teacher_policy_00042.h5",
+      "episodes": 32,
+      "controls": 1192,
+      "rejected": 15,
+      "sha256": "63588effea0d6c848c824550132c4e3cab661701087c6f8a8c112c112552d07b",
+      "bytes": 8788413
+    },
+    {
+      "shard": "teacher_policy_00043.h5",
+      "episodes": 32,
+      "controls": 1489,
+      "rejected": 7,
+      "sha256": "fe2c48b76222e2125628f55ab29c21ab9abf0faf4493dd6ac3f371a546af2cf2",
+      "bytes": 10965766
+    },
+    {
+      "shard": "teacher_policy_00044.h5",
+      "episodes": 32,
+      "controls": 1234,
+      "rejected": 5,
+      "sha256": "5191cf06a08d1f5b29169bd279b31bdae1866ec88389fe26831f7d76234a8931",
+      "bytes": 9104567
+    },
+    {
+      "shard": "teacher_policy_00045.h5",
+      "episodes": 32,
+      "controls": 1359,
+      "rejected": 12,
+      "sha256": "7ec0a39bc435ed4dcc497590bc87b80edcdd7523757621281f61f42af0d2b26e",
+      "bytes": 10024397
+    },
+    {
+      "shard": "teacher_policy_00046.h5",
+      "episodes": 32,
+      "controls": 1328,
+      "rejected": 18,
+      "sha256": "ba8b77e217a662248d2826e91f49a196493aebdc038fcbf33f2d2cdbd6415b41",
+      "bytes": 9970027
+    },
+    {
+      "shard": "teacher_policy_00047.h5",
+      "episodes": 32,
+      "controls": 1302,
+      "rejected": 12,
+      "sha256": "8906a585bbfc725aa2a93cf32fd05e9753f2eb6b01f907a6e29e91515123c2a4",
+      "bytes": 9652062
+    },
+    {
+      "shard": "teacher_policy_00048.h5",
+      "episodes": 32,
+      "controls": 1255,
+      "rejected": 12,
+      "sha256": "74d4542f9f0fddf9e4f62336495a0e813eaabc2f13a577f34f2a27a084c4db0e",
+      "bytes": 9253932
+    },
+    {
+      "shard": "teacher_policy_00049.h5",
+      "episodes": 32,
+      "controls": 1338,
+      "rejected": 14,
+      "sha256": "4abf2116b2c69974a316096a0844b55ac83c1e596d9ffaf58a420864c6b07ce3",
+      "bytes": 9827869
+    },
+    {
+      "shard": "teacher_policy_00050.h5",
+      "episodes": 32,
+      "controls": 1266,
+      "rejected": 4,
+      "sha256": "bf664cbb42dfc1924e09abfb30e0cd0cc93e59f3c56f7b3c837555683601b30d",
+      "bytes": 9496506
+    },
+    {
+      "shard": "teacher_policy_00051.h5",
+      "episodes": 32,
+      "controls": 1322,
+      "rejected": 7,
+      "sha256": "4c9d9726c1f7ef921fc4f10a79bded9df9ea9f0a6bf37ef71f3dc98367ab7df3",
+      "bytes": 9580545
+    },
+    {
+      "shard": "teacher_policy_00052.h5",
+      "episodes": 32,
+      "controls": 1259,
+      "rejected": 7,
+      "sha256": "52417c0bcea6b41be170f93c6c1646aa8699c1e212d120967ecc9ae3442af216",
+      "bytes": 9263410
+    },
+    {
+      "shard": "teacher_policy_00053.h5",
+      "episodes": 32,
+      "controls": 1264,
+      "rejected": 7,
+      "sha256": "f413ce19a131a9ef5a8d7dc05d4876450f6fb736b6d9d3be8cf63c443cab05f4",
+      "bytes": 9279644
+    },
+    {
+      "shard": "teacher_policy_00054.h5",
+      "episodes": 32,
+      "controls": 1406,
+      "rejected": 8,
+      "sha256": "2074f33f9bb02cc8f2d5d07f6dac3c147e73cffedd9981aaa04acd22c724264d",
+      "bytes": 10357788
+    },
+    {
+      "shard": "teacher_policy_00055.h5",
+      "episodes": 32,
+      "controls": 1273,
+      "rejected": 13,
+      "sha256": "91f6ba04343a15517ac7b6787701e40c25db2c4f8e4f88cc2c9d1f839bbb7460",
+      "bytes": 9352083
+    },
+    {
+      "shard": "teacher_policy_00056.h5",
+      "episodes": 32,
+      "controls": 1305,
+      "rejected": 9,
+      "sha256": "1e41b04db0a9029c75b60a30ec20bdf9a692715826819b37453afac06caba7dd",
+      "bytes": 9669268
+    },
+    {
+      "shard": "teacher_policy_00057.h5",
+      "episodes": 32,
+      "controls": 1376,
+      "rejected": 7,
+      "sha256": "2b0b408f2513373fdb6fea481be4a54ca1d01d75116a05a4a084a3e6585f4153",
+      "bytes": 10134789
+    },
+    {
+      "shard": "teacher_policy_00058.h5",
+      "episodes": 32,
+      "controls": 1149,
+      "rejected": 11,
+      "sha256": "57987ac7c11e7e0da7df827fb2fadec6ffcd78de9f66311bd3c0bf059468ecd1",
+      "bytes": 8719288
+    },
+    {
+      "shard": "teacher_policy_00059.h5",
+      "episodes": 32,
+      "controls": 1272,
+      "rejected": 13,
+      "sha256": "73339e58bb7fdfceb20797b7f06c359c594672a4a5606bbb277d0ce8912efa9f",
+      "bytes": 9437852
+    },
+    {
+      "shard": "teacher_policy_00060.h5",
+      "episodes": 32,
+      "controls": 1392,
+      "rejected": 6,
+      "sha256": "53e62e6d10aaaf4a6b624b8ce829cf8011060f51f43513811b71190c1abcc820",
+      "bytes": 10172290
+    },
+    {
+      "shard": "teacher_policy_00061.h5",
+      "episodes": 32,
+      "controls": 1396,
+      "rejected": 6,
+      "sha256": "8ab32d2e8cb3d536f70143868d02a85e04510a1695c845db46955728daa0a732",
+      "bytes": 10371094
+    },
+    {
+      "shard": "teacher_policy_00062.h5",
+      "episodes": 32,
+      "controls": 1276,
+      "rejected": 7,
+      "sha256": "869102506d8da13df3854636acb7769fcb4889d00642cfc22835694c2e3f532f",
+      "bytes": 9442023
+    },
+    {
+      "shard": "teacher_policy_00063.h5",
+      "episodes": 32,
+      "controls": 1336,
+      "rejected": 9,
+      "sha256": "eed1c50ce8775d3ea9a4799de271554d9a830bea0146e1fb7b7e7fcc90b182fc",
+      "bytes": 9909472
+    },
+    {
+      "shard": "teacher_policy_00064.h5",
+      "episodes": 32,
+      "controls": 1266,
+      "rejected": 11,
+      "sha256": "01a878c2bd2b7b3bd8d20a1911c6f9d968d9572eaf1a5932de7d49ecd12c57fb",
+      "bytes": 9321552
+    },
+    {
+      "shard": "teacher_policy_00065.h5",
+      "episodes": 32,
+      "controls": 1314,
+      "rejected": 15,
+      "sha256": "66a21bc0987cedccd5fe398d75c15d3433b7889e650a3079a5faa7b64581d85d",
+      "bytes": 9737087
+    },
+    {
+      "shard": "teacher_policy_00066.h5",
+      "episodes": 32,
+      "controls": 1354,
+      "rejected": 7,
+      "sha256": "db33d132ee54198fd9372079eeec469c6e7c687e67c49094a47bea6f9797544e",
+      "bytes": 9902306
+    },
+    {
+      "shard": "teacher_policy_00067.h5",
+      "episodes": 32,
+      "controls": 1253,
+      "rejected": 8,
+      "sha256": "5a1f5378c1d13a47da8d369a8227baa21cd933f494c104eaa4a43c501beebe4f",
+      "bytes": 9286866
+    },
+    {
+      "shard": "teacher_policy_00068.h5",
+      "episodes": 32,
+      "controls": 1437,
+      "rejected": 8,
+      "sha256": "d496ea56eeacb1f4d3beac51250a0fcd769c011981d6c2c8af5e2e80a13262c7",
+      "bytes": 10488971
+    },
+    {
+      "shard": "teacher_policy_00069.h5",
+      "episodes": 32,
+      "controls": 1347,
+      "rejected": 17,
+      "sha256": "acc6e19e4cdc63216b6bc29b7c224e8add6d4a527cbe3383dabaacaecf2b1188",
+      "bytes": 9951751
+    },
+    {
+      "shard": "teacher_policy_00070.h5",
+      "episodes": 32,
+      "controls": 1361,
+      "rejected": 10,
+      "sha256": "254fda3d0e26dbcc0a3fbdab5a2bfafa7f7b7f06b98cfb5840bc535c220e3e90",
+      "bytes": 10189300
+    },
+    {
+      "shard": "teacher_policy_00071.h5",
+      "episodes": 32,
+      "controls": 1176,
+      "rejected": 12,
+      "sha256": "b97880cc6b69f839ccf6f395ae84762fc5e1caed5072e2665adcefd255fb9dcb",
+      "bytes": 8801692
+    },
+    {
+      "shard": "teacher_policy_00072.h5",
+      "episodes": 32,
+      "controls": 1310,
+      "rejected": 6,
+      "sha256": "86fa92c8732328acf73f391cb572e943ae5a39d234421a19b41e4a5c88a72e50",
+      "bytes": 9705708
+    },
+    {
+      "shard": "teacher_policy_00073.h5",
+      "episodes": 32,
+      "controls": 1270,
+      "rejected": 15,
+      "sha256": "8683942b91c720d49157daa19867b728849907160f906abb07e52259e1fba63b",
+      "bytes": 9516802
+    },
+    {
+      "shard": "teacher_policy_00074.h5",
+      "episodes": 32,
+      "controls": 1264,
+      "rejected": 15,
+      "sha256": "509c3bb5025e4d08cd7a3d66154315b84ee3dbea7a12f17232d0fc57fb4bd4c0",
+      "bytes": 9257361
+    },
+    {
+      "shard": "teacher_policy_00075.h5",
+      "episodes": 32,
+      "controls": 1201,
+      "rejected": 13,
+      "sha256": "c3cc8b0567982158f082ee976ea030953286c9981c4adffea3bba2bf5977fbe9",
+      "bytes": 8800350
+    },
+    {
+      "shard": "teacher_policy_00076.h5",
+      "episodes": 32,
+      "controls": 1173,
+      "rejected": 6,
+      "sha256": "563813067e883184d0bb82b476c6a2309e17c520ca44a4c9d9a519a61b55aa1a",
+      "bytes": 8859184
+    },
+    {
+      "shard": "teacher_policy_00077.h5",
+      "episodes": 32,
+      "controls": 1384,
+      "rejected": 8,
+      "sha256": "d9b4d0293414dea1c1dcde4931598f76b298487e871106b2cc9f97b72b3f6e6f",
+      "bytes": 10185927
+    },
+    {
+      "shard": "teacher_policy_00078.h5",
+      "episodes": 32,
+      "controls": 1236,
+      "rejected": 12,
+      "sha256": "9f8066a91967128cbbf2e3d9848a33122bc72f702317612cde3d03785e13c73d",
+      "bytes": 9125103
+    },
+    {
+      "shard": "teacher_policy_00079.h5",
+      "episodes": 32,
+      "controls": 1483,
+      "rejected": 6,
+      "sha256": "7a48013604d0409b8cc67a4ff90758ad49f7962089318040c6e66145c2285e94",
+      "bytes": 10890564
+    },
+    {
+      "shard": "teacher_policy_00080.h5",
+      "episodes": 32,
+      "controls": 1371,
+      "rejected": 13,
+      "sha256": "4cec7cff921e77eafb2b37acc7d73cd2172949061da8637ce0613b30dd6f2c85",
+      "bytes": 10069822
+    },
+    {
+      "shard": "teacher_policy_00081.h5",
+      "episodes": 32,
+      "controls": 1348,
+      "rejected": 10,
+      "sha256": "9db4579ed7f3d4e7dacc1ad6cd495d4589994a2effd3eab9e4589abf26ca093b",
+      "bytes": 9985042
+    },
+    {
+      "shard": "teacher_policy_00082.h5",
+      "episodes": 32,
+      "controls": 1355,
+      "rejected": 9,
+      "sha256": "789a748819f41590abbeefc170c5aee683e9cd6cf8e763b9cb613ef5f8d44e76",
+      "bytes": 9969159
+    },
+    {
+      "shard": "teacher_policy_00083.h5",
+      "episodes": 32,
+      "controls": 1365,
+      "rejected": 12,
+      "sha256": "62aa8e3d0d5422407ba6b67cbee0e67e7cdc709c333a0503be38d126f94de83f",
+      "bytes": 10006734
+    },
+    {
+      "shard": "teacher_policy_00084.h5",
+      "episodes": 32,
+      "controls": 1343,
+      "rejected": 7,
+      "sha256": "93eba7d93b5957550fb4a0355fcbc25f2297e9a468f11ab26d301bcbcb37ca5d",
+      "bytes": 9860071
+    },
+    {
+      "shard": "teacher_policy_00085.h5",
+      "episodes": 32,
+      "controls": 1414,
+      "rejected": 6,
+      "sha256": "d9b66be20e828dc198b9c7b4d6e8a97ba94193356f90f08bfdc8e651bd9e5932",
+      "bytes": 10351625
+    },
+    {
+      "shard": "teacher_policy_00086.h5",
+      "episodes": 32,
+      "controls": 1337,
+      "rejected": 6,
+      "sha256": "39b326a7672d43358741f01b8a50b165f836ffcf4d78e289c8fbc0a665035b91",
+      "bytes": 9845807
+    },
+    {
+      "shard": "teacher_policy_00087.h5",
+      "episodes": 32,
+      "controls": 1287,
+      "rejected": 16,
+      "sha256": "fce11748b047b29c41bde206a40be1c9c79f126e081fd54c2854e9c2cee603ac",
+      "bytes": 9525730
+    },
+    {
+      "shard": "teacher_policy_00088.h5",
+      "episodes": 32,
+      "controls": 1243,
+      "rejected": 14,
+      "sha256": "3e36837f3a41ac0e1e5274bd85422e790341a79c3270a15387179d7ddc0c5e01",
+      "bytes": 9205191
+    },
+    {
+      "shard": "teacher_policy_00089.h5",
+      "episodes": 32,
+      "controls": 1326,
+      "rejected": 6,
+      "sha256": "df7ca8538377da95efc9b9e16cc0da746b4b6b9124c61c9f7bb7d773067c630a",
+      "bytes": 9822829
+    },
+    {
+      "shard": "teacher_policy_00090.h5",
+      "episodes": 32,
+      "controls": 1273,
+      "rejected": 11,
+      "sha256": "94cd779b0c40e5dd3f80b2c02e1f13e0b394a3c6276aac6ef0a4a39629862561",
+      "bytes": 9279726
+    },
+    {
+      "shard": "teacher_policy_00091.h5",
+      "episodes": 32,
+      "controls": 1174,
+      "rejected": 4,
+      "sha256": "7c4fa84b997a81252f7cbf9f1303b917a38f71a43ec45891ec43a76cdce05db8",
+      "bytes": 8633022
+    },
+    {
+      "shard": "teacher_policy_00092.h5",
+      "episodes": 32,
+      "controls": 1409,
+      "rejected": 15,
+      "sha256": "c49ebf0f0492252789d1892a2c090a0e7ceaebacbe3be45bad12a0852d7830a9",
+      "bytes": 10243239
+    },
+    {
+      "shard": "teacher_policy_00093.h5",
+      "episodes": 32,
+      "controls": 1360,
+      "rejected": 10,
+      "sha256": "3d47329cfc46d00c03354251300f1b8a58a6fae5151a08e9a5cd464b60a22fbc",
+      "bytes": 10112885
+    },
+    {
+      "shard": "teacher_policy_00094.h5",
+      "episodes": 32,
+      "controls": 1358,
+      "rejected": 6,
+      "sha256": "609d95232874387ab2a0e06d7696ffbc1b4817b5e9a69dda43342bfd12dcef72",
+      "bytes": 10074226
+    },
+    {
+      "shard": "teacher_policy_00095.h5",
+      "episodes": 32,
+      "controls": 1273,
+      "rejected": 13,
+      "sha256": "d2e95c2a8927aaa144a85544de1c5e2a5f73c324fe69b4a8560dc5a14f609358",
+      "bytes": 9531610
+    },
+    {
+      "shard": "teacher_policy_00096.h5",
+      "episodes": 32,
+      "controls": 1290,
+      "rejected": 8,
+      "sha256": "9fbf5e698421d1cc11a6f02f255c312521c353de4e02e8a9014559d8b100391a",
+      "bytes": 9536156
+    },
+    {
+      "shard": "teacher_policy_00097.h5",
+      "episodes": 32,
+      "controls": 1373,
+      "rejected": 6,
+      "sha256": "e6e6f2d83a243266eaaddb84e140beb67922dc80253b6d051e8f0074d3914015",
+      "bytes": 10024038
+    },
+    {
+      "shard": "teacher_policy_00098.h5",
+      "episodes": 32,
+      "controls": 1325,
+      "rejected": 13,
+      "sha256": "817b2dcc94ef85a3161f871d4ad0d83e2d9c918c80aa07ecbae371aa33946060",
+      "bytes": 9902992
+    },
+    {
+      "shard": "teacher_policy_00099.h5",
+      "episodes": 32,
+      "controls": 1338,
+      "rejected": 14,
+      "sha256": "a928471e62cb335171becc00fa4d174e834dfe4778cd7c4eb47cfad82038578c",
+      "bytes": 9835403
+    },
+    {
+      "shard": "teacher_policy_00100.h5",
+      "episodes": 32,
+      "controls": 1273,
+      "rejected": 12,
+      "sha256": "e9cfc0b9425fb77cf8318a390952bb93ee06ab85e4c74dadd62774f51a6d3102",
+      "bytes": 9467368
+    },
+    {
+      "shard": "teacher_policy_00101.h5",
+      "episodes": 32,
+      "controls": 1336,
+      "rejected": 7,
+      "sha256": "d8364388f3e45aef74393b2f7316b69f84d6dd6ac1de0e324adba4bd49038656",
+      "bytes": 9830519
+    },
+    {
+      "shard": "teacher_policy_00102.h5",
+      "episodes": 32,
+      "controls": 1311,
+      "rejected": 14,
+      "sha256": "db25d5a9cfb343ac1e50760245d3d627eecebb50e737731d13e4f9393133346d",
+      "bytes": 9797028
+    },
+    {
+      "shard": "teacher_policy_00103.h5",
+      "episodes": 32,
+      "controls": 1444,
+      "rejected": 12,
+      "sha256": "8256e29fa2372f7dc4ee6d60ae2d340ed2764c0ba3d39f0d85c7478cc610889d",
+      "bytes": 10618327
+    },
+    {
+      "shard": "teacher_policy_00104.h5",
+      "episodes": 32,
+      "controls": 1172,
+      "rejected": 13,
+      "sha256": "7199f5919101be38a196dd8566bcd3c1138b87e1579976d78deb777aa85f1b93",
+      "bytes": 8814892
+    },
+    {
+      "shard": "teacher_policy_00105.h5",
+      "episodes": 32,
+      "controls": 1335,
+      "rejected": 10,
+      "sha256": "662a8f691a5c038540956d9042b4be4ffb5304e1ad11e8746fa453d2ed06c05a",
+      "bytes": 9862217
+    },
+    {
+      "shard": "teacher_policy_00106.h5",
+      "episodes": 32,
+      "controls": 1249,
+      "rejected": 13,
+      "sha256": "d798cf78348b569981c23dcdf68ece5ad2b509322669b90515c20ea58ed35eac",
+      "bytes": 9244952
+    },
+    {
+      "shard": "teacher_policy_00107.h5",
+      "episodes": 32,
+      "controls": 1271,
+      "rejected": 7,
+      "sha256": "f668fb7d4ab3e1cf48f0ff23a83610860b1ab9d873a9ce1fbf6bacb9b97e449a",
+      "bytes": 9483108
+    },
+    {
+      "shard": "teacher_policy_00108.h5",
+      "episodes": 32,
+      "controls": 1177,
+      "rejected": 8,
+      "sha256": "9652d8d6586426d570832421ae353782782468deb6d0a9f512463717c0dd9bf3",
+      "bytes": 8849563
+    },
+    {
+      "shard": "teacher_policy_00109.h5",
+      "episodes": 32,
+      "controls": 1289,
+      "rejected": 7,
+      "sha256": "5d97c177e5c729a5593106f27b98cc68843d0ccfc8f5aa8ea8d1e658982d7fdf",
+      "bytes": 9594820
+    },
+    {
+      "shard": "teacher_policy_00110.h5",
+      "episodes": 32,
+      "controls": 1308,
+      "rejected": 8,
+      "sha256": "83268f92fe7a27afe107def68143fd28dd9150584597d15d72544a2813556f50",
+      "bytes": 9594217
+    },
+    {
+      "shard": "teacher_policy_00111.h5",
+      "episodes": 32,
+      "controls": 1240,
+      "rejected": 13,
+      "sha256": "1e007793990ea4f6b222eaf2f1c7c15b289fe41a2d09d21520b91e98fc78c709",
+      "bytes": 9187458
+    },
+    {
+      "shard": "teacher_policy_00112.h5",
+      "episodes": 32,
+      "controls": 1152,
+      "rejected": 9,
+      "sha256": "a7d29052c1acf49f22a5bc7217712f1481210d324ac8851ebaf8be9485dd73a9",
+      "bytes": 8607777
+    },
+    {
+      "shard": "teacher_policy_00113.h5",
+      "episodes": 32,
+      "controls": 1247,
+      "rejected": 14,
+      "sha256": "8cb6c5ee582d66d653a246fd68b87c52899385a6d3f303dc3906f0654495f2a5",
+      "bytes": 9275415
+    },
+    {
+      "shard": "teacher_policy_00114.h5",
+      "episodes": 32,
+      "controls": 1298,
+      "rejected": 10,
+      "sha256": "56b19ea792b145abc6e33348141846cca70d2a06ce437844ecc7fa3d1089d64b",
+      "bytes": 9578507
+    },
+    {
+      "shard": "teacher_policy_00115.h5",
+      "episodes": 32,
+      "controls": 1153,
+      "rejected": 6,
+      "sha256": "9bacdd2317ba9c977e53049231b4df768f3006179377444e8c4d21ef66ca00ac",
+      "bytes": 8672298
+    },
+    {
+      "shard": "teacher_policy_00116.h5",
+      "episodes": 32,
+      "controls": 1388,
+      "rejected": 12,
+      "sha256": "fd8258355d1915c9b60754ff8b3a9e3ea4c65fd2ec4453a02073a0ffbca41b25",
+      "bytes": 10154192
+    },
+    {
+      "shard": "teacher_policy_00117.h5",
+      "episodes": 32,
+      "controls": 1295,
+      "rejected": 5,
+      "sha256": "581b39cd66dba7548c37c65b09079c9366da662d2a9548fbfd036e636f301857",
+      "bytes": 9574292
+    },
+    {
+      "shard": "teacher_policy_00118.h5",
+      "episodes": 32,
+      "controls": 1354,
+      "rejected": 7,
+      "sha256": "89e86ae1051a13077366f679426c05ddf465567caa497da1fd9531ab357f53b5",
+      "bytes": 9999495
+    },
+    {
+      "shard": "teacher_policy_00119.h5",
+      "episodes": 32,
+      "controls": 1322,
+      "rejected": 13,
+      "sha256": "239f591fa5f6d64720c85b5a3ebaaf51cb43f125e0d0289d79f905f3603c04d6",
+      "bytes": 9741878
+    },
+    {
+      "shard": "teacher_policy_00120.h5",
+      "episodes": 32,
+      "controls": 1317,
+      "rejected": 6,
+      "sha256": "39a4b8b56e6d5cf717ed52d66cb9547f168dcf833e6a3e48fc9f976f7e48f7bc",
+      "bytes": 9821559
+    },
+    {
+      "shard": "teacher_policy_00121.h5",
+      "episodes": 32,
+      "controls": 1314,
+      "rejected": 7,
+      "sha256": "d09ecbe468d4ce5ceccc1440b335c9431e271b234d931a5f882b388525aa6ef6",
+      "bytes": 9662215
+    },
+    {
+      "shard": "teacher_policy_00122.h5",
+      "episodes": 32,
+      "controls": 1213,
+      "rejected": 18,
+      "sha256": "3c1e205b07bab933d78cd300e9d43eec76a32406006933cf80ef2142e70fe200",
+      "bytes": 9145299
+    },
+    {
+      "shard": "teacher_policy_00123.h5",
+      "episodes": 32,
+      "controls": 1330,
+      "rejected": 5,
+      "sha256": "d0fcb2ebe8bd6e0eee7fb93c53bf94a1a9c102868ed310f5e3eff2316bdc727b",
+      "bytes": 9930784
+    },
+    {
+      "shard": "teacher_policy_00124.h5",
+      "episodes": 32,
+      "controls": 1416,
+      "rejected": 9,
+      "sha256": "ea17e6e54aa361464b4b4679e3988f273698b5924358df91fcadb661899fcdb3",
+      "bytes": 10461773
+    },
+    {
+      "shard": "teacher_policy_00125.h5",
+      "episodes": 32,
+      "controls": 1389,
+      "rejected": 8,
+      "sha256": "e66ccce22a14b3d3c076ecda2454e82abdcd09a07593cd821a39b3ead9bbefa9",
+      "bytes": 10149647
+    },
+    {
+      "shard": "teacher_policy_00126.h5",
+      "episodes": 32,
+      "controls": 1292,
+      "rejected": 12,
+      "sha256": "fcf9eede8f360592fe0d8d8a21b9e76740dc51cfdb85823c292c4cb1ce2f4dbe",
+      "bytes": 9575527
+    },
+    {
+      "shard": "teacher_policy_00127.h5",
+      "episodes": 32,
+      "controls": 1334,
+      "rejected": 12,
+      "sha256": "fb4634f9e5c679fc5fd9134fc4d6b6f61e9fc479dccce47080867ceb7d204598",
+      "bytes": 9922106
+    },
+    {
+      "shard": "shard_00000.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1520,
+      "sha256": "7c57880977f6d95acb5d85034efe8e5e043c417ea4778d2b58bf054fd6a4c906",
+      "bytes": 11136910
+    },
+    {
+      "shard": "shard_00001.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1419,
+      "sha256": "804b196864b7e6b3b6275d90cd8e1d54ee026dda54d6bc72d95f397668fbfecf",
+      "bytes": 10261881
+    },
+    {
+      "shard": "shard_00002.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1488,
+      "sha256": "241271fdf412886bfe2e1998e2ced70a021656285aa43a63fa6dc7a7213ddebc",
+      "bytes": 10809890
+    },
+    {
+      "shard": "shard_00003.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1398,
+      "sha256": "3f3e3353e493798505720a8ae4ceb892d1fdfb99bdddf7168895c53ac31e3d9a",
+      "bytes": 10473898
+    },
+    {
+      "shard": "shard_00004.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1430,
+      "sha256": "25dbb32830425703e563ef5967f96d97539cb523d329a9726ec203bb875175a7",
+      "bytes": 10297414
+    },
+    {
+      "shard": "shard_00005.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1521,
+      "sha256": "d20a4942efa360beeb06f702226ad2808452976c36ea674be4dd9465bd6fc13b",
+      "bytes": 10923253
+    },
+    {
+      "shard": "shard_00006.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1514,
+      "sha256": "309ac129317386ae135edb04fcc33012e28347f52255ca6d2c73af71b0f14659",
+      "bytes": 11043108
+    },
+    {
+      "shard": "shard_00007.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1259,
+      "sha256": "99796f0ba4ed6fe279c532a6775ec817b4312a0b98b68ecbb5dcd002a18fd801",
+      "bytes": 9475671
+    },
+    {
+      "shard": "shard_00008.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1449,
+      "sha256": "8a07bfce83730d2f78bffb7015dab3c55d613e31dd37492a233e32cac372bef9",
+      "bytes": 10569225
+    },
+    {
+      "shard": "shard_00009.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1450,
+      "sha256": "dc0e97fd17eb59288dc622e1e149be734bef8a6c0a416dc744359f95ba710efc",
+      "bytes": 10592536
+    },
+    {
+      "shard": "shard_00010.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1406,
+      "sha256": "1cce9c90e65e3a55cb3e5579acb13b274a7a1d62c904ecc7d4f5777a057af579",
+      "bytes": 10319852
+    },
+    {
+      "shard": "shard_00011.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1664,
+      "sha256": "136549b5425de9e9c3e4157d46654dcc321ded2a988c5cc0c1d16bb670e3db81",
+      "bytes": 11941972
+    },
+    {
+      "shard": "shard_00012.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1320,
+      "sha256": "90f3ed8867143c5546f5a2d2562f77a588d976b3c62bb403682c123f16a42667",
+      "bytes": 9742059
+    },
+    {
+      "shard": "shard_00013.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1529,
+      "sha256": "5ae4949ebfc1a24c51c5017a0a11b3ec51622236b92db3c3c2354fd015f35fbf",
+      "bytes": 11277950
+    },
+    {
+      "shard": "shard_00014.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1470,
+      "sha256": "9de34c9ccf052b565aa3411f8172478d18a92667ca0f5e9a8d02569e633bcb8c",
+      "bytes": 10773918
+    },
+    {
+      "shard": "shard_00015.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1339,
+      "sha256": "8226fc555636b4ee05bc5ea4ea24986f2c49b247b961f5f8579217568a269a28",
+      "bytes": 9706844
+    },
+    {
+      "shard": "shard_00016.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1521,
+      "sha256": "f31e12141b3f2ad8bac496aa0f08f35a4cf21a06a1409362befb7d9a3496eece",
+      "bytes": 10939555
+    },
+    {
+      "shard": "shard_00017.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1441,
+      "sha256": "cf955245148422d3f6fea06197ec341fd765e97a0c5f836bff8bea445abef8a5",
+      "bytes": 10479697
+    },
+    {
+      "shard": "shard_00018.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1325,
+      "sha256": "c266800b91cb4f782bd1160e82a2e2124dd61bbac494c3fbf8b0cd3e4ca95ff0",
+      "bytes": 9833247
+    },
+    {
+      "shard": "shard_00019.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1400,
+      "sha256": "c97e02a2d8db3f7e990179dfcad85132b09ae5b2744e6edec861ae722d99bab0",
+      "bytes": 10205852
+    },
+    {
+      "shard": "shard_00020.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1392,
+      "sha256": "9f503a47fca731f11ef08665aea1bdd70dbc7c6bfa8aa5ef50ae7b941babef4e",
+      "bytes": 10197209
+    },
+    {
+      "shard": "shard_00021.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1337,
+      "sha256": "b822b5861f8bab805251df7c113548b699eb5bbc8fccc5134a72a54b7f507a62",
+      "bytes": 9780588
+    },
+    {
+      "shard": "shard_00022.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1483,
+      "sha256": "efb5b03883e4c4b55d45cc98a3b1636b3ebbb505c928bd060450a78e03a57b06",
+      "bytes": 10848639
+    },
+    {
+      "shard": "shard_00023.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1539,
+      "sha256": "7dbd79d62cb37e2ea0a605cff96720fcf14f861e5f62370a05325665e3752ef4",
+      "bytes": 11344497
+    },
+    {
+      "shard": "shard_00024.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1303,
+      "sha256": "ab68e20036a2e5b824f062f20f9f6ecd97f2cb2f25571c5cb82f5c59f3642e16",
+      "bytes": 9741961
+    },
+    {
+      "shard": "shard_00025.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1417,
+      "sha256": "fbc719868d24383e0d683cd181f703c10332007979341147140c1d5b520bdf8a",
+      "bytes": 10288207
+    },
+    {
+      "shard": "shard_00026.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1292,
+      "sha256": "606514096b2e278dba4ee30747e6f30e109bcf41e32fc5c88f21444828091484",
+      "bytes": 9693645
+    },
+    {
+      "shard": "shard_00027.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1308,
+      "sha256": "39fcd9568f6400ad9f4ee12f04af51bff4df19b93cee769bc0110acedb28710c",
+      "bytes": 9816269
+    },
+    {
+      "shard": "shard_00028.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1380,
+      "sha256": "7ba615ae183fd2074cc4d215aa415e3d5406db97ba32b2aeefeb1c9770ba19d4",
+      "bytes": 10260093
+    },
+    {
+      "shard": "shard_00029.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1517,
+      "sha256": "81988634f79bc8d692eb2a7703e0c4f502c0b17bd240342f818f67e66a331dca",
+      "bytes": 11145563
+    },
+    {
+      "shard": "shard_00030.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1453,
+      "sha256": "3bc715d6361b46bc69f55a0e64da2d21934091f4345be4ec515952862f4aa65b",
+      "bytes": 10546450
+    },
+    {
+      "shard": "shard_00031.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1459,
+      "sha256": "81944bf91444ac3d10d37ce89693662a862c12b2a718a6eb04aebf14a224bc5c",
+      "bytes": 10667229
+    },
+    {
+      "shard": "shard_00032.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1480,
+      "sha256": "1fe2334a64c5a26a16147b93e1fc78d6783c8859fb25a9de0d171edb5af243d2",
+      "bytes": 10694847
+    },
+    {
+      "shard": "shard_00033.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1348,
+      "sha256": "bd27cc780f2e57e13108a22d03c1abd11ae3bdb8ad6f97b9cdb09cdc2f503cae",
+      "bytes": 9939543
+    },
+    {
+      "shard": "shard_00034.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1356,
+      "sha256": "c5bb5ae37c0bea93e3dd7d7132fcad33a0aa6ba9ed4feb153cde340595e08221",
+      "bytes": 9881036
+    },
+    {
+      "shard": "shard_00035.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1480,
+      "sha256": "50fd97100f770ce6f3d5cde158e577d852623f216af689bdb49fe989cee8514a",
+      "bytes": 10672805
+    },
+    {
+      "shard": "shard_00036.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1429,
+      "sha256": "b50e2fde2ef6e3654320700cfcea278ab9ad2c44292b5682741c34ba0eeaf7bf",
+      "bytes": 10395252
+    },
+    {
+      "shard": "shard_00037.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1570,
+      "sha256": "2a11747254e0a21fbd8c66f7efec2bf3308d3f30b41abd5d596eed895f493c28",
+      "bytes": 11535669
+    },
+    {
+      "shard": "shard_00038.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1409,
+      "sha256": "b93c01075374d746377134b8e0575df16e70b29bc97b01bdfb6873c099e4b7cb",
+      "bytes": 10300188
+    },
+    {
+      "shard": "shard_00039.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1370,
+      "sha256": "5dd7b7976baf4d0de300a4616a304c631721f454a47903479ca380e0a415b37b",
+      "bytes": 10151802
+    },
+    {
+      "shard": "shard_00040.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1517,
+      "sha256": "25c207a687d554eda244ea15971d391f7fa830c60d2f36beb1184e0ec2cd5a5c",
+      "bytes": 11021639
+    },
+    {
+      "shard": "shard_00041.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1384,
+      "sha256": "95c050b6d362e680289cf2698a498029d36deff3894a2b4d3a92a7ba6f8e89ad",
+      "bytes": 10021864
+    },
+    {
+      "shard": "shard_00042.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1410,
+      "sha256": "54ea7f015577f8e24340bbb4a0beae1bb4a7f5958beff1c5573fa4077bb39c2d",
+      "bytes": 10188666
+    },
+    {
+      "shard": "shard_00043.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1332,
+      "sha256": "f0d8a6e33afc5313b65a261d7a8c77747e9ebcf6b793f15df64df67033315e38",
+      "bytes": 9804872
+    },
+    {
+      "shard": "shard_00044.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1613,
+      "sha256": "37ec6b206e2a68657ba65d9dbc1494ffb2e5ba65e791e0dddd86bbb90a50dc4f",
+      "bytes": 11762716
+    },
+    {
+      "shard": "shard_00045.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1380,
+      "sha256": "f97f70dd7df0d44f141e0982c624cfd944a8e4260528488df6c119f180e1dacc",
+      "bytes": 10118704
+    },
+    {
+      "shard": "shard_00046.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1511,
+      "sha256": "25334c30b33ce5e1c0bdd4c3154afd2939a319c17834a37fe6949bdaf9f44552",
+      "bytes": 10966771
+    },
+    {
+      "shard": "shard_00047.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1331,
+      "sha256": "c0dad20e890ea1ec77f5f75a419fff70d5d73da38ac5827745e418a32df5afed",
+      "bytes": 9786724
+    },
+    {
+      "shard": "shard_00048.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1389,
+      "sha256": "87c70235574f1883908a380d274d9beb44b449a16a8dd95254bd9aab726796e3",
+      "bytes": 10128852
+    },
+    {
+      "shard": "shard_00049.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1679,
+      "sha256": "552dd87f0940caf8240ff4d26a1a32e19bad8dc3f1110503e99a8f014b109bbb",
+      "bytes": 12137547
+    },
+    {
+      "shard": "shard_00050.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1515,
+      "sha256": "a277229d51fb986256e586c5197c3afcca58656a610c3e7590fc29be04d55b0e",
+      "bytes": 11079045
+    },
+    {
+      "shard": "shard_00051.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1330,
+      "sha256": "aad64d6079699dc76d63ede92892ccc28aea9ed1fdc6abf3ba3a66c693d8d87c",
+      "bytes": 9804566
+    },
+    {
+      "shard": "shard_00052.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1356,
+      "sha256": "92ec8fa60ff90d69f293113da201c18495d94861aad5c84a6649942fdfdd051f",
+      "bytes": 9856425
+    },
+    {
+      "shard": "shard_00053.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1292,
+      "sha256": "e63b6a44db858457d13add29a8749f469720b99c16cbf85fb05d1618f1d22621",
+      "bytes": 9542650
+    },
+    {
+      "shard": "shard_00054.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1490,
+      "sha256": "5c3407c0644af7c7ad0e86f412469aeef607b91c01fad3cb2de590493e858f34",
+      "bytes": 10868874
+    },
+    {
+      "shard": "shard_00055.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1499,
+      "sha256": "2d0117eba5a3fea0c65130be92fc126d9ff14f94a347f563490071f1dd0c1aa3",
+      "bytes": 10825926
+    },
+    {
+      "shard": "shard_00056.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1337,
+      "sha256": "ce8c1202444fe6d84cf9620da9a3058c4c9e91d3f12f5a158fb771aa84991f52",
+      "bytes": 9850148
+    },
+    {
+      "shard": "shard_00057.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1456,
+      "sha256": "01f9289e6fec87415623fa6b3a50fa26e0e41184a418515109c17447fefccb03",
+      "bytes": 10666727
+    },
+    {
+      "shard": "shard_00058.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1394,
+      "sha256": "f2794d0f2fb37a73d77ea9d4609103d5b203e7d5ec98581c243ca16ee73818cd",
+      "bytes": 10203077
+    },
+    {
+      "shard": "shard_00059.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1470,
+      "sha256": "ab0d1b69f882534bf219bd1ab80ea4e9cfe7362d170d1d319d109bd572ef7354",
+      "bytes": 10564259
+    },
+    {
+      "shard": "shard_00060.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1460,
+      "sha256": "b1c6c4f46304249222daab62dc8a8d9f4c6f4825fbb0795918d9c2518b707fa6",
+      "bytes": 10673768
+    },
+    {
+      "shard": "shard_00061.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1562,
+      "sha256": "d4f42ab2e09a36d1e1b4a485f54e9152db93a8c1aecfa1edd7b16eb968d4a070",
+      "bytes": 11311556
+    },
+    {
+      "shard": "shard_00062.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1529,
+      "sha256": "e62259fd955a3a83e952597d2a44471f4be7166434904ac922ac4d8af15061d1",
+      "bytes": 11060676
+    },
+    {
+      "shard": "shard_00063.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1301,
+      "sha256": "af08a0de5f8b1fee58d5207218ce2405b506b112158994d17339bb0ccabd3457",
+      "bytes": 9559556
+    },
+    {
+      "shard": "shard_00064.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1614,
+      "sha256": "d449da65095b6edd3ba4472678700b8e54df48367baba0f4d413d45d2b1bb853",
+      "bytes": 11718708
+    },
+    {
+      "shard": "shard_00065.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1452,
+      "sha256": "38e7e99495cd0ac9ce3b747753a6b0f8ac7503fb3c0cd422ff6ac44f153d979a",
+      "bytes": 10607610
+    },
+    {
+      "shard": "shard_00066.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1413,
+      "sha256": "a07fa68efd8bfea75603fbf9e630dd4077e64a003533c63355bcb40a5cfbf90d",
+      "bytes": 10360440
+    },
+    {
+      "shard": "shard_00067.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1297,
+      "sha256": "45c5ba833f9f091d8d8ec27f5605256783e14689d60ec146472260f7aeee9da6",
+      "bytes": 9561905
+    },
+    {
+      "shard": "shard_00068.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1445,
+      "sha256": "5ce10a30fce19f902a485a5b72503821afcb0ecb02bc3dad57d5a458053d3b7c",
+      "bytes": 10566645
+    },
+    {
+      "shard": "shard_00069.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1423,
+      "sha256": "85b44ce411bedea505de39364eb3a6a6d95b18f969f9a5656b240d5e38bd7d70",
+      "bytes": 10379790
+    },
+    {
+      "shard": "shard_00070.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1541,
+      "sha256": "eefc23bce5cdea0f1fae2814716ced017e4684a05d024e312bd190cc07547648",
+      "bytes": 11154266
+    },
+    {
+      "shard": "shard_00071.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1445,
+      "sha256": "81d02548c5b01f79953e88eb5f6169ff63e61ef64a43bb3d574f18d6ae1f9694",
+      "bytes": 10606639
+    },
+    {
+      "shard": "shard_00072.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1550,
+      "sha256": "c4e411776b93aada65002eb0c68e2be9583f677bf341723471582c7c46c8da14",
+      "bytes": 11318696
+    },
+    {
+      "shard": "shard_00073.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1436,
+      "sha256": "44554b11eb29330bf457e7d63e13d1898e99dda7dafb892403b4a4e13273abde",
+      "bytes": 10448865
+    },
+    {
+      "shard": "shard_00074.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1267,
+      "sha256": "b32c5d91747b5931436aa1993485d931b12124389421a4df57e3415ab006d08d",
+      "bytes": 9388607
+    },
+    {
+      "shard": "shard_00075.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1546,
+      "sha256": "0d879c648afc11d6ee8feb490618642b2f80ca80df0543ba929cac5c981f1d6e",
+      "bytes": 11318292
+    },
+    {
+      "shard": "shard_00076.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1353,
+      "sha256": "5735122ded95be25c543f6566b6a9ed100ebcabb0547e2c9f37ff19531c358b3",
+      "bytes": 9994605
+    },
+    {
+      "shard": "shard_00077.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1575,
+      "sha256": "59caeb84cfd5753a8f9140a8d80911999b4cc565ca09a1b257142c72edfa665b",
+      "bytes": 11278419
+    },
+    {
+      "shard": "shard_00078.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1383,
+      "sha256": "b20565cadf2a9e310b478d3b00ca79f43ed7b9678c020a637be25807474896d5",
+      "bytes": 10123885
+    },
+    {
+      "shard": "shard_00079.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1365,
+      "sha256": "e98da01763daf4b00f2c43bf81c79c1bc2df868b2e442cf1801e0b3285651707",
+      "bytes": 10025952
+    },
+    {
+      "shard": "shard_00080.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1464,
+      "sha256": "5c9894f9e654c357926b4c455e110959f1a6451c72220ba7cafa6b916b0fd52a",
+      "bytes": 10739604
+    },
+    {
+      "shard": "shard_00081.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1414,
+      "sha256": "ef6bf229a3df1974635d2b90d0de05126ce1d0b85696c2b54900ea8978e8418d",
+      "bytes": 10261746
+    },
+    {
+      "shard": "shard_00082.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1403,
+      "sha256": "63667c01c0a17174afafc27e218176d8f36dc5c84e5a94bc2d508754e929fb69",
+      "bytes": 10135171
+    },
+    {
+      "shard": "shard_00083.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1373,
+      "sha256": "f8ccd7cc149a692aeb659478de9b815fe25fde19832ead88f1eab09d7b82f81a",
+      "bytes": 10005541
+    },
+    {
+      "shard": "shard_00084.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1439,
+      "sha256": "57858cc232a68712dfdfbb7d0b937bd6ec8197a708312cb594442d3c162a6598",
+      "bytes": 10438452
+    },
+    {
+      "shard": "shard_00085.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1498,
+      "sha256": "9f8251a35a40d824c301773b1c0aad197997d5e19d1d2dde08d0825b52b7f281",
+      "bytes": 10926216
+    },
+    {
+      "shard": "shard_00086.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1391,
+      "sha256": "1edb49a339299794f3aa8fa1ddf7aa00733f43f9d5215b6c44145b11668177ed",
+      "bytes": 10248483
+    },
+    {
+      "shard": "shard_00087.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1463,
+      "sha256": "fbb37e022cf9d275167f3ab9fe7a8d844c4aee648fa8c5b0e5139d487b1241d1",
+      "bytes": 10720279
+    },
+    {
+      "shard": "shard_00088.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1478,
+      "sha256": "b60444929c9feb6fc152c01740c0f60886da2a37ae89de32bfb42c213dfe8317",
+      "bytes": 10599835
+    },
+    {
+      "shard": "shard_00089.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1353,
+      "sha256": "fc0e60069ef1deef2ec91e0e15b7d97c221b8217503b8690f14755facc7ecae7",
+      "bytes": 9990444
+    },
+    {
+      "shard": "shard_00090.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1304,
+      "sha256": "49d28afe621d0a937e4ae22e904e6643bad96ed11ef0ea6713225fe0e4fc74d1",
+      "bytes": 9630959
+    },
+    {
+      "shard": "shard_00091.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1384,
+      "sha256": "009d38ca4615f2b91ecaf19463f06d2f3591989e4b7fea74491f0045740db097",
+      "bytes": 10092331
+    },
+    {
+      "shard": "shard_00092.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1281,
+      "sha256": "c04e43c6185c43f7bc516053c461afe9b077ab0d7194aa784e464e46640ba156",
+      "bytes": 9462679
+    },
+    {
+      "shard": "shard_00093.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1552,
+      "sha256": "1e289c3298e3be0018aae8d37880c6aef45e1fbbbe1e667e6c1e6c1f7db199ff",
+      "bytes": 11307806
+    },
+    {
+      "shard": "shard_00094.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1410,
+      "sha256": "fbc9a7e772ed8761b193b8c9990f689c672971a96636cb5fbb73b098e8ec615e",
+      "bytes": 10175523
+    },
+    {
+      "shard": "shard_00095.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1576,
+      "sha256": "73f9312d7bdf483c190b38dcc5c1d69daa33eb522c79bd6482ea31a29203b9d0",
+      "bytes": 11341045
+    },
+    {
+      "shard": "shard_00096.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1349,
+      "sha256": "8a4705ec029f25450b07c73dbe0c48c523fa2e4177560c023a9938c1fc3a84db",
+      "bytes": 9917863
+    },
+    {
+      "shard": "shard_00097.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1279,
+      "sha256": "00e902d64340c1dcc478fb09de0f71f4606980f63e5c466e6f3a1beca77dbccb",
+      "bytes": 9557340
+    },
+    {
+      "shard": "shard_00098.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1428,
+      "sha256": "073cdde9d4f1b2409647dbe3a302d4e205aa55be05f1ffa5e853af207b184cf3",
+      "bytes": 10388918
+    },
+    {
+      "shard": "shard_00099.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1350,
+      "sha256": "e8a06492f52995b6502a0497f30187fb5b9ce3c1b5b6782f1c778260cdca2c54",
+      "bytes": 9856928
+    },
+    {
+      "shard": "shard_00100.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1468,
+      "sha256": "0a23a062d0b1f90aa3d32ee4d9bba4c363fcaf3a326478c981bf9c1144e7fdf5",
+      "bytes": 10750943
+    },
+    {
+      "shard": "shard_00101.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1477,
+      "sha256": "b9dc7725659433a333444a4b4d7994d310c2fd0d37ac97f0c0beb7203030dac1",
+      "bytes": 10805952
+    },
+    {
+      "shard": "shard_00102.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1465,
+      "sha256": "f10c5a3f4df0b99ac3e49c737f4c7021df298bad3538b4af46488e28465f1eeb",
+      "bytes": 10516130
+    },
+    {
+      "shard": "shard_00103.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1362,
+      "sha256": "e4746338682d51b3235ba8dc01489d9706bdd6d0accdf1ca53ac62eb6a468168",
+      "bytes": 9897123
+    },
+    {
+      "shard": "shard_00104.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1516,
+      "sha256": "c5646dc7b963296658b5b583cf25b1b2f1269e231aafecc0c0ce20260bca1521",
+      "bytes": 11127612
+    },
+    {
+      "shard": "shard_00105.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1489,
+      "sha256": "aaa822c60e3410f53763a7ae0874c264744542e1fe999fe3f6ce5af1852e8b29",
+      "bytes": 10770090
+    },
+    {
+      "shard": "shard_00106.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1450,
+      "sha256": "ba16a9dc381ed5897b8eac120db122745cdf83219e509eeec30ac0da7beeb2a1",
+      "bytes": 10602532
+    },
+    {
+      "shard": "shard_00107.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1441,
+      "sha256": "4c8ddde7614cfa4fa4d26d184bb91bccbd8a93675e9d7aef9ab124fadfb0bf60",
+      "bytes": 10451208
+    },
+    {
+      "shard": "shard_00108.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1414,
+      "sha256": "f653f63a236ac719282e6efb7b4796928c846e2a1ec700c9cb5ac09c15b092b2",
+      "bytes": 10297523
+    },
+    {
+      "shard": "shard_00109.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1331,
+      "sha256": "984ff13f6ce6518cf908dd946f93d3b63b5c44a8b7a4365c7b1d4ef7d27581c6",
+      "bytes": 9680053
+    },
+    {
+      "shard": "shard_00110.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1292,
+      "sha256": "b4d3a19aaaca1f4c7008e8e3916ecf984989d96122aa589fb28c10362d472e29",
+      "bytes": 9558514
+    },
+    {
+      "shard": "shard_00111.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1295,
+      "sha256": "b1131ebeadca1aef2cbf681132e3d8839015987eb1fd14016cd799484eaaea2b",
+      "bytes": 9584015
+    },
+    {
+      "shard": "shard_00112.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1357,
+      "sha256": "4b42dcba1524ff1acd06c2c334621e146d6cf08288a249369ad16a2b7501a929",
+      "bytes": 9956042
+    },
+    {
+      "shard": "shard_00113.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1649,
+      "sha256": "d8d41ad04322c7641709bf38dffb9f2e16d492a09ef65b5078c06c65149be4ae",
+      "bytes": 11985656
+    },
+    {
+      "shard": "shard_00114.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1337,
+      "sha256": "4406e53791020c951f1f491ddb049536dad0ffa7c2dd88736f2b7dbad7cd60a4",
+      "bytes": 9860233
+    },
+    {
+      "shard": "shard_00115.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1224,
+      "sha256": "5b9ddaae73ed452dc95aa225bd107f3ada85aa91356e79ac76049f3d7cfe6ce1",
+      "bytes": 9147080
+    },
+    {
+      "shard": "shard_00116.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1497,
+      "sha256": "bbfeb052871cdbab2f19b87ec42ad409cb70be24fa55b0076683cb0fa7f52d43",
+      "bytes": 10793949
+    },
+    {
+      "shard": "shard_00117.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1512,
+      "sha256": "fbc6804e32d08febe291f393222ef3a18652fb3c0084fdb25a06a62fe25499fb",
+      "bytes": 10948916
+    },
+    {
+      "shard": "shard_00118.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1427,
+      "sha256": "3660d40dc961811de5d03c2830a81a85d3e9f5e1e778a43851c8f3d6abf1f719",
+      "bytes": 10539535
+    },
+    {
+      "shard": "shard_00119.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1356,
+      "sha256": "0f3b6fef2e50e7fa029b2c2bb1a688a9433171490e8aafcf1c7d53c7c1af503d",
+      "bytes": 10120000
+    },
+    {
+      "shard": "shard_00120.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1439,
+      "sha256": "6600f4fbda54c62d927ab250e720ef749168bed387c6afeaddb2796a01d5304d",
+      "bytes": 10514537
+    },
+    {
+      "shard": "shard_00121.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1379,
+      "sha256": "7600add3d31960d9a3519a2f8c3ed5f52d460662c7f68c05fdfb471d4be033e5",
+      "bytes": 10019784
+    },
+    {
+      "shard": "shard_00122.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1593,
+      "sha256": "da4845ef43d37e1eed6bf47f5a6d871de1e6fe22830733021db2b7e5afa55f04",
+      "bytes": 11583055
+    },
+    {
+      "shard": "shard_00123.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1448,
+      "sha256": "7c1d907c50863872c18ff06065eb25ebecccaae0f78a4a8d0cb9d03948208fb4",
+      "bytes": 10356820
+    },
+    {
+      "shard": "shard_00124.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1416,
+      "sha256": "691231b955f0efae2f2bcb094f4113d2651800a91dbf89accac106615d8a4fbb",
+      "bytes": 10436551
+    },
+    {
+      "shard": "shard_00125.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1495,
+      "sha256": "ddd8420870c2add906de50b91e65699b2005121ed0fdd305a6dff0aca7947ac1",
+      "bytes": 10766345
+    },
+    {
+      "shard": "shard_00126.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1465,
+      "sha256": "893ecfc3cee854eac2d0f7a02c20c19b7509b4b3c2a0b412a059a57735eb698c",
+      "bytes": 10721207
+    },
+    {
+      "shard": "shard_00127.h5",
+      "episodes": 32,
+      "rejected": 0,
+      "controls": 1606,
+      "sha256": "2c835455914b4122171698ea065f797273315aecf5bf067ea6f6d789ac0336b9",
+      "bytes": 11693584
+    }
+  ]
+}
