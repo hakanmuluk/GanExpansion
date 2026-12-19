@@ -197,211 +197,240 @@
       "name": "domain-expansion-evidence.tar.gz",
       "group": "evidence",
       "path": "data/domain_expansion/domain-expansion-evidence.tar.gz",
-      "bytes": 6751893,
-      "sha256": "a7232a50b007982ee644681dec3cb1c563685aab397a226379212909c14a0f33"
+      "bytes": 6780616,
+      "sha256": "b7f7c86decd6bc51d12a654f6150e65332e23b8ec7ab2df67c18cbfa2ac19d50"
     },
     {
       "name": "cube-base-replay.part00",
       "group": "cube-base",
       "path": "data/domain_expansion/downloads/cube-base-replay.part00",
       "bytes": 536870912,
-      "sha256": "9e2847bf9ed02d896ac15eed2be3c20daf1c676b9546d080c0b23f74e057788d"
+      "sha256": "9e2847bf9ed02d896ac15eed2be3c20daf1c676b9546d080c0b23f74e057788d",
+      "public": false
     },
     {
       "name": "cube-base-replay.part01",
       "group": "cube-base",
       "path": "data/domain_expansion/downloads/cube-base-replay.part01",
       "bytes": 536870912,
-      "sha256": "e17913f1377e2296d280fd4e4ec002222621dac4acd51e9e5e4e68512b87598b"
+      "sha256": "e17913f1377e2296d280fd4e4ec002222621dac4acd51e9e5e4e68512b87598b",
+      "public": false
     },
     {
       "name": "cube-base-replay.part02",
       "group": "cube-base",
       "path": "data/domain_expansion/downloads/cube-base-replay.part02",
       "bytes": 536870912,
-      "sha256": "06e42d67e52568fc2b8f3ac2fa80bfe01f953a4f56da7d8384abb61ade2b5819"
+      "sha256": "06e42d67e52568fc2b8f3ac2fa80bfe01f953a4f56da7d8384abb61ade2b5819",
+      "public": false
     },
     {
       "name": "cube-base-replay.part03",
       "group": "cube-base",
       "path": "data/domain_expansion/downloads/cube-base-replay.part03",
       "bytes": 536870912,
-      "sha256": "af0163f216eeb271aaf1094f72731cf3b1bc9b123c7df85df38c8b0fd0313850"
+      "sha256": "af0163f216eeb271aaf1094f72731cf3b1bc9b123c7df85df38c8b0fd0313850",
+      "public": false
     },
     {
       "name": "cube-base-replay.part04",
       "group": "cube-base",
       "path": "data/domain_expansion/downloads/cube-base-replay.part04",
       "bytes": 297050112,
-      "sha256": "d0646d3197b39d9ff4cf4d26345890e493e5b9d35f177ac0e1a224802c17f132"
+      "sha256": "d0646d3197b39d9ff4cf4d26345890e493e5b9d35f177ac0e1a224802c17f132",
+      "public": false
     },
     {
       "name": "cube-waypoint-replay.part00",
       "group": "cube-waypoint",
       "path": "data/domain_expansion/downloads/cube-waypoint-replay.part00",
       "bytes": 536870912,
-      "sha256": "117824eb31ec04597d758c1a09ab1cbac1eb4ad59d2451cdd319a605b5f5d3f4"
+      "sha256": "117824eb31ec04597d758c1a09ab1cbac1eb4ad59d2451cdd319a605b5f5d3f4",
+      "public": false
     },
     {
       "name": "cube-waypoint-replay.part01",
       "group": "cube-waypoint",
       "path": "data/domain_expansion/downloads/cube-waypoint-replay.part01",
       "bytes": 536870912,
-      "sha256": "1b0efd53f6f5db3d05bfb12069e6a6580c8fe42de6cd05e0cabd543a773086ec"
+      "sha256": "1b0efd53f6f5db3d05bfb12069e6a6580c8fe42de6cd05e0cabd543a773086ec",
+      "public": false
     },
     {
       "name": "cube-waypoint-replay.part02",
       "group": "cube-waypoint",
       "path": "data/domain_expansion/downloads/cube-waypoint-replay.part02",
       "bytes": 536870912,
-      "sha256": "396672307036d49e31ef697271721e1e62bb24a5bfdd259d1b0906358d692ed2"
+      "sha256": "396672307036d49e31ef697271721e1e62bb24a5bfdd259d1b0906358d692ed2",
+      "public": false
     },
     {
       "name": "cube-waypoint-replay.part03",
       "group": "cube-waypoint",
       "path": "data/domain_expansion/downloads/cube-waypoint-replay.part03",
       "bytes": 493031424,
-      "sha256": "296c7fd7127496fcc85d5b9418f23c2d27c37a3c1a5190df1562bc6069133bf5"
+      "sha256": "296c7fd7127496fcc85d5b9418f23c2d27c37a3c1a5190df1562bc6069133bf5",
+      "public": false
     },
     {
       "name": "cube-pushbox-PACK_MANIFEST.json",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox_archive/PACK_MANIFEST.json",
       "bytes": 171665,
-      "sha256": "808e605243c6d75c2c423746348ad9d38b2a372228b45d32f215136b67485547"
+      "sha256": "808e605243c6d75c2c423746348ad9d38b2a372228b45d32f215136b67485547",
+      "public": false
     },
     {
       "name": "cube-pushbox-part_000.tar",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox_archive/part_000.tar",
       "bytes": 94556160,
-      "sha256": "dd4af6aa70f0ed1abaad689cbe5b989a706e7980a65a42f5f1eae75b87486151"
+      "sha256": "dd4af6aa70f0ed1abaad689cbe5b989a706e7980a65a42f5f1eae75b87486151",
+      "public": false
     },
     {
       "name": "cube-pushbox-part_001.tar",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox_archive/part_001.tar",
       "bytes": 101253120,
-      "sha256": "6ce15132a3fba6f5d5f916e4a880d43de328261384113275cf30b62f27eaeb7d"
+      "sha256": "6ce15132a3fba6f5d5f916e4a880d43de328261384113275cf30b62f27eaeb7d",
+      "public": false
     },
     {
       "name": "cube-pushbox-part_002.tar",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox_archive/part_002.tar",
       "bytes": 97792000,
-      "sha256": "b05c459ec37463a155183e88026fb110f27ed4f3a86d6501220bc0bbed17e74d"
+      "sha256": "b05c459ec37463a155183e88026fb110f27ed4f3a86d6501220bc0bbed17e74d",
+      "public": false
     },
     {
       "name": "cube-pushbox-part_003.tar",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox_archive/part_003.tar",
       "bytes": 91013120,
-      "sha256": "1f660fc970a3fbfc0419b002c84b5fb3c7b551aa76b14b9348ac75b423210254"
+      "sha256": "1f660fc970a3fbfc0419b002c84b5fb3c7b551aa76b14b9348ac75b423210254",
+      "public": false
     },
     {
       "name": "cube-pushbox-part_004.tar",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox_archive/part_004.tar",
       "bytes": 96204800,
-      "sha256": "7d0ff55de19fa888f24c73b422c1b328ab5fe8804b241e21198866b3eee0e4d9"
+      "sha256": "7d0ff55de19fa888f24c73b422c1b328ab5fe8804b241e21198866b3eee0e4d9",
+      "public": false
     },
     {
       "name": "cube-pushbox-part_005.tar",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox_archive/part_005.tar",
       "bytes": 92334080,
-      "sha256": "bb419ee559875d82fa8dc33a71671a943f1d40dd98ba07062010dfd5fdaeefa4"
+      "sha256": "bb419ee559875d82fa8dc33a71671a943f1d40dd98ba07062010dfd5fdaeefa4",
+      "public": false
     },
     {
       "name": "cube-pushbox-part_006.tar",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox_archive/part_006.tar",
       "bytes": 92129280,
-      "sha256": "d892f6b062f00c310c51c7e6c5ec1331ed7209ddd60bf7ef0b2a29505c3a5eeb"
+      "sha256": "d892f6b062f00c310c51c7e6c5ec1331ed7209ddd60bf7ef0b2a29505c3a5eeb",
+      "public": false
     },
     {
       "name": "cube-pushbox-part_007.tar",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox_archive/part_007.tar",
       "bytes": 96051200,
-      "sha256": "36dbd4b4d4826c1b4da8f3fa03502afbb75faf9623574f37df4baffe097050af"
+      "sha256": "36dbd4b4d4826c1b4da8f3fa03502afbb75faf9623574f37df4baffe097050af",
+      "public": false
     },
     {
       "name": "cube-pushbox-part_008.tar",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox_archive/part_008.tar",
       "bytes": 94873600,
-      "sha256": "41d4f55cc2517226448e1fcb064afe6a3c9f42c0b93a7a38dfba94adb8c13e89"
+      "sha256": "41d4f55cc2517226448e1fcb064afe6a3c9f42c0b93a7a38dfba94adb8c13e89",
+      "public": false
     },
     {
       "name": "cube-pushbox-part_009.tar",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox_archive/part_009.tar",
       "bytes": 95600640,
-      "sha256": "2c642d73768b7b30e45170257ad7ee06a6b96386d31a3136d01c8a2d10b84b3c"
+      "sha256": "2c642d73768b7b30e45170257ad7ee06a6b96386d31a3136d01c8a2d10b84b3c",
+      "public": false
     },
     {
       "name": "cube-pushbox-part_010.tar",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox_archive/part_010.tar",
       "bytes": 97392640,
-      "sha256": "0f91a73842a7e171d7779d0c87ea8b53d7648035fc04c662b3ad246949eb0cbc"
+      "sha256": "0f91a73842a7e171d7779d0c87ea8b53d7648035fc04c662b3ad246949eb0cbc",
+      "public": false
     },
     {
       "name": "cube-pushbox-part_011.tar",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox_archive/part_011.tar",
       "bytes": 94105600,
-      "sha256": "6968cfdf99cc9d0732e6c1732d1bec1286ff992d748c692f91070654f25d3e75"
+      "sha256": "6968cfdf99cc9d0732e6c1732d1bec1286ff992d748c692f91070654f25d3e75",
+      "public": false
     },
     {
       "name": "cube-pushbox-part_012.tar",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox_archive/part_012.tar",
       "bytes": 94760960,
-      "sha256": "e7bd39d4ae5960dfeaefafc6057e114b3bbdbe66709abcb500e87dcde85dfc10"
+      "sha256": "e7bd39d4ae5960dfeaefafc6057e114b3bbdbe66709abcb500e87dcde85dfc10",
+      "public": false
     },
     {
       "name": "cube-pushbox-part_013.tar",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox_archive/part_013.tar",
       "bytes": 91228160,
-      "sha256": "2a8e88408c5c61ad4dbbf19b9be10d61732db0f1468494167cdc7103056875f3"
+      "sha256": "2a8e88408c5c61ad4dbbf19b9be10d61732db0f1468494167cdc7103056875f3",
+      "public": false
     },
     {
       "name": "cube-pushbox-part_014.tar",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox_archive/part_014.tar",
       "bytes": 91269120,
-      "sha256": "ebda3e2c6a4b68d1b13632f7dbb56ed5f24003b61cef7677578264406056ed6c"
+      "sha256": "ebda3e2c6a4b68d1b13632f7dbb56ed5f24003b61cef7677578264406056ed6c",
+      "public": false
     },
     {
       "name": "cube-pushbox-part_015.tar",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox_archive/part_015.tar",
       "bytes": 64317440,
-      "sha256": "286cac29ba4c125678fb078522c0a5d57bb4d922f212855235c85d8b42bccd09"
+      "sha256": "286cac29ba4c125678fb078522c0a5d57bb4d922f212855235c85d8b42bccd09",
+      "public": false
     },
     {
       "name": "cube-pushbox-MANIFEST.json",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox/MANIFEST.json",
       "bytes": 745744,
-      "sha256": "84a581afddf118bf4b42247214c608e97a6a6c4f50a32a7363cce736c1f5a9e7"
+      "sha256": "84a581afddf118bf4b42247214c608e97a6a6c4f50a32a7363cce736c1f5a9e7",
+      "public": false
     },
     {
       "name": "cube-pushbox-REPLAY_REPORT.json",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox/REPLAY_REPORT.json",
       "bytes": 82,
-      "sha256": "5fa795b5cda2b703fb67c185af5356dd6802c10cd6ab82b6c95e804274b99dcf"
+      "sha256": "5fa795b5cda2b703fb67c185af5356dd6802c10cd6ab82b6c95e804274b99dcf",
+      "public": false
     },
     {
       "name": "cube-pushbox-historical_manifest.json",
       "group": "cube-pushbox",
       "path": "data/domain_expansion/pushbox/historical_manifest.json",
       "bytes": 671177,
-      "sha256": "f397ac12c3588d3b93b165fe58bf4c2a4bd6bd7d88a69c83b81610b7e038c873"
+      "sha256": "f397ac12c3588d3b93b165fe58bf4c2a4bd6bd7d88a69c83b81610b7e038c873",
+      "public": false
     }
   ],
   "archives": {

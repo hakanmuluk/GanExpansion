@@ -180,7 +180,7 @@ Set `base=models/tworoom/base.pt` to train on the released base, and use the sam
 
 ## Domain Expansion baseline comparisons
 
-The independent Full Domain Expansion and Source-Data-Free Domain Expansion experiments cover all four Cube skills and both TwoRoom skills, using the same frozen 256-case test panels and selected update budgets as the released adapters. The [baseline guide](baselines/domain_expansion/README.md) includes the method, complete success-rate table, training and evaluation commands, checkpoint downloads and detailed results. The twelve evaluated shared checkpoints and optional verified Cube replay inputs are in the [Domain Expansion release](https://github.com/hakanmuluk/GanExpansion/releases/tag/v2.2.0-domain-expansion).
+The independent Full Domain Expansion and Source-Data-Free Domain Expansion experiments cover all four Cube skills and both TwoRoom skills, using the same frozen 256-case test panels and selected update budgets as the released adapters. The [baseline guide](baselines/domain_expansion/README.md) includes the method, complete success-rate table, training and evaluation commands, checkpoint downloads and detailed results. The twelve evaluated shared checkpoints and evaluation evidence are in the [Domain Expansion release](https://github.com/hakanmuluk/GanExpansion/releases/tag/v2.2.0-domain-expansion).
 
 Each cell reports Base success / skill success over 256 held-out cases per task. The original comparator is re-evaluated on the same panel.
 

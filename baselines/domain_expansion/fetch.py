@@ -73,16 +73,21 @@ def main():
     selected = [
         asset for asset in entries.values()
         if (args.group == 'all' or asset['group'] == args.group)
+        and (asset.get('public', True) or args.from_dir or args.group != 'all')
         and all(value is None or asset.get(key) == value
                 for key, value in (('domain', args.domain), ('skill', args.skill), ('variant', args.variant)))
     ]
     if not selected:
         parser.error('No matching release assets')
+    if args.from_dir is None and any(not asset.get('public', True) for asset in selected):
+        parser.error('Exact replay archive files are available from the project archive owner. '
+                     'Use --from-dir with a local mirror, or generate fresh RGB from the public recipes.')
     for asset in selected:
         fetch(args.root, catalog, asset, args.from_dir)
     if not args.no_assemble:
         for group, archive in catalog['archives'].items():
-            if args.group in ('all', group):
+            if args.group in ('all', group) and all(
+                    entries[name].get('public', True) or args.from_dir for name in archive['parts']):
                 assemble(args.root, archive, entries)
 
 

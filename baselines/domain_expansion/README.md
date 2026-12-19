@@ -74,9 +74,11 @@ from training and final checkpoint selection.
 From the repository root, follow the original [CUDA / EGL environment setup](../../README.md#set-up-and-download-assets),
 including the pinned stable-worldmodel dependency for TwoRoom.
 The [Domain Expansion release](https://github.com/hakanmuluk/GanExpansion/releases/tag/v2.2.0-domain-expansion)
-contains the twelve evaluated shared checkpoints, a compressed evidence archive
-and the optional exact Cube replay inputs. Each download is verified by SHA-256.
-For restoring the lossless replay archives, install `zstandard` with
+contains the twelve evaluated shared checkpoints and a compressed evidence archive.
+Each download is verified by SHA-256. The original compact replay recipes remain
+public. The exact rendered Cube archives are stored separately by the project
+owner; you can regenerate data from the public recipes or use a local archive
+mirror. For restoring lossless local archives, install `zstandard` with
 `uv pip install zstandard`.
 
 ```bash
@@ -149,7 +151,61 @@ on smaller GPUs, a copy of the corresponding configuration with
 `"activation_checkpointing": true` enables recomputation without changing
 the loss or architecture. Record this configuration with the new run.
 
-### Cube target data
+### Cube training with freshly regenerated RGB (public recipes)
+
+This path works for each of the four Cube tasks using the compact recipes
+already in the original public release. It verifies the original selected
+episode membership, original action sequences and supervision intervals, and
+hashes the new RGB shards. The original benchmark configs remain available
+for exact archived-input runs below. Reconstructed receipts explicitly
+identify fresh replay; renderer differences can change the pixel bytes.
+
+```bash
+task=waypoint  # waypoint, keepout, tshape, pushbox
+cfg="baselines/domain_expansion/cube_$task.json"
+root="$PWD/data/domain_expansion/fresh_cube"
+target="$root/$task"
+out="$PWD/runs/domain_expansion/fresh_cube/$task"
+mkdir -p recipes "$root" "$out/source_data_free" "$out/full"
+python -m rgb_cube.fetch models
+base="$PWD/models/base.pt"
+skill="$PWD/models/$task.pt"
+curl -fL "https://github.com/hakanmuluk/GanExpansion/releases/download/v2.0.0-rgb-cube/$task-replay.tar.gz" \
+  -o "recipes/$task-replay.tar.gz"
+python -m rgb_cube.data --task "$task" --recipe "recipes/$task-replay.tar.gz" \
+  --out "$target" --workers 6
+python -m baselines.domain_expansion.verify_reconstructed --config "$cfg" \
+  --base "$base" --released-skill "$skill" --target "$target" \
+  --target-recipe "recipes/$task-replay.tar.gz" \
+  --config-out "$out/source_data_free/config.json" --out "$out/source_data_free/input_receipt.json"
+python -m baselines.domain_expansion.train --source-data-free \
+  --config "$out/source_data_free/config.json" --base "$base" \
+  --receipt "$out/source_data_free/input_receipt.json" --out "$out/source_data_free/primary"
+```
+
+For the full variant, generate Base replay with its public recipe after the
+source-data-free run finishes or in a separate workspace. Use the identical
+target render.
+
+```bash
+curl -fL "https://github.com/hakanmuluk/GanExpansion/releases/download/v2.0.0-rgb-cube/base-replay.tar.gz" \
+  -o recipes/base-replay.tar.gz
+python -m rgb_cube.data --task base --recipe recipes/base-replay.tar.gz \
+  --out "$root/source" --workers 6
+python -m baselines.domain_expansion.verify_reconstructed --config "$cfg" \
+  --base "$base" --released-skill "$skill" --target "$target" \
+  --target-recipe "recipes/$task-replay.tar.gz" --source-recipe recipes/base-replay.tar.gz \
+  --source-data "$root/source/data" --config-out "$out/full/config.json" \
+  --out "$out/full/input_receipt.json"
+python -m baselines.domain_expansion.train --config "$out/full/config.json" \
+  --base "$base" --receipt "$out/full/input_receipt.json" --out "$out/full/primary"
+```
+
+This path recomputes the frozen teacher's source features when necessary.
+The training objective, selected update count and held-out case protocol
+stay the same. Evaluate with the resulting `config.json` and final checkpoint.
+
+### Cube target data for the archived-input protocol
 
 ```bash
 # Set one task at a time:
@@ -164,11 +220,12 @@ base="$PWD/models/base.pt"
 skill="$PWD/models/$task.pt"
 ```
 
-For **Waypoint**, use the exact original 451 RGB shards (the verifier
-requires the original target hashes).
+For **Waypoint**, use the exact original 451 RGB shards (the strict verifier
+requires the original target hashes). Ask the project archive owner for the
+local release-asset mirror and set `REPLAY_MIRROR=/path/to/mirror`.
 
 ```bash
-python -m baselines.domain_expansion.fetch cube-waypoint
+python -m baselines.domain_expansion.fetch cube-waypoint --from-dir "$REPLAY_MIRROR"
 tar -xf "$root/downloads/waypoint_replay_frozen_rgb.tar" -C "$root"
 ```
 
@@ -182,13 +239,13 @@ python -m rgb_cube.data --task "$task" --recipe "recipes/$task-replay.tar.gz" \
   --out "$target" --workers 6
 ```
 
-For **PushBox**, download the verified lossless archive of the actual 470
+For **PushBox**, copy the verified lossless archive of the actual 470
 HDF5 shards shared by our two runs, restore them and fetch the compact recipe:
 
 ```bash
 task=pushbox
 # Re-run the common variable assignments above for PushBox.
-python -m baselines.domain_expansion.fetch cube-pushbox
+python -m baselines.domain_expansion.fetch cube-pushbox --from-dir "$REPLAY_MIRROR"
 python -m baselines.domain_expansion.archive_tools.restore_pushbox_exact \
   --archive "$root/pushbox_archive" --out "$target/teacher"
 curl -fL "https://github.com/hakanmuluk/GanExpansion/releases/download/v2.0.0-rgb-cube/pushbox-replay.tar.gz" \
@@ -225,7 +282,7 @@ bytes, which the three other full variants reuse. Do this outside the
 source-data-free workspace.
 
 ```bash
-python -m baselines.domain_expansion.fetch cube-base
+python -m baselines.domain_expansion.fetch cube-base --from-dir "$REPLAY_MIRROR"
 curl -fL "https://github.com/hakanmuluk/GanExpansion/releases/download/v2.0.0-rgb-cube/base-replay.tar.gz" \
   -o recipes/base-replay.tar.gz
 mkdir -p "$root/base_encoded"
@@ -343,8 +400,8 @@ The archived evidence contains the exact per-case records, model hashes,
 training config, logs and receipts for all twelve runs. Both methods for a
 skill share the original selected training membership and recorded controls.
 The exact Base (rendered during the Waypoint full experiment), original Cube
-Waypoint, and actual PushBox HDF5 shards are downloadable as optional input
-assets. Keepout and T-shape can be replayed locally; their original action
+Waypoint, and actual PushBox HDF5 shards are available in the retained project archive. A local mirror of those
+files can be verified using the asset catalog. Keepout and T-shape can be replayed locally; their original action
 and initial-image fingerprints matched in the recorded experiments, while
 the complete historical HDF5 bytes were unavailable. PushBox matched all
 original actions, while the historical initial-image fingerprints differed;
