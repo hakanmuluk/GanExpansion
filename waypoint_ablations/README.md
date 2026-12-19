@@ -131,6 +131,8 @@ recovery snapshots. For the completed two-GPU study archive, run:
 ```bash
 python -m waypoint_ablations.report --archive /path/to/study_archive \
   --out /path/to/study_archive/report
+python -m waypoint_ablations.final_audit --archive /path/to/study_archive \
+  --out /path/to/study_archive/report/FINAL_AUDIT.json
 ```
 
 The report audits frozen seeds and latent draws against the released
@@ -138,3 +140,5 @@ protocol, computes Wilson and paired bootstrap intervals, and produces
 machine-readable tables, rank/convergence/parameter figures, and matched
 qualitative paths for the four prespecified case indices. Its report uses
 the selected raw 3,000-update checkpoint for every primary comparison.
+The independent audit checks that each final optimizer checkpoint contains the
+same raw model tensors used in evaluation, and checks saved recovery step IDs.
