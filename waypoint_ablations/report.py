@@ -31,9 +31,28 @@ def paired(a,b,seed=20261219):
                 improved=int((delta>0).sum()),degraded=int((delta<0).sum()))
 
 
-def audit(root, primary_only=False):
+def local_study(plan, primary_only):
+    """Enumerate the published protocol for runs produced on a local machine."""
+    def job(variant, seed=44, name=None, reference=False):
+        return dict(name=name or f'seed{seed}/{variant}', variant=variant, seed=seed,
+                    gpu=None, reuse=reference)
+
+    jobs=[job('rank_32', reference=True)]
+    jobs.extend(job(variant) for variant in plan['primary_queue'])
+    if not primary_only:
+        jobs.append(job('rank_32', name='seed44/rank_32_reproduction'))
+        jobs.extend(job(variant, seed) for seed in plan['extra_seeds']
+                    for variant in ('rank_32','rank_0','input_conditioning','deterministic'))
+    return dict(complete=not primary_only, jobs=jobs,
+                extra_decision=dict(run_extra_seeds=not primary_only, pending=primary_only))
+
+
+def audit(root, primary_only=False, receipt=None):
     plan=read(PLAN)
-    if primary_only:
+    if receipt is not None:
+        state=local_study(plan, primary_only)
+        receipt_paths={None:receipt}
+    elif primary_only:
         state=read(root/'manager_state.json')
         state['jobs']=[j for j in state['jobs'] if j['seed']==44 and not j['optional']]
         assert len(state['jobs'])==9 and all(j['state']=='archived' for j in state['jobs'])
@@ -41,9 +60,11 @@ def audit(root, primary_only=False):
     else:
         state=read(root/'STUDY_DONE.json')
         assert state['complete']
-    receipts=[read(root/f'input_receipt_colab{i}.json') for i in (3,4)]
-    assert receipts[0]['complete'] and receipts[1]['complete']
-    assert receipts[0]['target']==receipts[1]['target'], 'GPU training corpora differ'
+    if receipt is None:
+        receipt_paths={i:root/f'input_receipt_colab{i}.json' for i in (3,4)}
+    receipts=[read(path) for path in receipt_paths.values()]
+    assert all(r['complete'] for r in receipts)
+    assert all(r['target']==receipts[0]['target'] for r in receipts), 'Training corpora differ'
     target=receipts[0]['target']
     assert target['demonstrations']==1021 and target['shard_count']==451 and target['exact_original_hdf5']
     assert all(r['config']==plan and not r['source_replay'] for r in receipts)
@@ -57,7 +78,7 @@ def audit(root, primary_only=False):
         meta=read(path/'experiment.json')
         assert meta['base_sha256']==plan['base_sha256'] and meta['protocol_sha256']==plan['protocol_sha256']
         assert meta['batch']==8 and meta['selected_updates']==3000 and meta['seed']==job['seed']
-        assert meta['input_receipt_sha256']==sha256(root/f'input_receipt_colab{job["gpu"]}.json')
+        assert meta['input_receipt_sha256']==sha256(receipt_paths[job['gpu']])
         verified=read(path/'checkpoint_verified.json')
         assert verified['verified'] and verified['base_gate_zero_bitwise_equal'] and verified['step']==3000
         assert verified['rank']==meta['rank'] and verified['mode']==meta['mode']
@@ -94,7 +115,8 @@ def audit(root, primary_only=False):
             assert all(value is not None and math.isfinite(value)
                        for row in audit_rows for value in row['gradients'].values())
             assert any(row['step']==501 for row in audit_rows), 'Adversarial update was not checked'
-        assert read(path/'ARCHIVED.json')['final_checkpoint_sha256']==digest
+        if receipt is None:
+            assert read(path/'ARCHIVED.json')['final_checkpoint_sha256']==digest
         records=read(path/'eval/records.json')
         summary=read(path/'eval/summary.json')
         assert len(records)==256 and summary['full_frozen_split']
@@ -244,9 +266,9 @@ def make_figures(root,out,primary):
     return labels
 
 
-def report(root,out,primary_only=False):
+def report(root,out,primary_only=False,receipt=None):
     out.mkdir(parents=True,exist_ok=True)
-    results,primary,state=audit(root,primary_only)
+    results,primary,state=audit(root,primary_only,receipt)
     labels=make_figures(root,out,primary)
     ordered=sorted(primary,key=lambda r:(r['mode']!='rank',r['rank'],r['variant']))
     def display(r):
@@ -318,9 +340,9 @@ def report(root,out,primary_only=False):
     else:
         lines.append('\nThe optional additional training seeds were omitted because the measured remaining GPU time could not accommodate all eight matched repeats. Conclusions concern the matched seed-44 runs.')
     lines.extend(['','## Reproducibility and deviations','',
-        'Both GPUs verified all 451 original HDF5 hashes and the same frozen Base, reference, target membership, and benchmark protocol. The released rank-32 training log is truncated at its originally selected raw 3,000-update checkpoint. New runs save periodic optimizer snapshots for recovery. The frozen Base fingerprint and numerical equality with the skill disabled were checked for every checkpoint. All other domains and skill composition are outside this study.','',
+        ('Both GPUs verified' if receipt is None else 'The supplied input receipt verifies') + ' all 451 original HDF5 hashes and the same frozen Base, reference, target membership, and benchmark protocol. The released rank-32 training log is truncated at its originally selected raw 3,000-update checkpoint. New runs save periodic optimizer snapshots for recovery. The frozen Base fingerprint and numerical equality with the skill disabled were checked for every checkpoint. All other domains and skill composition are outside this study.','',
         'Training time includes the original data-loading and frozen feature cache behavior. CUDA peak records are allocated tensor bytes, measured within training; they exclude external renderer memory. No full-run historical peak was available for the original released rank-32 checkpoint. The new training variants use the same optimizer, learning rate, and target exposure as the original reference. Initialization follows the original low-rank convention, so the number of sampled initialization values varies with rank.',''])
-    (out/'RESULTS.md').write_text('\n'.join(lines)+'\n')
+    (out/'RESULTS.md').write_text('\n'.join(lines).rstrip()+'\n')
     (out/'results.json').write_text(json.dumps(dict(complete=not primary_only,primary_only=primary_only,primary=primary,all_runs=results,
                                                     extra_decision=state['extra_decision']),indent=2)+'\n')
     flattened=[]
@@ -343,8 +365,9 @@ def main():
     parser.add_argument('--archive',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--primary-only',action='store_true',help='Report the verified initial seed-44 comparison while additional runs continue')
+    parser.add_argument('--receipt',type=Path,help='Verified input receipt for local runs under ARCHIVE/runs; omit for the archived two-GPU study')
     args=parser.parse_args()
-    report(args.archive,args.out,args.primary_only)
+    report(args.archive,args.out,args.primary_only,args.receipt)
 
 
 if __name__=='__main__':

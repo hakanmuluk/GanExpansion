@@ -1,0 +1,15 @@
+{
+  "released_revision": "7e5c38e83521d6442c1e9891d7ef8fa63e12c889",
+  "training_code_revision": "4f483ac17a3a62dc0048662858c9e96cf96dcc23",
+  "rank32_original_and_ablation_default_state_sha256": "f6fd06c12e01b07195f0061a23efacefe038d83abe64da61359338534260ebbd",
+  "rank32_original_and_ablation_default_prediction_sha256": "43eff602d2c44019bfd25aab5d032844a84a3d782c4ed790e750b660c7f6f924",
+  "bitwise_equal": true,
+  "local_unit_tests_passed": 5,
+  "checks": [
+    "original rank32 constructor and prediction parity",
+    "rank0 absence and fixed modulation capacity",
+    "zero-initialized input conditioning, visual encoder gradients, stochastic code sensitivity",
+    "deterministic invariance and removed encoder/mapping",
+    "checkpoint roundtrip, discriminator gradients and exact disabled gate"
+  ]
+}

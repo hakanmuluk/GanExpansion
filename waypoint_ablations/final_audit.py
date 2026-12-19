@@ -17,9 +17,10 @@ def main():
     parser.add_argument('--archive', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--primary-only', action='store_true')
+    parser.add_argument('--receipt', type=Path, help='Verified input receipt for local runs')
     args = parser.parse_args()
     torch.set_num_threads(2)
-    results, primary, study = audit(args.archive, args.primary_only)
+    results, primary, study = audit(args.archive, args.primary_only, args.receipt)
     verified = []
     for row in results:
         path = args.archive / 'runs' / row['name']

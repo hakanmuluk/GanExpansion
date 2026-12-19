@@ -1,0 +1,277 @@
+{
+  "complete": true,
+  "primary_only": false,
+  "primary_count": 9,
+  "run_count": 18,
+  "extra_decision": {
+    "run_extra_seeds": true,
+    "estimated_seconds": 14898.06288599968,
+    "available_seconds": 68091.4568631649,
+    "reproduction_added": true,
+    "max_primary_training_seconds": 2619.612577199936
+  },
+  "all_runs": [
+    {
+      "run": "seed44/rank_32",
+      "seed": 44,
+      "rank": 32,
+      "mode": "rank",
+      "successes": 196,
+      "trials": 256,
+      "checkpoint_sha256": "abcf9466b8eda46e2cc10ae143aeff1f0050ceb760f8158f28d67089fdf17fc1",
+      "optimizer": "released inference reference; separate reproduction archives its own optimizer",
+      "verified_recovery_steps": []
+    },
+    {
+      "run": "seed44/rank_0",
+      "seed": 44,
+      "rank": 0,
+      "mode": "rank",
+      "successes": 169,
+      "trials": 256,
+      "checkpoint_sha256": "84fae9bf59eae5628e446859b3181188958aa480e4effa87db2e21a40688766d",
+      "optimizer": "exact state matching raw evaluated checkpoint",
+      "verified_recovery_steps": [
+        500,
+        1000,
+        1500,
+        2000
+      ]
+    },
+    {
+      "run": "seed44/input_conditioning",
+      "seed": 44,
+      "rank": 32,
+      "mode": "input_conditioning",
+      "successes": 182,
+      "trials": 256,
+      "checkpoint_sha256": "153ec3751f734d30aaaa19e1e82bd2ed6fa5ad097c35cf8477ef35bf4aed963d",
+      "optimizer": "exact state matching raw evaluated checkpoint",
+      "verified_recovery_steps": [
+        500,
+        1000,
+        1500
+      ]
+    },
+    {
+      "run": "seed44/deterministic",
+      "seed": 44,
+      "rank": 32,
+      "mode": "deterministic",
+      "successes": 183,
+      "trials": 256,
+      "checkpoint_sha256": "abfeab48e4b97902b36efeae7d20ecdb5b002980efd2e219045b51ed104ae2bc",
+      "optimizer": "exact state matching raw evaluated checkpoint",
+      "verified_recovery_steps": [
+        1000,
+        2000
+      ]
+    },
+    {
+      "run": "seed44/rank_1",
+      "seed": 44,
+      "rank": 1,
+      "mode": "rank",
+      "successes": 157,
+      "trials": 256,
+      "checkpoint_sha256": "6bcfa432c25ba4f41f14a0eb3092e5ee7b081ee0a75ee6360d7eaa42480400a8",
+      "optimizer": "exact state matching raw evaluated checkpoint",
+      "verified_recovery_steps": [
+        2000
+      ]
+    },
+    {
+      "run": "seed44/rank_4",
+      "seed": 44,
+      "rank": 4,
+      "mode": "rank",
+      "successes": 158,
+      "trials": 256,
+      "checkpoint_sha256": "61282d900560d463a0a8e6951192c026a53d82bf568807a3d67da0f13e12d996",
+      "optimizer": "exact state matching raw evaluated checkpoint",
+      "verified_recovery_steps": [
+        1000,
+        1500,
+        2000
+      ]
+    },
+    {
+      "run": "seed44/rank_8",
+      "seed": 44,
+      "rank": 8,
+      "mode": "rank",
+      "successes": 167,
+      "trials": 256,
+      "checkpoint_sha256": "a48bf6adcb692c13793efd0d4a109d6f22ca23608ab20b6e9e61b69e9c86219b",
+      "optimizer": "exact state matching raw evaluated checkpoint",
+      "verified_recovery_steps": [
+        500,
+        1500,
+        2000
+      ]
+    },
+    {
+      "run": "seed44/rank_16",
+      "seed": 44,
+      "rank": 16,
+      "mode": "rank",
+      "successes": 185,
+      "trials": 256,
+      "checkpoint_sha256": "e622e0ac5aa20688b97bbddf6fca8a696ad9a25389de93503c6a717bd516b67e",
+      "optimizer": "exact state matching raw evaluated checkpoint",
+      "verified_recovery_steps": [
+        500,
+        1000,
+        2000
+      ]
+    },
+    {
+      "run": "seed44/rank_64",
+      "seed": 44,
+      "rank": 64,
+      "mode": "rank",
+      "successes": 203,
+      "trials": 256,
+      "checkpoint_sha256": "6b25e4a4921d7ce746fb69fd645574799a6e3b6a36bc1db4892593f18abb26c8",
+      "optimizer": "exact state matching raw evaluated checkpoint",
+      "verified_recovery_steps": [
+        1000,
+        2000
+      ]
+    },
+    {
+      "run": "seed44/rank_32_reproduction",
+      "seed": 44,
+      "rank": 32,
+      "mode": "rank",
+      "successes": 195,
+      "trials": 256,
+      "checkpoint_sha256": "6b1a6a71de5dec61aaefa659cfb6f686fa953d55bd8090a9007ae7c201ab3a6e",
+      "optimizer": "exact state matching raw evaluated checkpoint",
+      "verified_recovery_steps": [
+        500,
+        1000,
+        1500,
+        2500
+      ]
+    },
+    {
+      "run": "seed45/rank_32",
+      "seed": 45,
+      "rank": 32,
+      "mode": "rank",
+      "successes": 186,
+      "trials": 256,
+      "checkpoint_sha256": "2a767d89feb1529c8a3b67d4f23c18896481ef00a9363660350481c421e4629e",
+      "optimizer": "exact state matching raw evaluated checkpoint",
+      "verified_recovery_steps": [
+        500,
+        1000,
+        2000,
+        2500
+      ]
+    },
+    {
+      "run": "seed45/rank_0",
+      "seed": 45,
+      "rank": 0,
+      "mode": "rank",
+      "successes": 178,
+      "trials": 256,
+      "checkpoint_sha256": "cac8c44319260c2868d07a6008a46cbfc6a5e86af680d36e5936101593421fc2",
+      "optimizer": "exact state matching raw evaluated checkpoint",
+      "verified_recovery_steps": [
+        1000,
+        1500,
+        2500
+      ]
+    },
+    {
+      "run": "seed45/input_conditioning",
+      "seed": 45,
+      "rank": 32,
+      "mode": "input_conditioning",
+      "successes": 189,
+      "trials": 256,
+      "checkpoint_sha256": "3a468dfed7c1454ed985a2160e4fb0aa8c8f7aeb4ad80f4bf8763ebe20b1321a",
+      "optimizer": "exact state matching raw evaluated checkpoint",
+      "verified_recovery_steps": [
+        500,
+        2000
+      ]
+    },
+    {
+      "run": "seed45/deterministic",
+      "seed": 45,
+      "rank": 32,
+      "mode": "deterministic",
+      "successes": 172,
+      "trials": 256,
+      "checkpoint_sha256": "9eacd0cdb7e8a551e1cb12cad7dfa60efe76dace1bf7d829de1c59f54d187835",
+      "optimizer": "exact state matching raw evaluated checkpoint",
+      "verified_recovery_steps": [
+        500,
+        1000,
+        2000
+      ]
+    },
+    {
+      "run": "seed46/rank_32",
+      "seed": 46,
+      "rank": 32,
+      "mode": "rank",
+      "successes": 199,
+      "trials": 256,
+      "checkpoint_sha256": "1796475bf191201429bc3a48e1290a1b299c52b939ca33cf1885a07d9e845130",
+      "optimizer": "exact state matching raw evaluated checkpoint",
+      "verified_recovery_steps": [
+        500,
+        1500,
+        2500
+      ]
+    },
+    {
+      "run": "seed46/rank_0",
+      "seed": 46,
+      "rank": 0,
+      "mode": "rank",
+      "successes": 174,
+      "trials": 256,
+      "checkpoint_sha256": "1938fa5255dc7deab411ec7ac4d59ccee3cc4aa377b96773714e4f14e383d48b",
+      "optimizer": "exact state matching raw evaluated checkpoint",
+      "verified_recovery_steps": [
+        1000,
+        1500,
+        2500
+      ]
+    },
+    {
+      "run": "seed46/input_conditioning",
+      "seed": 46,
+      "rank": 32,
+      "mode": "input_conditioning",
+      "successes": 183,
+      "trials": 256,
+      "checkpoint_sha256": "5f241bf7f1ade53d4873c0d9eb337715f55845998d7d82808280ecc0782cc7d5",
+      "optimizer": "exact state matching raw evaluated checkpoint",
+      "verified_recovery_steps": [
+        500,
+        1000
+      ]
+    },
+    {
+      "run": "seed46/deterministic",
+      "seed": 46,
+      "rank": 32,
+      "mode": "deterministic",
+      "successes": 179,
+      "trials": 256,
+      "checkpoint_sha256": "a0c31cfcf569b9a7d11f393966416dd1531090a44c0bfc03e40ddd888cfd3ad2",
+      "optimizer": "exact state matching raw evaluated checkpoint",
+      "verified_recovery_steps": [
+        1000,
+        2500
+      ]
+    }
+  ]
+}

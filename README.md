@@ -196,3 +196,47 @@ Each cell reports Base success / skill success over 256 held-out cases per task.
 ```bash
 python -m baselines.domain_expansion.fetch models
 ```
+
+## Cube Waypoint ablations
+
+We studied how low-rank adaptation, conditional style modulation, and the learned 16D skill latent contribute to Waypoint acquisition. Each variant uses the released frozen RGB Cube base and the same 1,021 original Waypoint demonstrations, with batch size 8, learning rate $5 \times 10^{-5}$, and 3,000 optimizer updates. Each is evaluated on the same 256 distinct held-out resets with the same episode latent draws. Training uses target demonstrations only. The full recipe retains reconstruction (10), latent-cycle (0.5), KL (0.005), adversarial (0.03), and frozen-policy preservation (0.1) weights, including the original warmup and adversarial ramp.
+
+### LoRA rank sweep
+
+The skill RGB encoder, private mapping, context network, and conditional modulation ranks (hidden 8, output 64) are held fixed. LoRA is applied at the generator input, four hidden blocks, and output. Rank 0 removes all LoRA matrices while retaining conditional modulation. The primary run uses seed 44 and the released rank-32 Waypoint checkpoint as its reference.
+
+| LoRA rank | Success | Wilson 95% CI | Additional inference parameters |
+|---:|---:|---:|---:|
+| 0 | 169/256 (66.0%) | 60.0–71.5% | 647,168 |
+| 1 | 157/256 (61.3%) | 55.2–67.1% | 655,056 |
+| 4 | 158/256 (61.7%) | 55.6–67.5% | 678,720 |
+| 8 | 167/256 (65.2%) | 59.2–70.8% | 710,272 |
+| 16 | 185/256 (72.3%) | 66.5–77.4% | 773,376 |
+| 32 (released) | 196/256 (76.6%) | 71.0–81.3% | 899,584 |
+| 64 | **203/256 (79.3%)** | 73.9–83.8% | 1,152,000 |
+
+![Waypoint success vs LoRA rank](waypoint_ablations/results/success_vs_rank.png)
+
+Rank 64 achieved the highest observed success, adding 28.1% more adapter parameters than rank 32. The matched improvement was 2.7 percentage points (95% paired bootstrap CI −0.8 to +6.2), so the advantage remains uncertain. Rank 16 reached 72.3% with 14.0% fewer adapter parameters than rank 32. The sweep uses one training seed.
+
+### Architecture comparison
+
+- **Full (rank 32)** uses the marked RGB skill encoder, learned 16D replacement latent and LoRA together with conditional hidden and output scale/shift modulation.
+- **Modulation only (rank 0)** retains the skill encoder, latent and conditional modulation while removing every LoRA update.
+- **Input-conditioned LoRA (rank 32)** replaces conditional hidden/output modulation with a zero-initialized additive projection of the 128D skill context into the 768D input hidden representation. This retains access to the marked RGB cue and 16D skill latent.
+- **Deterministic (rank 32)** uses a fixed zero native generator code and visual-only skill context. The private mapping, posterior encoder, KL and latent-cycle terms are removed. Reconstruction, adversarial and preservation losses remain active.
+
+These four architectures were evaluated using three matched training seeds.
+
+| Architecture | Seed 44 | Seed 45 | Seed 46 | Mean ± sample SD | Additional inference parameters |
+|---|---:|---:|---:|---:|---:|
+| Full (rank 32) | 196/256 (76.6%) | 186/256 (72.7%) | 199/256 (77.7%) | **75.7 ± 2.7%** | 899,584 |
+| Modulation only | 169/256 (66.0%) | 178/256 (69.5%) | 174/256 (68.0%) | 67.8 ± 1.8% | 647,168 |
+| Input-conditioned LoRA | 182/256 (71.1%) | 189/256 (73.8%) | 183/256 (71.5%) | 72.1 ± 1.5% | 920,576 |
+| Deterministic | 183/256 (71.5%) | 172/256 (67.2%) | 179/256 (69.9%) | 69.5 ± 2.2% | 879,936 |
+
+The full architecture averaged 7.8 percentage points more success than modulation only, 3.5 points more than input-conditioned LoRA, and 6.1 points more than the deterministic variant. Full beat modulation only and deterministic on all three seeds, and input-conditioned LoRA on two. These results support the combined adaptation and latent-training recipe for Cube Waypoint. The deterministic comparison measures the combined effect of the latent pathway and its associated training losses. The three training seeds give a limited estimate of training variability.
+
+A separate seed-44 rank-32 reproduction reached 195/256 (76.2%) in 43.5 minutes with 1.09 GiB peak allocated CUDA tensor memory on an L4. All 18 evaluated checkpoints passed the frozen-base fingerprint and disabled-skill output equality checks.
+
+See the [ablation guide](waypoint_ablations/README.md) for the exact input archive, commands to train and evaluate every variant, and the report generator. The [detailed results](waypoint_ablations/results/README.md) include confidence intervals, parameter breakdowns, training resources and matched trajectories. The [CSV](waypoint_ablations/results/results.csv), [JSON with matched outcomes](waypoint_ablations/results/results.json), and [checkpoint audit](waypoint_ablations/results/FINAL_AUDIT.json) cover all 18 runs.

@@ -3,8 +3,7 @@
 This independent study begins with the frozen released RGB Cube Base and the
 exact original 1,021 Waypoint training demonstrations. It records both the
 LoRA rank sweep and the architectural comparisons defined in [plan.json](plan.json).
-The existing released policies remain compatible. Domain Expansion and skill
-composition are outside this study.
+The existing released policies remain compatible. See the [completed results](results/README.md), [CSV](results/results.csv) and [per-case outcomes](results/results.json) for the 18 evaluated runs.
 
 ## Setup and original inputs
 
@@ -23,20 +22,26 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 python -m rgb_cube.fetch models
 ```
 
-Use the verified original `waypoint_replay_frozen_rgb.tar` from the project
+Use the verified original `waypoint_replay_frozen_rgb.tar` (2.10 GB) from the project
 archive (SHA-256 `80c3e5975f1f8d036ba9084cfc1ea8043bcc05f4597d772aee54e15cfd2abc4b`).
 The tar contains the original 451 HDF5 files, with the original successful
 episode membership, actions, marked and unmarked RGB, and training manifest.
 The compact public recipe can reconstruct similar image histories, but this
-matched study requires exact original observation hashes.
+matched study requires exact original observation hashes. The project archive
+owner can provide the exact replay mirror. The existing Domain Expansion
+downloader verifies and assembles its four parts. Set `REPLAY_MIRROR` to
+the directory containing those files.
 
 ```bash
+REPLAY_MIRROR=/path/to/mirror
+python -m baselines.domain_expansion.fetch cube-waypoint --from-dir "$REPLAY_MIRROR"
 mkdir -p data/waypoint_ablation
-tar -xf /path/to/waypoint_replay_frozen_rgb.tar -C data/waypoint_ablation
+tar -xf data/domain_expansion/downloads/waypoint_replay_frozen_rgb.tar -C data/waypoint_ablation
 target="$PWD/data/waypoint_ablation/waypoint"
 base="$PWD/models/base.pt"
 reference="$PWD/models/waypoint.pt"
 receipt="$PWD/data/waypoint_ablation/input_receipt.json"
+study="$PWD/runs/ablations/cube/waypoint"
 python -m waypoint_ablations.verify_inputs --base "$base" --reference "$reference" \
   --target "$target" --out "$receipt"
 export WAYPOINT_ABLATION_BASE="$base" WAYPOINT_ABLATION_REFERENCE="$reference"
@@ -72,20 +77,18 @@ KL and latent-cycle loss.
 for variant in rank_0 input_conditioning deterministic rank_1 rank_4 rank_8 rank_16 rank_64; do
   python -m waypoint_ablations.run --variant "$variant" --seed 44 \
     --base "$base" --reference "$reference" --target "$target" --receipt "$receipt" \
-    --out "runs/ablations/cube/waypoint/seed44/$variant"
+    --out "$study/runs/seed44/$variant"
 done
 ```
 
 The reference is the original released raw rank-32 checkpoint at update 3,000.
-The project archive provides the original rank-32 `config.json`, training
-`train.jsonl` through update 3,000, and `DONE.json` containing its historical
-training time. Use those to reuse the reference:
+The checked-in [reference metadata](reference/) provides the original rank-32 configuration, training log through update 3,000, and historical training time. Use those to reuse the reference.
 
 ```bash
 python -m waypoint_ablations.run --variant rank_32 --seed 44 --reuse-reference \
-  --historical-reference /path/to/archived/rank32/reference \
+  --historical-reference waypoint_ablations/reference \
   --base "$base" --reference "$reference" --target "$target" --receipt "$receipt" \
-  --out runs/ablations/cube/waypoint/seed44/rank_32
+  --out "$study/runs/seed44/rank_32"
 ```
 
 A separate same-seed reproduction measures peak GPU memory when the original
@@ -95,7 +98,7 @@ does not replace the primary reference:
 ```bash
 python -m waypoint_ablations.run --variant rank_32 --seed 44 \
   --base "$base" --reference "$reference" --target "$target" --receipt "$receipt" \
-  --out runs/ablations/cube/waypoint/seed44/rank_32_reproduction
+  --out "$study/runs/seed44/rank_32_reproduction"
 ```
 
 Additional matched seed comparisons, when sufficient compute is available:
@@ -105,7 +108,7 @@ for seed in 45 46; do
   for variant in rank_32 rank_0 input_conditioning deterministic; do
     python -m waypoint_ablations.run --seed "$seed" --variant "$variant" \
       --base "$base" --reference "$reference" --target "$target" --receipt "$receipt" \
-      --out "runs/ablations/cube/waypoint/seed$seed/$variant"
+      --out "$study/runs/seed$seed/$variant"
   done
 done
 ```
@@ -114,8 +117,8 @@ To evaluate an already trained checkpoint independently:
 
 ```bash
 python -m rgb_cube.benchmark evaluate --task waypoint --base "$base" \
-  --checkpoint runs/ablations/cube/waypoint/seed44/rank_0/primary/step_003000.pt \
-  --out runs/ablations/cube/waypoint/seed44/rank_0/reevaluation --workers 3
+  --checkpoint "$study/runs/seed44/rank_0/primary/step_003000.pt" \
+  --out "$study/runs/seed44/rank_0/reevaluation" --workers 3
 ```
 
 The evaluator uses the ordinary `visual_latent16.policy.Agent` and checkpoint
@@ -124,16 +127,22 @@ disabled. The runner's checkpoint audit verifies parameter fingerprints,
 bitwise-disabled output equality, the actual training RGB cue response,
 latent invariance where applicable, and parameter counts.
 
-The archive manager preserves the run directory, primary checkpoint, full
-resume checkpoint, per-case evaluation, training log, receipts and optimizer
-recovery snapshots. For the completed two-GPU study archive, run:
+## Reproduce the analysis
+
+After all 18 runs finish, regenerate the tables and figures from your local
+run directory with the same verified receipt supplied to the runner.
 
 ```bash
-python -m waypoint_ablations.report --archive /path/to/study_archive \
-  --out /path/to/study_archive/report
-python -m waypoint_ablations.final_audit --archive /path/to/study_archive \
-  --out /path/to/study_archive/report/FINAL_AUDIT.json
+python -m waypoint_ablations.report --archive "$study" --receipt "$receipt" \
+  --out "$study/report"
+python -m waypoint_ablations.final_audit --archive "$study" --receipt "$receipt" \
+  --out "$study/report/FINAL_AUDIT.json"
 ```
+
+Add `--primary-only` to both commands to report the nine seed-44
+configurations without the reproduction or the eight additional runs.
+The original two-GPU archive can be audited with the same commands, omitting
+`--receipt` and passing its archive root.
 
 The report audits frozen seeds and latent draws against the released
 protocol, computes Wilson and paired bootstrap intervals, and produces
