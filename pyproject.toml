@@ -11,7 +11,7 @@ requires-python = ">=3.12"
 [tool.setuptools.packages.find]
 include = ["rgb_cube*", "visual_cube*", "visual_data_consolidation*", "visual_latent16*",
            "visual_object*", "independent_composition*", "cube_addons*", "cube", "cube.cube_gan*",
-           "tworoom_rgb*", "baselines.domain_expansion*", "waypoint_ablations*"]
+           "tworoom_rgb*", "baselines.domain_expansion*", "baselines.classical*", "waypoint_ablations*"]
 
 [tool.setuptools.package-data]
 rgb_cube = ["*.json"]

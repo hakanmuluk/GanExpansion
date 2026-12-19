@@ -11,8 +11,12 @@ from visual_cube.dataset import check_images, chunks
 class Episodes(torch.utils.data.Dataset):
     def __init__(self, root, task, transport_labels=None, *, recovery_history=False,
                  avoidance_preferences=None, clearance_labels=None, push_contact_labels=None,
-                 keepout_geometry=None, grasp_motion_labels=None, push_pose_labels=None):
+                 keepout_geometry=None, grasp_motion_labels=None, push_pose_labels=None,
+                 rgb_stream="paired"):
         self.task = task
+        if rgb_stream not in ("paired", "marked") or (rgb_stream == "marked" and task == "base"):
+            raise ValueError("Marked-only RGB requires a target skill")
+        self.rgb_stream = rgb_stream
         self.items = []
         self.recovery_history = recovery_history
         self.avoidance_preferences = avoidance_preferences
@@ -67,11 +71,14 @@ class Episodes(torch.utils.data.Dataset):
             n = len(actions)
             steps = (n + 7) // 8
             images = episode['images']
-            pixels = images[:]
-            data = {'images': pixels}
-            if self.task != 'base':
-                own_images = episode['own_images']
-                data['own_images'] = pixels if own_images.id == images.id else own_images[:]
+            if self.rgb_stream == 'marked':
+                data = {'images': episode['own_images'][:]}
+            else:
+                pixels = images[:]
+                data = {'images': pixels}
+                if self.task != 'base':
+                    own_images = episode['own_images']
+                    data['own_images'] = pixels if own_images.id == images.id else own_images[:]
             if self.recovery_history:
                 start, end = (int(episode.attrs[key]) for key in ('supervise_from', 'supervise_until'))
                 code = episode['private_z'][:]
