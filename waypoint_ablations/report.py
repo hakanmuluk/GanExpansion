@@ -311,7 +311,8 @@ def report(root,out,primary_only=False):
         for k in ('rank_0','input_conditioning','deterministic'):
             variants=[next(r for r in results if r['variant']==k and r['seed']==seed) for seed in (44,45,46)]
             delta=np.array([r['paired_vs_full']['change_pp'] for r in variants])
-            lines.append(f"\n{labels[k]} had paired changes of {', '.join(f'{v:+.1f}' for v in delta)} points for seeds 44–46, with a mean of {delta.mean():+.1f} points and a training-seed sample SD of {delta.std(ddof=1):.1f} points.")
+            below=int((delta<0).sum())
+            lines.append(f"\n{labels[k]} had paired changes of {', '.join(f'{v:+.1f}' for v in delta)} points for seeds 44–46, with a mean of {delta.mean():+.1f} points and a training-seed sample SD of {delta.std(ddof=1):.1f} points. The full model had higher success in {below} of the three matched seeds.")
     elif state['extra_decision'].get('pending'):
         lines.append('\nThe primary seed-44 comparison is complete. Additional matched-seed runs and a rank-32 resource reproduction are scheduled; their results will be included in the final report.')
     else:
