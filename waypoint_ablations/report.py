@@ -31,10 +31,16 @@ def paired(a,b,seed=20261219):
                 improved=int((delta>0).sum()),degraded=int((delta<0).sum()))
 
 
-def audit(root):
+def audit(root, primary_only=False):
     plan=read(PLAN)
-    state=read(root/'STUDY_DONE.json')
-    assert state['complete']
+    if primary_only:
+        state=read(root/'manager_state.json')
+        state['jobs']=[j for j in state['jobs'] if j['seed']==44 and not j['optional']]
+        assert len(state['jobs'])==9 and all(j['state']=='archived' for j in state['jobs'])
+        state['extra_decision']=dict(run_extra_seeds=False, pending=True)
+    else:
+        state=read(root/'STUDY_DONE.json')
+        assert state['complete']
     receipts=[read(root/f'input_receipt_colab{i}.json') for i in (3,4)]
     assert receipts[0]['complete'] and receipts[1]['complete']
     assert receipts[0]['target']==receipts[1]['target'], 'GPU training corpora differ'
@@ -238,9 +244,9 @@ def make_figures(root,out,primary):
     return labels
 
 
-def report(root,out):
+def report(root,out,primary_only=False):
     out.mkdir(parents=True,exist_ok=True)
-    results,primary,state=audit(root)
+    results,primary,state=audit(root,primary_only)
     labels=make_figures(root,out,primary)
     ordered=sorted(primary,key=lambda r:(r['mode']!='rank',r['rank'],r['variant']))
     def display(r):
@@ -281,13 +287,17 @@ def report(root,out):
     rankrows=[r for r in ordered if r['mode']=='rank']
     best=max(rankrows,key=lambda r:r['success_rate'])
     r0=methods[1];inp=methods[2];det=methods[3]
-    lines.append(f"The highest observed success among tested ranks was rank {best['rank']} ({best['successes']}/256, {best['success_rate']*100:.1f}%). Rank 64 reached {next(r['success_rate'] for r in rankrows if r['rank']==64)*100:.1f}%. The paired intervals in the rank table indicate whether observed differences from rank 32 are distinguishable at the evaluation-case level; the single-seed rank sweep cannot establish a universal saturation threshold.")
-    lines.append(f'''\nRemoving LoRA while retaining modulation changed success by {r0['paired_vs_full']['change_pp']:+.1f} percentage points; retaining LoRA with simpler input conditioning changed it by {inp['paired_vs_full']['change_pp']:+.1f} points. These comparisons preserve the observed skill cue. The input-conditioned variant has an explicitly counted replacement projection, rather than identical extra parameter count.''')
+    r16=next(r for r in rankrows if r['rank']==16)
+    r64=next(r for r in rankrows if r['rank']==64)
+    base_extra=full['parameters']['additional_inference']
+    low,high=r64['paired_vs_full']['ci95_pp']
+    lines.append(f"The highest observed success among tested ranks was rank {best['rank']} ({best['successes']}/256, {best['success_rate']*100:.1f}%). Rank 16 used {r16['parameters']['additional_inference']:,} additional inference parameters ({(1-r16['parameters']['additional_inference']/base_extra)*100:.1f}% fewer than rank 32) and reached {r16['success_rate']*100:.1f}%. Rank 64 added {r64['parameters']['additional_inference']-base_extra:,} parameters ({(r64['parameters']['additional_inference']/base_extra-1)*100:.1f}% more) for a paired change of {r64['paired_vs_full']['change_pp']:+.1f} points, with a 95% interval of {low:+.1f} to {high:+.1f}. The gain at the top of the tested range is uncertain on this panel. The single-seed rank sweep cannot establish a universal saturation threshold.")
+    lines.append(f'''\nRemoving LoRA while retaining modulation changed success by {r0['paired_vs_full']['change_pp']:+.1f} percentage points. The simpler input-conditioned LoRA changed success by {inp['paired_vs_full']['change_pp']:+.1f} points while adding {inp['parameters']['additional_inference']-base_extra:,} deployed parameters relative to full. These comparisons preserve the observed skill cue and explicitly count the replacement projection.''')
     if full['successes'] > max(r0['successes'],inp['successes']):
         lines.append('\nThe combined policy outperformed both individual architectural variants in this seed, consistent with complementary contributions. The confidence intervals and any additional seed comparisons determine how robust that observation is.')
     else:
         lines.append('\nThe full model did not outperform both component variants in this seed, so these results do not establish that the two adaptation mechanisms improve skill acquisition jointly.')
-    lines.append(f"\nThe deterministic ablation changed success by {det['paired_vs_full']['change_pp']:+.1f} points. This compares the stochastic policy and its latent-related objectives with a visual-only deterministic policy; it does not isolate stochastic sampling from the associated training losses.")
+    lines.append(f"\nThe deterministic ablation changed success by {det['paired_vs_full']['change_pp']:+.1f} points while removing {base_extra-det['parameters']['additional_inference']:,} deployed parameters and the {full['parameters']['posterior_encoder']:,}-parameter training posterior. The measured effect combines the latent pathway and its associated training losses.")
     if state['extra_decision']['run_extra_seeds']:
         lines.extend(['','## Additional matched training seeds','',
                       '| Architecture | Seed 44 | Seed 45 | Seed 46 | Mean (%) | Sample SD across training seeds (pp) | Mean paired difference vs full (pp) |',
@@ -298,13 +308,19 @@ def report(root,out):
             delta=np.array([r['paired_vs_full']['change_pp'] for r in variants])
             lines.append(f"| {labels[k]} | {rates[0]:.1f}% | {rates[1]:.1f}% | {rates[2]:.1f}% | {rates.mean():.1f} | {rates.std(ddof=1):.1f} | {delta.mean():+.1f} |")
         lines.append('\nThe training-seed sample SD is separate from the Wilson and paired bootstrap intervals over evaluation episodes. Three seeds provide limited estimates of training variability.')
+        for k in ('rank_0','input_conditioning','deterministic'):
+            variants=[next(r for r in results if r['variant']==k and r['seed']==seed) for seed in (44,45,46)]
+            delta=np.array([r['paired_vs_full']['change_pp'] for r in variants])
+            lines.append(f"\n{labels[k]} had paired changes of {', '.join(f'{v:+.1f}' for v in delta)} points for seeds 44–46, with a mean of {delta.mean():+.1f} points and a training-seed sample SD of {delta.std(ddof=1):.1f} points.")
+    elif state['extra_decision'].get('pending'):
+        lines.append('\nThe primary seed-44 comparison is complete. Additional matched-seed runs and a rank-32 resource reproduction are scheduled; their results will be included in the final report.')
     else:
         lines.append('\nThe optional additional training seeds were omitted because the measured remaining GPU time could not accommodate all eight matched repeats. Conclusions concern the matched seed-44 runs.')
     lines.extend(['','## Reproducibility and deviations','',
         'Both GPUs verified all 451 original HDF5 hashes and the same frozen Base, reference, target membership, and benchmark protocol. The released rank-32 training log is truncated at its originally selected raw 3,000-update checkpoint. New runs save periodic optimizer snapshots for recovery. The frozen Base fingerprint and numerical equality with the skill disabled were checked for every checkpoint. All other domains and skill composition are outside this study.','',
         'Training time includes the original data-loading and frozen feature cache behavior. CUDA peak records are allocated tensor bytes, measured within training; they exclude external renderer memory. No full-run historical peak was available for the original released rank-32 checkpoint. The new training variants use the same optimizer, learning rate, and target exposure as the original reference. Initialization follows the original low-rank convention, so the number of sampled initialization values varies with rank.',''])
     (out/'RESULTS.md').write_text('\n'.join(lines)+'\n')
-    (out/'results.json').write_text(json.dumps(dict(complete=True,primary=primary,all_runs=results,
+    (out/'results.json').write_text(json.dumps(dict(complete=not primary_only,primary_only=primary_only,primary=primary,all_runs=results,
                                                     extra_decision=state['extra_decision']),indent=2)+'\n')
     flattened=[]
     for r in results:
@@ -325,8 +341,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archive',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--primary-only',action='store_true',help='Report the verified initial seed-44 comparison while additional runs continue')
     args=parser.parse_args()
-    report(args.archive,args.out)
+    report(args.archive,args.out,args.primary_only)
 
 
 if __name__=='__main__':
