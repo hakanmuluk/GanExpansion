@@ -11,6 +11,7 @@ import numpy as np
 from rgb_cube.benchmark import cases
 from .verify_inputs import PLAN
 from visual_cube.evaluate import interval
+from visual_cube.recipes import recipe_for
 
 
 def read(path):
@@ -57,6 +58,25 @@ def audit(root):
         assert verified['frozen_reference']==receipts[0]['frozen_reference']
         if job['variant']=='deterministic':
             assert verified['deterministic_invariance']
+        configuration=read(path/'primary/config.json')
+        training_args=configuration['args']
+        assert training_args['seed']==job['seed'] and training_args['batch']==8
+        assert training_args['lr']==plan['lr'] and training_args['warmup']==plan['warmup']
+        assert training_args['cache_frozen_visual'] and training_args['replace_base_latent']
+        assert configuration['episodes']==1021 and configuration['source_recipe']=='waypoint'
+        assert configuration['frozen_reference']==receipts[0]['frozen_reference']
+        assert configuration['pixel_inputs_only'] and not configuration['teacher_code_fields_read']
+        assert configuration['selection_weights']=='raw skill'
+        adapter=configuration['adapter_config']
+        for key in ('style_dim','context_hidden','modulation_rank','output_rank','new_z_dim','context_dim','replace_base_latent'):
+            assert adapter[key]==plan['architecture'][key]
+        assert adapter['rank']==meta['rank'] and adapter['output_modulation']==(meta['mode']!='input_conditioning')
+        assert not training_args.get('skill_grid') and not training_args.get('feedback')
+        original_recipe={key:value for key,value in recipe_for('waypoint','published').dictionary().items()
+                         if key not in ('known','label','counterfactual')}
+        if meta['mode']=='deterministic':original_recipe.update(latent=0.,kl=0.)
+        assert configuration['retained_loss_recipe']==original_recipe
+        if not job['reuse']:assert training_args['steps']==plan['steps']
         checkpoint=path/'primary/step_003000.pt'
         digest=sha256(checkpoint)
         assert digest==verified['checkpoint_sha256']==read(path/'DONE.json')['final_checkpoint_sha256']
