@@ -1,0 +1,198 @@
+{
+  "complete": true,
+  "verified_utc": "2026-12-20T12:06:40Z",
+  "runs": [
+    {
+      "run": "cube/waypoint/finetune",
+      "steps": 3000,
+      "verified": true,
+      "base_successes": 80,
+      "skill_successes": 174
+    },
+    {
+      "run": "cube/waypoint/scratch",
+      "steps": 3000,
+      "verified": true,
+      "base_successes": 4,
+      "skill_successes": 59
+    },
+    {
+      "run": "cube/keepout/finetune",
+      "steps": 4500,
+      "verified": true,
+      "base_successes": 99,
+      "skill_successes": 173
+    },
+    {
+      "run": "cube/keepout/scratch",
+      "steps": 4500,
+      "verified": true,
+      "base_successes": 48,
+      "skill_successes": 160
+    },
+    {
+      "run": "cube/tshape/finetune",
+      "steps": 24000,
+      "verified": true,
+      "base_successes": 139,
+      "skill_successes": 139
+    },
+    {
+      "run": "cube/tshape/scratch",
+      "steps": 24000,
+      "verified": true,
+      "base_successes": 20,
+      "skill_successes": 109
+    },
+    {
+      "run": "cube/pushbox/finetune",
+      "steps": 24000,
+      "verified": true,
+      "base_successes": 0,
+      "skill_successes": 215
+    },
+    {
+      "run": "cube/pushbox/scratch",
+      "steps": 24000,
+      "verified": true,
+      "base_successes": 0,
+      "skill_successes": 202
+    },
+    {
+      "run": "tworoom/keepout/finetune",
+      "steps": 16500,
+      "verified": true,
+      "base_successes": 256,
+      "skill_successes": 188
+    },
+    {
+      "run": "tworoom/keepout/scratch",
+      "steps": 16500,
+      "verified": true,
+      "base_successes": 249,
+      "skill_successes": 235
+    },
+    {
+      "run": "tworoom/waypoint/finetune",
+      "steps": 7500,
+      "verified": true,
+      "base_successes": 256,
+      "skill_successes": 223
+    },
+    {
+      "run": "tworoom/waypoint/scratch",
+      "steps": 7500,
+      "verified": true,
+      "base_successes": 256,
+      "skill_successes": 215
+    }
+  ],
+  "training_updates": 159000,
+  "comparison_rows": 36,
+  "per_case_rows": 18432,
+  "figures": [
+    "skill_acquisition",
+    "base_retention",
+    "transfer_gain",
+    "catastrophic_forgetting",
+    "additional_inference_parameters",
+    "cumulative_storage",
+    "training_convergence"
+  ],
+  "external_input_assets": [
+    {
+      "path": "cs585_domain_expansion_cube_waypoint_20261217/inputs/waypoint_replay_frozen_rgb.tar",
+      "sha256": "80c3e5975f1f8d036ba9084cfc1ea8043bcc05f4597d772aee54e15cfd2abc4b",
+      "bytes": 2103644160
+    },
+    {
+      "path": "cs585_domain_expansion_cube_remaining_20261218/inputs/pushbox/actual_rgb_lossless/PACK_MANIFEST.json",
+      "sha256": "808e605243c6d75c2c423746348ad9d38b2a372228b45d32f215136b67485547",
+      "bytes": 171665
+    },
+    {
+      "path": "cs585_domain_expansion_cube_remaining_20261218/inputs/pushbox/actual_rgb_lossless/part_000.tar",
+      "sha256": "dd4af6aa70f0ed1abaad689cbe5b989a706e7980a65a42f5f1eae75b87486151",
+      "bytes": 94556160
+    },
+    {
+      "path": "cs585_domain_expansion_cube_remaining_20261218/inputs/pushbox/actual_rgb_lossless/part_001.tar",
+      "sha256": "6ce15132a3fba6f5d5f916e4a880d43de328261384113275cf30b62f27eaeb7d",
+      "bytes": 101253120
+    },
+    {
+      "path": "cs585_domain_expansion_cube_remaining_20261218/inputs/pushbox/actual_rgb_lossless/part_002.tar",
+      "sha256": "b05c459ec37463a155183e88026fb110f27ed4f3a86d6501220bc0bbed17e74d",
+      "bytes": 97792000
+    },
+    {
+      "path": "cs585_domain_expansion_cube_remaining_20261218/inputs/pushbox/actual_rgb_lossless/part_003.tar",
+      "sha256": "1f660fc970a3fbfc0419b002c84b5fb3c7b551aa76b14b9348ac75b423210254",
+      "bytes": 91013120
+    },
+    {
+      "path": "cs585_domain_expansion_cube_remaining_20261218/inputs/pushbox/actual_rgb_lossless/part_004.tar",
+      "sha256": "7d0ff55de19fa888f24c73b422c1b328ab5fe8804b241e21198866b3eee0e4d9",
+      "bytes": 96204800
+    },
+    {
+      "path": "cs585_domain_expansion_cube_remaining_20261218/inputs/pushbox/actual_rgb_lossless/part_005.tar",
+      "sha256": "bb419ee559875d82fa8dc33a71671a943f1d40dd98ba07062010dfd5fdaeefa4",
+      "bytes": 92334080
+    },
+    {
+      "path": "cs585_domain_expansion_cube_remaining_20261218/inputs/pushbox/actual_rgb_lossless/part_006.tar",
+      "sha256": "d892f6b062f00c310c51c7e6c5ec1331ed7209ddd60bf7ef0b2a29505c3a5eeb",
+      "bytes": 92129280
+    },
+    {
+      "path": "cs585_domain_expansion_cube_remaining_20261218/inputs/pushbox/actual_rgb_lossless/part_007.tar",
+      "sha256": "36dbd4b4d4826c1b4da8f3fa03502afbb75faf9623574f37df4baffe097050af",
+      "bytes": 96051200
+    },
+    {
+      "path": "cs585_domain_expansion_cube_remaining_20261218/inputs/pushbox/actual_rgb_lossless/part_008.tar",
+      "sha256": "41d4f55cc2517226448e1fcb064afe6a3c9f42c0b93a7a38dfba94adb8c13e89",
+      "bytes": 94873600
+    },
+    {
+      "path": "cs585_domain_expansion_cube_remaining_20261218/inputs/pushbox/actual_rgb_lossless/part_009.tar",
+      "sha256": "2c642d73768b7b30e45170257ad7ee06a6b96386d31a3136d01c8a2d10b84b3c",
+      "bytes": 95600640
+    },
+    {
+      "path": "cs585_domain_expansion_cube_remaining_20261218/inputs/pushbox/actual_rgb_lossless/part_010.tar",
+      "sha256": "0f91a73842a7e171d7779d0c87ea8b53d7648035fc04c662b3ad246949eb0cbc",
+      "bytes": 97392640
+    },
+    {
+      "path": "cs585_domain_expansion_cube_remaining_20261218/inputs/pushbox/actual_rgb_lossless/part_011.tar",
+      "sha256": "6968cfdf99cc9d0732e6c1732d1bec1286ff992d748c692f91070654f25d3e75",
+      "bytes": 94105600
+    },
+    {
+      "path": "cs585_domain_expansion_cube_remaining_20261218/inputs/pushbox/actual_rgb_lossless/part_012.tar",
+      "sha256": "e7bd39d4ae5960dfeaefafc6057e114b3bbdbe66709abcb500e87dcde85dfc10",
+      "bytes": 94760960
+    },
+    {
+      "path": "cs585_domain_expansion_cube_remaining_20261218/inputs/pushbox/actual_rgb_lossless/part_013.tar",
+      "sha256": "2a8e88408c5c61ad4dbbf19b9be10d61732db0f1468494167cdc7103056875f3",
+      "bytes": 91228160
+    },
+    {
+      "path": "cs585_domain_expansion_cube_remaining_20261218/inputs/pushbox/actual_rgb_lossless/part_014.tar",
+      "sha256": "ebda3e2c6a4b68d1b13632f7dbb56ed5f24003b61cef7677578264406056ed6c",
+      "bytes": 91269120
+    },
+    {
+      "path": "cs585_domain_expansion_cube_remaining_20261218/inputs/pushbox/actual_rgb_lossless/part_015.tar",
+      "sha256": "286cac29ba4c125678fb078522c0a5d57bb4d922f212855235c85d8b42bccd09",
+      "bytes": 64317440
+    }
+  ],
+  "verified_all_12_latency_records": true,
+  "original_audit_sha256": "58e8749b13abf91fd010e39c049027ccdd8ccc2d99e6fbdc481c904350eac683",
+  "original_archive_manifest_sha256": "bf44075dc2833b81e7167fd366426b54f02f799711f1a2c011ba365cbb91f419",
+  "publication_scope": "Evaluated complete checkpoints, structured training logs, evaluation records, input receipts and new exact input repairs. All original optimizer/deployment files were verified in the retained project archive."
+}

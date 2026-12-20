@@ -1,0 +1,25 @@
+domain,task,contrast,change_pp,ci95_pp,improved,degraded
+cube,waypoint,Forgetting (current Base − fine-tuned Base),53.515625,"[46.875, 60.15625]",143,6
+cube,waypoint,Adapter gain over finetune,8.59375,"[2.734375, 14.453125]",42,20
+cube,waypoint,Adapter gain over scratch,53.515625,"[46.875, 60.15625]",143,6
+cube,waypoint,Transfer gain (fine-tuned − scratch target),44.921875,"[37.890625, 51.5625]",125,10
+cube,keepout,Forgetting (current Base − fine-tuned Base),44.140625,"[37.5, 51.171875]",121,8
+cube,keepout,Adapter gain over finetune,3.515625,"[-2.734375, 10.15625]",40,31
+cube,keepout,Adapter gain over scratch,8.59375,"[1.5625, 15.625]",55,33
+cube,keepout,Transfer gain (fine-tuned − scratch target),5.078125,"[-1.5625, 11.71875]",45,32
+cube,tshape,Forgetting (current Base − fine-tuned Base),28.515625,"[21.09375, 35.9375]",94,21
+cube,tshape,Adapter gain over finetune,3.515625,"[-5.078125, 12.109375]",66,57
+cube,tshape,Adapter gain over scratch,14.84375,"[6.640625, 22.65625]",76,38
+cube,tshape,Transfer gain (fine-tuned − scratch target),11.71875,"[2.734375, 20.703125]",88,58
+cube,pushbox,Forgetting (current Base − fine-tuned Base),82.8125,"[78.125, 87.109375]",212,0
+cube,pushbox,Adapter gain over finetune,-9.765625,"[-15.625, -3.90625]",19,44
+cube,pushbox,Adapter gain over scratch,-4.6875,"[-10.9375, 1.5625]",29,41
+cube,pushbox,Transfer gain (fine-tuned − scratch target),5.078125,"[-0.390625, 10.546875]",32,19
+tworoom,keepout,Forgetting (current Base − fine-tuned Base),0.0,"[0.0, 0.0]",0,0
+tworoom,keepout,Adapter gain over finetune,3.125,"[-3.90625, 10.15625]",45,37
+tworoom,keepout,Adapter gain over scratch,-15.234375,"[-21.484375, -8.984375]",18,57
+tworoom,keepout,Transfer gain (fine-tuned − scratch target),-18.359375,"[-24.609375, -12.109375]",16,63
+tworoom,waypoint,Forgetting (current Base − fine-tuned Base),0.0,"[0.0, 0.0]",0,0
+tworoom,waypoint,Adapter gain over finetune,-16.40625,"[-21.484375, -11.71875]",3,45
+tworoom,waypoint,Adapter gain over scratch,-13.28125,"[-17.96875, -8.59375]",5,39
+tworoom,waypoint,Transfer gain (fine-tuned − scratch target),3.125,"[0.0, 6.25]",13,5

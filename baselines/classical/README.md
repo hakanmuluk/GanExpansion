@@ -28,6 +28,78 @@ both Base and target evaluations.
 | TwoRoom | Keepout | 16,384 | 16,500 | 43 |
 | TwoRoom | Waypoint | 8,192 | 7,500 | 44 |
 
+## Published results and evaluated checkpoints
+
+The [complete comparison](results/README.md) contains all six methods on the
+same held-out Base and skill panels (256 cases each), Wilson intervals, paired
+bootstrap contrasts, resource measurements and training curves. The
+[machine-readable results](results/results.json) and [per-case CSV](results/per_case.csv)
+are included in the repository.
+
+Figures (PNG and PDF versions are available in [results/](results/)):
+[skill acquisition](results/skill_acquisition.png),
+[Base retention](results/base_retention.png),
+[transfer gain](results/transfer_gain.png),
+[catastrophic forgetting](results/catastrophic_forgetting.png),
+[additional inference parameters](results/additional_inference_parameters.png),
+[cumulative storage](results/cumulative_storage.png) and
+[training convergence](results/training_convergence.png).
+
+The [classical baselines release](https://github.com/hakanmuluk/GanExpansion/releases/tag/v2.3.0-classical-baselines)
+contains all twelve final evaluated full-policy checkpoints, structured training
+and evaluation evidence, and the new exact input repair archives. All assets
+are verified against [the SHA-256 catalog](assets.json). The original optimizer
+and deployment files remain in the retained project archive, with their verification
+records included in the public evidence.
+
+After completing the [pinned environment setup](../../README.md#set-up-and-download-assets):
+
+```bash
+python -m baselines.classical.fetch models
+python -m tworoom_rgb.fetch cases
+export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl
+export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+
+# Evaluate one trained classical policy on Base and its target skill.
+python -m baselines.classical.evaluate --domain cube --task keepout \
+  --checkpoint models/classical/cube-keepout-finetune.pt \
+  --out runs/classical-evaluation/cube/keepout/finetune
+
+# Evaluate all twelve checkpoints.
+for domain in cube tworoom; do
+  skills=(waypoint keepout)
+  if [ "$domain" = cube ]; then skills+=(tshape pushbox); fi
+  for task in "${skills[@]}"; do
+    for mode in finetune scratch; do
+      python -m baselines.classical.evaluate --domain "$domain" --task "$task" \
+        --checkpoint "models/classical/$domain-$task-$mode.pt" \
+        --out "runs/classical-evaluation/$domain/$task/$mode"
+    done
+  done
+done
+```
+
+For a quick evaluation check, add `--limit 2` and use a fresh output directory.
+To download one checkpoint, use
+`python -m baselines.classical.fetch models --domain cube --skill keepout --mode finetune`.
+
+### Audit the published results
+
+```bash
+python -m baselines.classical.fetch evidence
+mkdir -p data/classical/study
+tar -xzf data/classical/downloads/classical-baselines-evidence.tar.gz -C data/classical/study
+python -m baselines.classical.report --archive data/classical/study \
+  --published-models models/classical --out runs/classical-published-report
+```
+
+This checks all twelve evaluated checkpoint hashes, the archived optimizer
+and deployment audit receipts, complete training logs, input receipts and
+matched case records. It regenerates the comparisons, statistics and plots.
+Omit `--published-models` when auditing a complete retained archive containing
+the actual optimizer and deployment files.
+
 ## Environment and verified target inputs
 
 Use the pinned NVIDIA Linux setup in the repository README. Fetch the released
@@ -59,26 +131,37 @@ python -m tworoom_rgb.waypoint_demonstrations --existing data/classical/tworoom/
   --out data/classical/tworoom/waypoint --episodes 4096
 ```
 
-The exact input mirror and prior input receipts are preserved in the study
-archive. Verify each corpus against the earlier target-only receipt. The
-command reuses the existing verifiers and compares every reconstructed
-shard digest with the previously evaluated corpus.
+The public evidence contains the prior and classical target-only receipts.
+Verify each corpus against these receipts. The verifier compares every
+reconstructed shard digest with the previously evaluated corpus.
 
 ### Restore the exact study inputs
 
-Set `archive` to the archived classical-baseline study directory on the
-WD volume (or to a copied mirror). The original Cube input archives are
-in the adjacent named Domain Expansion study directories.
+Download and extract the evidence as shown above. The release includes the
+two exact recovered Cube Keepout HDF5 shards and the 128 losslessly archived
+TwoRoom Waypoint policy-teacher shards. The larger original Cube Waypoint
+and PushBox RGB archives use the same owner-provided mirror as the
+[Domain Expansion study](../domain_expansion/README.md#download-and-evaluation).
+The public replay recipes also allow regeneration of the training observations,
+subject to the recorded byte-level checks.
 
 ```bash
-archive=/path/to/cs585_classical_baselines_20261220
+archive="$PWD/data/classical/study"
+python -m baselines.classical.fetch input-repairs
+uv pip install zstandard
+
+# Point REPLAY_MIRROR to the exact Domain Expansion archive assets.
+REPLAY_MIRROR=/path/to/domain-expansion-replay-mirror
+python -m baselines.domain_expansion.fetch cube-waypoint --from-dir "$REPLAY_MIRROR"
+python -m baselines.domain_expansion.fetch cube-pushbox --from-dir "$REPLAY_MIRROR"
+
 mkdir -p data/classical/cube
-tar -xf "$archive/../cs585_domain_expansion_cube_waypoint_20261217/inputs/waypoint_replay_frozen_rgb.tar" \
+tar -xf data/domain_expansion/downloads/waypoint_replay_frozen_rgb.tar \
     -C data/classical/cube
 
 mkdir -p data/classical/cube/pushbox
 python -m baselines.domain_expansion.archive_tools.restore_pushbox_exact \
-    --archive "$archive/../cs585_domain_expansion_cube_remaining_20261218/inputs/pushbox/actual_rgb_lossless" \
+    --archive data/domain_expansion/pushbox_archive \
     --out data/classical/cube/pushbox/teacher
 cp "$archive/inputs/prior/cube/pushbox_MANIFEST.json" data/classical/cube/pushbox/MANIFEST.json
 cp "$archive/inputs/prior/cube/pushbox_REPLAY_REPORT.json" data/classical/cube/pushbox/REPLAY_REPORT.json
@@ -96,7 +179,7 @@ cp "$archive/inputs/prior/cube/keepout_REPLAY_REPORT.json" data/classical/cube/k
 mkdir -p data/classical/tworoom/waypoint/waypoint/train
 cp data/classical/tworoom/waypoint-scripted/waypoint/train/*.h5 \
     data/classical/tworoom/waypoint/waypoint/train/
-PYTHONPATH="$PWD" python "$archive/code/restore_teacher.py" \
+python -m baselines.classical.restore_teacher \
     --archive "$archive/inputs/tworoom_waypoint_teacher_compact.tar" \
     --out data/classical/tworoom/waypoint --workers 4
 ```
@@ -143,7 +226,7 @@ PY
 fi
 ```
 
-The exact prior target hashes are enforced by default. The user-authorized
+The exact prior target hashes are enforced by default. The fixed
 TwoRoom Waypoint reconstruction uses the same teacher checkpoints, training
 indices, control counts and rejection counts, with byte differences in the
 128 teacher-policy shards. Those reconstructed teacher files are preserved

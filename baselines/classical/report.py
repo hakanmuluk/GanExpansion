@@ -101,7 +101,7 @@ def fresh_reference(root,domain,task,gpu,name):
     return verify_panel(root,domain,'base' if name in ('base','full_base','sdf_base') else task,records(path))
 
 
-def audit_run(root,job):
+def audit_run(root,job,published_models=None):
     name=job['name'];path=root/'runs'/name
     cfg=configuration(job['domain'],job['task'])
     meta=read(path/'primary/config.json');done=read(path/'primary/DONE.json')
@@ -113,8 +113,15 @@ def audit_run(root,job):
     assert meta['source_replay'] is False and meta['teacher_model'] is False and meta['observation_stream']=='own_images'
     assert meta['pretrained_base_sha256']==(cfg['base_sha256'] if job['mode']=='finetune' else None)
     assert meta['parameter_counts']==proof['counts'] and all(done['all_components_changed'].values())
-    for fn,key in ((f"step_{job['steps']:06d}.pt",'checkpoint_sha256'),('latest.pt','optimizer_sha256'),('deployment.pt','deployment_sha256')):
-        assert sha256(path/'primary'/fn)==proof[key]
+    if published_models is None:
+        assert sha256(path/'primary'/f"step_{job['steps']:06d}.pt")==proof['checkpoint_sha256']
+    else:
+        model=published_models/f"{job['domain']}-{job['task']}-{job['mode']}.pt"
+        assert sha256(model)==proof['checkpoint_sha256']
+    for fn,key in (('latest.pt','optimizer_sha256'),('deployment.pt','deployment_sha256')):
+        artifact=path/'primary'/fn
+        if published_models is None or artifact.exists():
+            assert sha256(artifact)==proof[key]
     receipt=root/'receipts'/f"colab{job['gpu']}"/job['domain']/f"{job['task']}.json"
     assert sha256(receipt)==meta['receipt_sha256']
     receipt=read(receipt)
@@ -133,13 +140,13 @@ def audit_run(root,job):
     return dict(job=job,meta=meta,done=done,proof=proof,receipt=receipt,rows=observed,logs=logs)
 
 
-def report(root,out,partial=False):
+def report(root,out,partial=False,published_models=None):
     state=read(root/'manager_state.json')
     if not partial:
         assert read(root/'STUDY_DONE.json')['complete']
         assert len(state['jobs'])==12 and all(j['state']=='archived' for j in state['jobs'])
     params=read(root/'comparators/reference_parameters.json')
-    all_runs={j['name']:audit_run(root,j) for j in state['jobs'] if j['state']=='archived'}
+    all_runs={j['name']:audit_run(root,j,published_models) for j in state['jobs'] if j['state']=='archived'}
     tables=[];contrasts=[];efficiency=[];per_case=[];matches=[];historical=[]
     for domain,task in TASKS:
         label=f'{domain}/{task}';cfg=configuration(domain,task)
@@ -352,8 +359,10 @@ def main():
     p.add_argument('--archive',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--partial',action='store_true')
+    p.add_argument('--published-models',type=Path,
+                   help='Verify released evaluated checkpoints and use archived optimizer/deployment audit receipts')
     args=p.parse_args()
-    report(args.archive,args.out,args.partial)
+    report(args.archive,args.out,args.partial,args.published_models)
 
 
 if __name__=='__main__':

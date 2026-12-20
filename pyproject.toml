@@ -17,4 +17,5 @@ include = ["rgb_cube*", "visual_cube*", "visual_data_consolidation*", "visual_la
 rgb_cube = ["*.json"]
 tworoom_rgb = ["assets.json"]
 "baselines.domain_expansion" = ["*.json", "*.md", "inputs/*.json", "inputs/tworoom/*.json", "results/*.json", "results/*.md"]
+"baselines.classical" = ["assets.json", "*.md"]
 waypoint_ablations = ["plan.json"]

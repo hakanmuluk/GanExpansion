@@ -197,6 +197,65 @@ Each cell reports Base success / skill success over 256 held-out cases per task.
 python -m baselines.domain_expansion.fetch models
 ```
 
+## Classical full-policy baseline comparisons
+
+We trained twelve independent RGB policies across the same six skills to
+compare **full fine-tuning of the released Base** with **training the same
+architecture from scratch**. Both use the target demonstrations, the
+original Base BicycleGAN objective, a 16-dimensional latent, batch size 8
+and the released skill's update budget and seed. All policy parameters are
+trainable. The training objective uses action reconstruction, latent-cycle
+reconstruction, KL regularization and adversarial training. The spatial
+instructions are visible in the marked RGB views. Each policy is evaluated
+on both the Base and target task using the same final EMA checkpoint.
+
+The 12 runs total 159,000 training updates. The following table reports
+**Base success / target skill success**, each measured on 256 held-out cases.
+The published reference methods were re-evaluated on the fine-tuning
+run's GPU for each skill. Prior release results above are preserved.
+
+| Task | Original Base | Scratch | Fine-tuning | Full expansion | Source-data-free expansion | Our Base + adapter |
+|---|---:|---:|---:|---:|---:|---:|
+| Cube Waypoint | 84.8% / 0.0% | 1.6% / 23.0% | 31.2% / 68.0% | 87.9% / 62.9% | 39.5% / 55.9% | 84.8% / 76.6% |
+| Cube Keepout | 82.8% / 40.2% | 18.8% / 62.5% | 38.7% / 67.6% | 87.5% / 89.8% | 32.4% / 78.9% | 82.8% / 71.1% |
+| Cube T-shape | 82.8% / 2.0% | 7.8% / 42.6% | 54.3% / 54.3% | 87.9% / 55.1% | 11.3% / 44.9% | 82.8% / 57.8% |
+| Cube PushBox | 82.8% / 0.0% | 0.0% / 78.9% | 0.0% / 84.0% | 91.0% / 85.2% | 0.0% / 74.6% | 82.8% / 74.2% |
+| TwoRoom Keepout | 100.0% / 40.6% | 97.3% / 91.8% | 100.0% / 73.4% | 100.0% / 70.3% | 100.0% / 91.0% | 100.0% / 76.6% |
+| TwoRoom Waypoint | 100.0% / 9.8% | 100.0% / 84.0% | 100.0% / 87.1% | 100.0% / 78.5% | 100.0% / 86.3% | 100.0% / 70.7% |
+
+![Target skill success across the six methods](baselines/classical/results/skill_acquisition.png)
+
+![Base performance after skill acquisition](baselines/classical/results/base_retention.png)
+
+Fine-tuning achieved higher observed target success on five of six skills.
+Cube Waypoint had the largest transfer gain (+44.9 percentage points), and
+TwoRoom Keepout showed negative transfer (−18.4 points). Fine-tuning reduced
+Cube Base success by 28.5–82.8 points, while both TwoRoom runs retained 100%
+standard Base success. Scratch Base scores measure generalization. The
+adapter exceeded fine-tuning on four skills, with a mean target difference
+of −1.2 points across the six skill comparisons. When Base and all skills
+must remain available, the adapters reduce additional inference parameters
+by 71.7% for Cube and 70.1% for TwoRoom versus independent full policies.
+
+Five of the six target corpora matched the archived prior study byte for
+byte. TwoRoom Waypoint used the original episode membership and demonstration
+teachers, with a fixed reconstruction of 128 policy-teacher shards whose
+historical bytes could not be reproduced. Both classical modes used the exact
+same reconstructed dataset. The T-shape modes ran on different GPU models.
+The detailed report includes these limitations, the matched per-case
+intervals, strict TwoRoom results, model sizes and resource measurements.
+
+- [Complete results and figures](baselines/classical/results/README.md)
+- [Training, evaluation and reproducibility guide](baselines/classical/README.md)
+- [Twelve checkpoints and evidence release](https://github.com/hakanmuluk/GanExpansion/releases/tag/v2.3.0-classical-baselines)
+
+```bash
+python -m baselines.classical.fetch models
+python -m baselines.classical.evaluate --domain cube --task waypoint \
+  --checkpoint models/classical/cube-waypoint-finetune.pt \
+  --out runs/classical-evaluation/cube/waypoint/finetune
+```
+
 ## Cube Waypoint ablations
 
 We studied how low-rank adaptation, conditional style modulation, and the learned 16D skill latent contribute to Waypoint acquisition. Each variant uses the released frozen RGB Cube base and the same 1,021 original Waypoint demonstrations, with batch size 8, learning rate $5 \times 10^{-5}$, and 3,000 optimizer updates. Each is evaluated on the same 256 distinct held-out resets with the same episode latent draws. Training uses target demonstrations only. The full recipe retains reconstruction (10), latent-cycle (0.5), KL (0.005), adversarial (0.03), and frozen-policy preservation (0.1) weights, including the original warmup and adversarial ramp.
