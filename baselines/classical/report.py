@@ -9,7 +9,7 @@ import numpy as np
 from baselines.domain_expansion.model import sha256
 from visual_cube.evaluate import interval
 from waypoint_ablations.report import paired
-from .inputs import configuration
+from .inputs import configuration, CONFIG_DIR
 
 TASKS=[('cube','waypoint'),('cube','keepout'),('cube','tshape'),('cube','pushbox'),
        ('tworoom','keepout'),('tworoom','waypoint')]
@@ -89,7 +89,16 @@ def fresh_reference(root,domain,task,gpu,name):
     if not path.exists():
         raise FileNotFoundError(f'Current GPU reference is not archived: {path}')
     assert (ref/'runtime.json').is_file()
-    return verify_panel(root,domain,'base' if name=='base' else task,records(path))
+    if name.startswith(('full_','sdf_')):
+        cfg=configuration(domain,task)
+        variant='full' if name.startswith('full_') else 'source-data-free'
+        panel=name.rsplit('_',1)[1]
+        model=f'models/domain_expansion/{domain}-{task}-{variant}.pt'
+        asset=next(r for r in read(CONFIG_DIR/'assets.json')['assets'] if r['path']==model)
+        evidence=read(path.parent/'provenance.json') if domain=='cube' else read(path)
+        assert evidence['checkpoint_sha256']==asset['sha256']
+        assert evidence['protocol_sha256']==cfg['protocol_sha256'] and evidence['role']==f'expanded-{panel}'
+    return verify_panel(root,domain,'base' if name in ('base','full_base','sdf_base') else task,records(path))
 
 
 def audit_run(root,job):
@@ -131,7 +140,7 @@ def report(root,out,partial=False):
         assert len(state['jobs'])==12 and all(j['state']=='archived' for j in state['jobs'])
     params=read(root/'comparators/reference_parameters.json')
     all_runs={j['name']:audit_run(root,j) for j in state['jobs'] if j['state']=='archived'}
-    tables=[];contrasts=[];efficiency=[];per_case=[];matches=[]
+    tables=[];contrasts=[];efficiency=[];per_case=[];matches=[];historical=[]
     for domain,task in TASKS:
         label=f'{domain}/{task}';cfg=configuration(domain,task)
         original_base=archived_reference(root,domain,task,'original_base')
@@ -141,7 +150,21 @@ def report(root,out,partial=False):
             'Full Domain Expansion':(archived_reference(root,domain,task,'full_base'),archived_reference(root,domain,task,'full_skill')),
             'Source-data-free Domain Expansion':(archived_reference(root,domain,task,'sdf_base'),archived_reference(root,domain,task,'sdf_skill')),
             'Our adapter':(original_base,adapter)}
+        for method,(base,skill) in references.items():
+            historical.append(dict(domain=domain,task=task,method=method,base=rate(base),skill=rate(skill)))
         fine=all_runs.get(label+'/finetune');scratch=all_runs.get(label+'/scratch')
+        primary=fine or scratch
+        if primary:
+            gpu=primary['job']['gpu']
+            try:
+                current_base=fresh_reference(root,domain,task,gpu,'base')
+                references.update({
+                    'Original Base':(current_base,fresh_reference(root,domain,task,gpu,'unadapted')),
+                    'Our adapter':(current_base,fresh_reference(root,domain,task,gpu,'adapter')),
+                    'Full Domain Expansion':(fresh_reference(root,domain,task,gpu,'full_base'),fresh_reference(root,domain,task,gpu,'full_skill')),
+                    'Source-data-free Domain Expansion':(fresh_reference(root,domain,task,gpu,'sdf_base'),fresh_reference(root,domain,task,gpu,'sdf_skill'))})
+            except FileNotFoundError:
+                if not partial:raise
         if fine and scratch:
             assert fine['receipt']['target']['shards']==scratch['receipt']['target']['shards']
             assert fine['meta']['parameter_counts']==scratch['meta']['parameter_counts'] and fine['meta']['recipe']==scratch['meta']['recipe']
@@ -190,7 +213,7 @@ def report(root,out,partial=False):
     for path,rows in [('comparison.csv',tables),('contrasts.csv',contrasts),('efficiency.csv',efficiency),('per_case.csv',per_case)]:
         write_csv(out/path,rows)
     data=dict(complete=not partial,run_count=len(all_runs),results=tables,contrasts=contrasts,efficiency=efficiency,
-              current_gpu_references=matches,parameter_reference=params)
+              current_gpu_references=matches,prior_comparator_results=historical,parameter_reference=params)
     (out/'results.json').write_text(json.dumps(data,indent=2)+'\n')
     markdown(out,data)
     if len(all_runs)==12: figures(out,data,all_runs)
@@ -202,7 +225,7 @@ def markdown(out,data):
     lines=['# Classical full-policy baselines','',
         'Both classical modes use the original published Base BicycleGAN recipe, the same target corpus per skill, released seed, batch eight and final update budget. Fine-tuning initializes the complete released Base including its training posterior and discriminator. Scratch uses the original random initialization and deterministic visual widening. Adam and schedule/RNG state start fresh. Both use the marked target RGB history, native style modulation and 16D latent, with no additional architecture or preservation losses. EMA visual and generator weights are evaluated at the fixed budget.','',
         '## Fixed-panel results','',
-        'Original Base, Domain Expansion and adapter columns are prior verified comparator results. Current-hardware reference re-evaluations are used for forgetting and adapter-gain contrasts. Each cell reports Base / target success. Scratch Base performance is a generalization diagnostic.','',
+        'The reference columns use current-hardware re-evaluations on the fine-tuning GPU for each skill (or the scratch GPU if that is the only completed run). Prior reference scores remain available in results.json. Each cell reports Base / target success. Forgetting and adapter-gain contrasts use the corresponding classical run’s GPU. Scratch Base performance is a generalization diagnostic.','',
         '| Domain and skill | Original Base | Scratch | Fine-tuning | Full Domain Expansion | Source-data-free Domain Expansion | Our adapter |',
         '|---|---:|---:|---:|---:|---:|---:|']
     for d,t in TASKS:
