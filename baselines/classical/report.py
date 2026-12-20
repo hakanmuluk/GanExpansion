@@ -292,7 +292,9 @@ def figures(out,data,all_runs):
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     colors=['#8b959d','#b65c55','#276d91','#667c52','#d29a52','#654e91']
-    labels=[f'{d.title()}\n{t}' for d,t in TASKS];x=np.arange(len(TASKS));rows=data['results']
+    domain_names={'cube':'Cube','tworoom':'TwoRoom'}
+    task_names={'waypoint':'Waypoint','keepout':'Keepout','tshape':'T-shape','pushbox':'PushBox'}
+    labels=[f'{domain_names[d]}\n{task_names[t]}' for d,t in TASKS];x=np.arange(len(TASKS));rows=data['results']
     def save(fig,name):
         fig.savefig(out/(name+'.png'),dpi=180,bbox_inches='tight')
         fig.savefig(out/(name+'.pdf'),bbox_inches='tight')
@@ -325,21 +327,22 @@ def figures(out,data,all_runs):
     for ax,domain in zip(axes,('cube','tworoom')):
         p=data['parameter_reference'][domain];base=p['base_inference_tensor_bytes']/2**20
         skills=[t for d,t in TASKS if d==domain];n=np.arange(len(skills)+1)
-        for mode,color in [('finetune','#276d91'),('scratch','#b65c55')]:
+        for mode,color,style,title in [('finetune','#276d91','-','Fine-tuning'),('scratch','#b65c55','--','Scratch')]:
             sizes=[next(r['inference_only_bytes'] for r in data['efficiency'] if r['domain']==domain and r['task']==t and r['mode']==mode)/2**20 for t in skills]
-            ax.plot(n,base+np.r_[0,np.cumsum(sizes)],'o-',label=mode,color=color)
+            ax.plot(n,base+np.r_[0,np.cumsum(sizes)],marker='o',linestyle=style,label=title,color=color,
+                    markerfacecolor='none' if mode=='scratch' else color)
         sizes=[p['skills'][t]['additional_inference_tensor_bytes']/2**20 for t in skills]
         ax.plot(n,base+np.r_[0,np.cumsum(sizes)],'o-',color='#654e91',label='Shared Base + adapters')
-        ax.set(title=domain.title(),xlabel='Number of retained skills',ylabel='Serialized inference storage (MiB)')
+        ax.set(title=domain_names[domain],xlabel='Number of retained skills',ylabel='Serialized inference storage (MiB)',xticks=n)
         ax.legend(frameon=False);ax.grid(alpha=.2)
     save(fig,'cumulative_storage')
     fig,axes=plt.subplots(2,3,figsize=(12,7),layout='constrained')
     for ax,(d,t) in zip(axes.flat,TASKS):
-        for mode,color in [('finetune','#276d91'),('scratch','#b65c55')]:
+        for mode,color,title in [('finetune','#276d91','Fine-tuning'),('scratch','#b65c55','Scratch')]:
             log=all_runs[f'{d}/{t}/{mode}']['logs'];steps=np.array(sorted(log));val=np.array([log[s]['rec'] for s in steps])
             window=min(20,len(val))
-            ax.plot(steps[window-1:],np.convolve(val,np.ones(window)/window,mode='valid'),label=mode,color=color)
-        ax.set(title=f'{d.title()} {t}',xlabel='Optimizer update',ylabel='Action reconstruction')
+            ax.plot(steps[window-1:],np.convolve(val,np.ones(window)/window,mode='valid'),label=title,color=color)
+        ax.set(title=f'{domain_names[d]} {task_names[t]}',xlabel='Optimizer update',ylabel='Action reconstruction')
         ax.grid(alpha=.2);ax.legend(frameon=False)
     save(fig,'training_convergence')
 
