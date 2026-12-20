@@ -165,10 +165,15 @@ def report(root,out,partial=False):
                 current_policy_base=rate(base),current_policy_skill=rate(skill),
                 prior_shard_match=run['meta']['prior_domain_expansion_shard_match']))
             count=run['proof']['counts'];done=run['done']
+            latency_path=root/'runs'/run['job']['name']/'latency.json'
+            latency=read(latency_path) if latency_path.exists() else {}
+            if latency:assert latency['checkpoint_sha256']==run['proof']['checkpoint_sha256']
             efficiency.append(dict(domain=domain,task=task,mode=mode,gpu=done['gpu'],updates=cfg['steps'],
                 target_draws=cfg['steps']*cfg['batch'],**count,seconds=done['seconds'],peak_bytes=done['peak_allocated_bytes'],
                 inference_only_bytes=done['inference_only_bytes'],checkpoint_bytes=done['checkpoint_bytes'],
                 optimizer_checkpoint_bytes=done['optimizer_checkpoint_bytes'],
+                inference_latency_mean_ms=latency.get('mean_ms'),inference_latency_p50_ms=latency.get('p50_ms'),
+                inference_latency_p95_ms=latency.get('p95_ms'),
                 adapter_additional_inference=params[domain]['skills'][task]['additional_inference'],
                 adapter_additional_tensor_bytes=params[domain]['skills'][task]['additional_inference_tensor_bytes']))
         if fine and scratch:
