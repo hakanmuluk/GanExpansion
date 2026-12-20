@@ -234,7 +234,7 @@ def markdown(out,data):
             if m not in by:return 'Pending'
             r=by[m]
             return f"{r['base_successes']}/256 ({r['base_success_pct']:.1f}%) / {r['skill_successes']}/256 ({r['skill_success_pct']:.1f}%)"
-        lines.append('| '+d.title()+' '+t+' | '+' | '.join(cell(m) for m in METHODS)+' |')
+        lines.append('| '+('TwoRoom' if d=='tworoom' else 'Cube')+' '+t+' | '+' | '.join(cell(m) for m in METHODS)+' |')
     lines+=['','## TwoRoom strict and room-specific success','','| Skill | Method | Base strict /256 | Skill strict /256 | Skill same room /128 | Skill cross room /128 |','|---|---|---:|---:|---:|---:|']
     for r in rows:
         if r['domain']=='tworoom':
@@ -247,11 +247,23 @@ def markdown(out,data):
         '|---|---|---|---:|---:|---:|---:|---:|---:|']
     for r in data['efficiency']:
         lines.append(f"| {r['domain']} {r['task']} | {r['mode']} | {r['gpu']} | {r['updates']:,} | {r['seconds']/60:.1f} | {r['peak_bytes']/2**30:.2f} | {r['trainable']:,} | {r['deployed_inference']:,} | {r['inference_only_bytes']/2**20:.2f} |")
-    lines+=['','Full fine-tuning can overwrite the Base with no added persistent parameters. Retaining Base and each skill through independent checkpoints requires one full deployed policy per skill in both classical modes. Adapters share the Base and retain only additional inference tensors. The efficiency CSV records serialized storage and identifies training hardware.','',
-        '## Dataset and renderer audit','']
+    lines+=['','Full fine-tuning can overwrite the Base with no added persistent parameters. Retaining Base and each skill through independent checkpoints requires one full deployed policy per skill in both classical modes. Adapters share the Base and retain only additional inference tensors. The efficiency CSV records serialized storage, measured inference latency and training hardware. Inference latency was measured during the experiments on the listed devices, with possible concurrent GPU load.','',
+        '| Domain | Retained skills | Added independent-policy parameters | Added adapter parameters | Reduction in added parameters |',
+        '|---|---:|---:|---:|---:|']
+    for domain,reference in data['parameter_reference'].items():
+        count=len(reference['skills'])
+        independent=count*reference['base']['deployed_inference']
+        adapter=sum(skill['additional_inference'] for skill in reference['skills'].values())
+        reduction=100*(1-adapter/independent)
+        label='TwoRoom' if domain=='tworoom' else 'Cube'
+        lines.append(f'| {label} | {count} | {independent:,} | {adapter:,} | {reduction:.1f}% |')
+    lines+=['','## Dataset and renderer audit','']
     for r in data['current_gpu_references']:
         a=r['prior_shard_match']
         lines.append(f"- {r['domain']} {r['task']} {r['mode']} (Colab {r['gpu']}) used {a['matched']}/{a['total']} byte-identical prior Domain Expansion shards. The current Base reference reached {r['current_base']['successes']}/256 and current released adapter reached {r['current_adapter']['successes']}/256.")
+    waypoint_rows=[r for r in data['current_gpu_references'] if r['domain']=='tworoom' and r['task']=='waypoint']
+    if waypoint_rows and any(not r['prior_shard_match']['exact'] for r in waypoint_rows):
+        lines+=['','The TwoRoom Waypoint corpus was reconstructed with the released data generators and original teacher. Its 128 scripted shards matched the historic corpus byte for byte. The remaining 128 policy-teacher shards retained the original episode indices, action counts and rejection counts, but their historical HDF5 hashes could not be reproduced across hardware and dependency probes. Both classical modes used the same fixed reconstructed corpus, and the exact newly generated teacher bytes were preserved losslessly. The corresponding historical Domain Expansion and adapter comparisons therefore have a documented data-reconstruction limitation.']
     if data['complete']:
         lines+=['','## Scientific findings','']
         transfers=[r for r in data['contrasts'] if r['contrast'].startswith('Transfer gain')]
@@ -264,7 +276,14 @@ def markdown(out,data):
         for mode in ('finetune','scratch'):
             gains=[r for r in data['contrasts'] if r['contrast']==f'Adapter gain over {mode}']
             lines.append(f"The adapter had higher success on {sum(r['change_pp']>0 for r in gains)}/{len(gains)} matched {mode} comparisons, with mean change {np.mean([r['change_pp'] for r in gains]):+.1f} pp.")
-        lines+=['','The conclusions concern six particular skills and one training seed per skill. Scene-level intervals measure evaluation uncertainty; training-seed variability is unmeasured. Differences in renderer execution and exact corpus reconstruction are disclosed above.']
+        different_hardware=[]
+        for domain,task in TASKS:
+            pair=[r for r in data['current_gpu_references'] if r['domain']==domain and r['task']==task]
+            if len({r['gpu'] for r in pair})>1:
+                different_hardware.append(f'{domain} {task}')
+        if different_hardware:
+            lines.append(f"The fine-tuning and scratch runs for {', '.join(different_hardware)} used different GPU models. Their transfer contrast uses matched case seeds and target data, and hardware-dependent numerical and rendering differences may contribute. The per-run reference comparisons use the same evaluation hardware as each classical policy.")
+        lines+=['','The conclusions concern six particular skills and one training seed per skill. Scene-level intervals measure evaluation uncertainty, and training-seed variability is unmeasured. Differences in renderer execution and exact corpus reconstruction are disclosed above.']
     (out/'README.md').write_text('\n'.join(lines)+'\n')
 
 
