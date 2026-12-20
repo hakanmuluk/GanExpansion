@@ -64,6 +64,48 @@ archive. Verify each corpus against the earlier target-only receipt. The
 command reuses the existing verifiers and compares every reconstructed
 shard digest with the previously evaluated corpus.
 
+### Restore the exact study inputs
+
+Set `archive` to the archived classical-baseline study directory on the
+WD volume (or to a copied mirror). The original Cube input archives are
+in the adjacent named Domain Expansion study directories.
+
+```bash
+archive=/path/to/cs585_classical_baselines_20261220
+mkdir -p data/classical/cube
+tar -xf "$archive/../cs585_domain_expansion_cube_waypoint_20261217/inputs/waypoint_replay_frozen_rgb.tar" \
+    -C data/classical/cube
+
+mkdir -p data/classical/cube/pushbox
+python -m baselines.domain_expansion.archive_tools.restore_pushbox_exact \
+    --archive "$archive/../cs585_domain_expansion_cube_remaining_20261218/inputs/pushbox/actual_rgb_lossless" \
+    --out data/classical/cube/pushbox/teacher
+cp "$archive/inputs/prior/cube/pushbox_MANIFEST.json" data/classical/cube/pushbox/MANIFEST.json
+cp "$archive/inputs/prior/cube/pushbox_REPLAY_REPORT.json" data/classical/cube/pushbox/REPLAY_REPORT.json
+
+# After the Keepout RGB replay command above, restore the two exact
+# historical shards and their original metadata.
+cp "$archive/inputs/keepout_recovered_shards/keepout/train/"*.h5 \
+    data/classical/cube/keepout/teacher/keepout/train/
+cp "$archive/inputs/prior/cube/keepout_MANIFEST.json" data/classical/cube/keepout/MANIFEST.json
+cp "$archive/inputs/prior/cube/keepout_REPLAY_REPORT.json" data/classical/cube/keepout/REPLAY_REPORT.json
+
+# Run the scripted Waypoint generation above, then restore the exact
+# policy-teacher shards used by the two classical runs in a fresh directory.
+# This replaces the combined Waypoint teacher-generation command above.
+mkdir -p data/classical/tworoom/waypoint/waypoint/train
+cp data/classical/tworoom/waypoint-scripted/waypoint/train/*.h5 \
+    data/classical/tworoom/waypoint/waypoint/train/
+PYTHONPATH="$PWD" python "$archive/code/restore_teacher.py" \
+    --archive "$archive/inputs/tworoom_waypoint_teacher_compact.tar" \
+    --out data/classical/tworoom/waypoint --workers 4
+```
+
+For the restored TwoRoom Waypoint corpus, compare the ordered training
+episodes and full list of target shard hashes against
+`receipts/colab3/tworoom/waypoint.json` in the classical study archive.
+All 256 hashes must match this fixed reconstructed corpus.
+
 ```bash
 # Set domain=cube or tworoom and task=waypoint, keepout, tshape or pushbox.
 domain=cube
@@ -71,7 +113,7 @@ task=keepout
 target="$PWD/data/classical/$domain/$task"
 base="$PWD/models/base.pt"
 skill="$PWD/models/$task.pt"
-previous=/path/to/archive/inputs/prior
+previous="$archive/inputs/prior"
 receipt="$PWD/data/classical/$domain/$task-receipt.json"
 extra=(--recipe "$PWD/recipes/$task-replay.tar.gz")
 # Cube Waypoint requires no --recipe flag:
@@ -85,6 +127,20 @@ fi
 python -m baselines.classical.verify_inputs --domain "$domain" --task "$task" \
   --base "$base" --released-skill "$skill" --target "$target" \
   --prior-receipt "$previous/$domain/$task.json" --out "$receipt" "${extra[@]}"
+if [ "$domain" = tworoom ] && [ "$task" = waypoint ]; then
+  python - "$receipt" "$archive/receipts/colab3/tworoom/waypoint.json" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+current, archived = [
+    json.loads(Path(path).read_text())["target"] for path in sys.argv[1:]
+]
+assert current["ordered_training_episodes"] == archived["ordered_training_episodes"]
+assert current["shards"] == archived["shards"]
+print("All 256 fixed reconstruction shards match")
+PY
+fi
 ```
 
 The exact prior target hashes are enforced by default. The user-authorized
@@ -101,8 +157,18 @@ for mode in finetune scratch; do
   out="runs/classical/$domain/$task/$mode"
   init=()
   if [ "$mode" = finetune ]; then init=(--base "$base"); fi
+  runtime=()
+  if [ "$domain" = tworoom ] && [ "$task" = waypoint ]; then
+    runtime+=(--allow-reconstruction-difference)
+  fi
+  # Match the original GPU allocation and the recorded setting.
+  # Only Cube Waypoint and Cube T-shape scratch used checkpointing.
+  if [ "$domain" = tworoom ] || [ "$task" = keepout ] || [ "$task" = pushbox ] ||
+     { [ "$task" = tshape ] && [ "$mode" = finetune ]; }; then
+    runtime+=(--no-activation-checkpointing)
+  fi
   python -m baselines.classical.train --domain "$domain" --task "$task" \
-      --mode "$mode" "${init[@]}" --receipt "$receipt" --out "$out/primary"
+      --mode "$mode" "${init[@]}" "${runtime[@]}" --receipt "$receipt" --out "$out/primary"
   steps=$(python -c "from baselines.classical.inputs import configuration;print(configuration('$domain','$task')['steps'])")
   python -m baselines.classical.verify_checkpoint --run "$out/primary" --step "$steps" --out "$out/checkpoint_verified.json"
   checkpoint="$out/primary/step_$(printf '%06d' "$steps").pt"
