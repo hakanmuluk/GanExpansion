@@ -339,14 +339,15 @@ Entropy uses scenes with observed successful crossings (26 Waypoint, 22 Keepout)
 
 ### Reproduce the latent study
 
-The [experiment guide](latent_analysis/README.md) describes the exact design, CPU-only analysis, frozen plans, and GPU inference commands. The [detailed report](latent_analysis/results/REPORT.md), [paper subsection](latent_analysis/results/PAPER_SUBSECTION.md), [summary JSON](latent_analysis/results/summary.json), [per-episode CSV](latent_analysis/results/episodes.csv), [scene results](latent_analysis/results/scenes.csv), and [all figures (PDF)](latent_analysis/results/figures/ALL_FIGURES.pdf) contain the complete findings. The [GitHub release](https://github.com/hakanmuluk/GanExpansion/releases/tag/v2.4.0-latent-sensitivity) contains the exact three deterministic checkpoints, plans and raw traces with checksums.
+The [experiment guide](latent_analysis/README.md) describes the exact design, CPU-only analysis, frozen plans, and GPU inference commands. The [detailed report](latent_analysis/results/REPORT.md), [paper subsection](latent_analysis/results/PAPER_SUBSECTION.md), [summary JSON](latent_analysis/results/summary.json), [per-episode CSV](latent_analysis/results/episodes.csv), [scene results](latent_analysis/results/scenes.csv), and [all figures (PDF)](latent_analysis/results/figures/ALL_FIGURES.pdf) contain the complete findings. The [GitHub release](https://github.com/hakanmuluk/GanExpansion/releases/tag/v2.4.0-latent-sensitivity) contains the exact three deterministic checkpoints and frozen plans with checksums. The full raw traces are retained in the project archive and can be supplied as an asset mirror. The original per-episode and per-scene results are included in the repository.
 
 ```bash
-python -m latent_analysis.fetch evidence      # frozen plans and raw results
-python -m latent_analysis.fetch checkpoints  # deterministic ablation weights
+python -m latent_analysis.fetch all  # frozen plans and deterministic ablation weights
 python -m latent_analysis.check_analysis
+# With the verified raw-trace asset mirror, reproduce the CPU analysis:
+python -m latent_analysis.fetch evidence --from-dir /path/to/asset-mirror
 python -m latent_analysis.analyze --archive data/latent_sensitivity \
   --out data/latent_sensitivity/report
 ```
 
-The CPU analysis and figure generation use the published original raw rollouts. The GPU replay instructions in the experiment guide keep independent results in a separate directory and use the original pinned native benchmark implementation.
+The CPU analysis and figure generation use the original raw rollout archive. The GPU replay instructions in the experiment guide keep independent results in a separate directory and use the original pinned native benchmark implementation.

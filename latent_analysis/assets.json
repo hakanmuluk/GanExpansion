@@ -3186,7 +3186,8 @@
           "bytes": 86206,
           "sha256": "579fd7409c0669eb579c3c4063ceb3eb17052c4c302b80a7bae5cf26693fda08"
         }
-      }
+      },
+      "public": false
     },
     {
       "name": "deterministic-seed44.pt",

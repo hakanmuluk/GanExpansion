@@ -13,17 +13,19 @@ Read the [detailed results](results/REPORT.md), [paper-ready subsection](results
 
 ## Download the frozen study
 
-The [latent sensitivity release](https://github.com/hakanmuluk/GanExpansion/releases/tag/v2.4.0-latent-sensitivity) contains the exact frozen plans and verification metadata, the raw native trajectory/action records, and deterministic checkpoint seeds 44, 45, and 46. The original stochastic checkpoints remain available from the [RGB Cube](../README.md#set-up-and-download-assets) and [TwoRoom](../README.md#download-and-run-the-tworoom-checkpoints) downloaders. Every released file and archive member has a byte count and SHA-256 in [assets.json](assets.json).
+The [latent sensitivity release](https://github.com/hakanmuluk/GanExpansion/releases/tag/v2.4.0-latent-sensitivity) contains the exact frozen plans and verification metadata and deterministic checkpoint seeds 44, 45, and 46. The original raw native trajectory/action records are retained in the project archive and available through a verified local asset mirror. The original stochastic checkpoints remain available from the [RGB Cube](../README.md#set-up-and-download-assets) and [TwoRoom](../README.md#download-and-run-the-tworoom-checkpoints) downloaders. Every released file and archive member has a byte count and SHA-256 in [assets.json](assets.json).
 
 From the repository root, use Python 3.12 or newer. The downloader uses the standard library and the existing release fetch utilities.
 
 ```bash
-# Inputs + 782 raw trajectory/result files (approximately 48 MB download)
-python -m latent_analysis.fetch evidence
+# Frozen inputs (approximately 1.1 MB download)
+python -m latent_analysis.fetch inputs
 # Deterministic ablation weights (approximately 75 MB download)
 python -m latent_analysis.fetch checkpoints
-# Or fetch everything together
+# Or fetch all public assets together
 python -m latent_analysis.fetch all
+# With the project archive mirror (inputs and raw traces)
+python -m latent_analysis.fetch evidence --from-dir /path/to/asset-mirror
 ```
 
 Files are verified and extracted into `data/latent_sensitivity/`. A repeated request validates the existing bytes. `--root PATH` selects a different writable study directory. `--from-dir PATH` uses an existing release asset mirror with the same SHA-256 checks.
@@ -32,7 +34,7 @@ Files are verified and extracted into `data/latent_sensitivity/`. A repeated req
 
 ```bash
 python -m pip install numpy scipy shapely matplotlib pillow
-python -m latent_analysis.fetch evidence
+python -m latent_analysis.fetch evidence --from-dir /path/to/asset-mirror
 python -m latent_analysis.check_analysis
 study="$PWD/data/latent_sensitivity"
 python -m latent_analysis.analyze --archive "$study" --out "$study/report"
@@ -45,7 +47,7 @@ python -m latent_analysis.verify_delivery --archive "$study" --report "$study/re
   --out "$study/FINAL_VERIFICATION.json"
 ```
 
-We generated the archived analysis using NumPy 2.x, SciPy 1.17.1, Shapely 2.2.0, and Matplotlib 3.11.2. Rendering backends and numeric library versions can change derived file bytes. The released raw files are preserved exactly. This CPU workflow requires neither the model checkpoints nor a simulator. All reported uncertainty uses a scene-level bootstrap, with Wilson intervals for individual 256-scene benchmark rates.
+We generated the archived analysis using NumPy 2.x, SciPy 1.17.1, Shapely 2.2.0, and Matplotlib 3.11.2. Rendering backends and numeric library versions can change derived file bytes. The archived raw files are preserved exactly. The local mirror includes `latent-sensitivity-inputs.tar.gz` and `latent-sensitivity-raw-traces.tar.gz` with their original checksums. This CPU workflow requires neither the model checkpoints nor a simulator. All reported uncertainty uses a scene-level bootstrap, with Wilson intervals for individual 256-scene benchmark rates.
 
 ## Replay the inference experiments on GPU
 
@@ -105,4 +107,4 @@ Use the original downloaded plans for the reference replay. A hardware-dependent
 
 The downloaded `runs/initial/` contains 384 scene batches, `runs/interpolation/` contains six batches, and `runs/reference/` contains the native TwoRoom evaluations. JSON records preserve the private and Base latent values, seed, initial observation hashes, outcomes, geometry, and fixed-observation action probes. NPZ arrays are in the same row order, padded with NaN after the final valid step. `cube`, `ee`, and `positions` contain `steps + 1` positions including the initial state. `chunks` contains `ceil(steps/8)` generated `16 × 5` action chunks. The first eight actions are executed per chunk, truncated on termination. TwoRoom uses only the first two action coordinates. The Cube path length and minimum waypoint distance include all native MuJoCo substeps. The recorded position arrays contain control-step samples. Task geometry is used in simulator checks and post-hoc analysis, keeping policy inference confined to RGB and latent codes.
 
-The original raw hashes live in `inputs/raw_remote_SHA256SUMS`. `verify_delivery` verifies all 782 raw files, the outcome counts, repeated-latent controls, reference reproductions, and figure dimensions. The data release includes the exact frozen geometry classification and historical ablation results for the comparisons.
+The original raw hashes live in `inputs/raw_remote_SHA256SUMS`. `verify_delivery` verifies all 782 raw files, the outcome counts, repeated-latent controls, reference reproductions, and figure dimensions. The input release includes the exact frozen geometry classification and historical ablation results for the comparisons.
