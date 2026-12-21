@@ -2,7 +2,7 @@
 
 A BicycleGAN policy for simulated Cube manipulation, with independently trained adapters for four new skills. This release includes the frozen RGB base, the evaluated adapters, and replay recipes for generating the training observations locally. Researchers can reuse the same base and episode controls to compare different domain-expansion methods.
 
-The [TwoRoom benchmark](#tworoom) uses the same policy architecture and training recipe for visual navigation, with its own base and two adapters.
+The [TwoRoom benchmark](#tworoom) uses the same policy architecture and training recipe for visual navigation, with its own base and two adapters. The [latent sensitivity study](#latent-sensitivity-and-successful-trajectory-diversity) evaluates how the learned skill codes affect behavior in both domains.
 
 ## Model and tasks
 
@@ -299,3 +299,54 @@ The full architecture averaged 7.8 percentage points more success than modulatio
 A separate seed-44 rank-32 reproduction reached 195/256 (76.2%) in 43.5 minutes with 1.09 GiB peak allocated CUDA tensor memory on an L4. All 18 evaluated checkpoints passed the frozen-base fingerprint and disabled-skill output equality checks.
 
 See the [ablation guide](waypoint_ablations/README.md) for the exact input archive, commands to train and evaluate every variant, and the report generator. The [detailed results](waypoint_ablations/results/README.md) include confidence intervals, parameter breakdowns, training resources and matched trajectories. The [CSV](waypoint_ablations/results/results.csv), [JSON with matched outcomes](waypoint_ablations/results/results.json), and [checkpoint audit](waypoint_ablations/results/FINAL_AUDIT.json) cover all 18 runs.
+
+
+## Latent sensitivity and successful trajectory diversity
+
+We performed an inference-only study of the released 16D skill latents using the existing checkpoints. The three deterministic Waypoint checkpoints from the architectural ablation serve as trained references. The experiment includes **6,900 rollouts** (6,256 initial interventions and diversity rollouts, 132 interpolation rollouts, and 512 independent native-reference rollouts). The original Cube and TwoRoom success scores reproduce exactly. All 112 identical-code repeats reproduced their outcomes and trajectories.
+
+### Cube Waypoint latent interventions
+
+All conditions use the same 256 held-out Waypoint scenes. Gaussian scaling multiplies each original code by $\sigma$. Each fixed nonzero code is shared across all 256 scenes. Confidence intervals for individual conditions are Wilson intervals, and differences use paired scene-bootstrap intervals.
+
+| Inference condition | Success | 95% CI | Paired change vs standard (percentage points) |
+|---|---:|---:|---:|
+| Standard Gaussian, σ = 1 | **196/256 (76.6%)** | 71.0–81.3% | 0.0 |
+| Zero code | 184/256 (71.9%) | 66.1–77.0% | −4.7 [−9.0, −0.8] |
+| Shared fixed codes (3 pooled) | 585/768 (76.2%) | 71.2–81.1% | −0.4 [−3.0, +2.2] |
+| Gaussian, σ = 0.25 | 188/256 (73.4%) | 67.7–78.5% | −3.1 [−7.0, +0.4] |
+| Gaussian, σ = 0.5 | 200/256 (78.1%) | 72.7–82.8% | +1.6 [−1.2, +4.3] |
+| Gaussian, σ = 1.5 | 196/256 (76.6%) | 71.0–81.3% | 0.0 [−3.1, +3.1] |
+| Gaussian, σ = 2 | 183/256 (71.5%) | 65.7–76.7% | −5.1 [−9.4, −0.8] |
+| Trained deterministic (3 seeds pooled) | 534/768 (69.5%) | 64.6–74.3% | −7.0 [−11.2, −3.0] |
+
+Pooled intervals use a scene bootstrap. Fixed RGB and recurrent-feature probes show that the active private skill code changes the generated action chunks, while the original Base code has zero influence with the skill enabled. Across 64 fixed Cube scenes, 17 had both successful and unsuccessful draws among 16 codes. Successful cube paths differed by a mean of 0.62 cm after arc-length alignment. The zero-code intervention reduced success, while Gaussian and fixed nonzero inference were statistically compatible. The trained deterministic reference changes both architecture and training objectives, so its results quantify their combined effect.
+
+![Cube Waypoint latent scale experiment](latent_analysis/results/figures/figure1_cube_latent_sensitivity.png)
+
+### TwoRoom successful navigation modes
+
+We selected 64 evaluation scenes per task (32 same-room and 32 cross-room) before evaluating 16 Gaussian codes per scene. The route analysis focuses on cross-room scenes where both doorways are geometrically feasible under the task constraint, independently of the policy outcomes. Strict success requires zero native wall or border contacts.
+
+| Task | Both-door eligible cross-room scenes | Both successful single-crossing routes | Both strictly successful single-crossing routes | Mean successful route entropy (bits) |
+|---|---:|---:|---:|---:|
+| Waypoint | 32 | 5/32 (15.6%) | 1/32 (3.1%) | 0.147 [0.038, 0.276] |
+| Keepout | 22 | 12/22 (54.5%) | 6/22 (27.3%) | 0.389 [0.235, 0.553] |
+
+Entropy uses scenes with observed successful crossings (26 Waypoint, 22 Keepout). Both tasks exhibit distinct successful doorway choices within some identical initial scenes. In two illustrative outcome-selected scenes, all 11 sampled interpolation coefficients reached task success for both linear and spherical paths, with switches between the two successful doorways. Strict success varied at intermediate coefficients. The interpolation samples are qualitative evidence, and 16 draws may miss rare modes.
+
+![TwoRoom predefined and illustrative route diversity](latent_analysis/results/figures/figure3_tworoom_routes.png)
+
+### Reproduce the latent study
+
+The [experiment guide](latent_analysis/README.md) describes the exact design, CPU-only analysis, frozen plans, and GPU inference commands. The [detailed report](latent_analysis/results/REPORT.md), [paper subsection](latent_analysis/results/PAPER_SUBSECTION.md), [summary JSON](latent_analysis/results/summary.json), [per-episode CSV](latent_analysis/results/episodes.csv), [scene results](latent_analysis/results/scenes.csv), and [all figures (PDF)](latent_analysis/results/figures/ALL_FIGURES.pdf) contain the complete findings. The [GitHub release](https://github.com/hakanmuluk/GanExpansion/releases/tag/v2.4.0-latent-sensitivity) contains the exact three deterministic checkpoints, plans and raw traces with checksums.
+
+```bash
+python -m latent_analysis.fetch evidence      # frozen plans and raw results
+python -m latent_analysis.fetch checkpoints  # deterministic ablation weights
+python -m latent_analysis.check_analysis
+python -m latent_analysis.analyze --archive data/latent_sensitivity \
+  --out data/latent_sensitivity/report
+```
+
+The CPU analysis and figure generation use the published original raw rollouts. The GPU replay instructions in the experiment guide keep independent results in a separate directory and use the original pinned native benchmark implementation.

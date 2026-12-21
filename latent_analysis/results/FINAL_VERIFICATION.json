@@ -1,0 +1,90 @@
+{
+  "verified": true,
+  "initial_rollouts": 6256,
+  "interpolation_rollouts": 132,
+  "native_reference_rollouts": 512,
+  "unique_scene_diversity_groups": 192,
+  "identical_latent_repeats": 112,
+  "fixed_observation_probes": 534,
+  "verified_remote_raw_files": 782,
+  "figures": [
+    {
+      "pdf": "figure1_cube_latent_sensitivity.pdf",
+      "png": "figure1_cube_latent_sensitivity.png",
+      "dimensions": [
+        2350,
+        1493
+      ],
+      "dpi": [
+        350.012,
+        350.012
+      ]
+    },
+    {
+      "pdf": "figure2_cube_trajectory_diversity.pdf",
+      "png": "figure2_cube_trajectory_diversity.png",
+      "dimensions": [
+        6225,
+        2166
+      ],
+      "dpi": [
+        350.012,
+        350.012
+      ]
+    },
+    {
+      "pdf": "figure3_tworoom_routes.pdf",
+      "png": "figure3_tworoom_routes.png",
+      "dimensions": [
+        3838,
+        2691
+      ],
+      "dpi": [
+        350.012,
+        350.012
+      ]
+    },
+    {
+      "pdf": "figure4_interpolation_cube.pdf",
+      "png": "figure4_interpolation_cube.png",
+      "dimensions": [
+        3003,
+        5211
+      ],
+      "dpi": [
+        350.012,
+        350.012
+      ]
+    },
+    {
+      "pdf": "figure4_interpolation_tworoom.pdf",
+      "png": "figure4_interpolation_tworoom.png",
+      "dimensions": [
+        2922,
+        5211
+      ],
+      "dpi": [
+        350.012,
+        350.012
+      ]
+    },
+    {
+      "pdf": "figure5_diversity_and_entropy.pdf",
+      "png": "figure5_diversity_and_entropy.png",
+      "dimensions": [
+        3540,
+        2481
+      ],
+      "dpi": [
+        350.012,
+        350.012
+      ]
+    }
+  ],
+  "plan_sha256": {
+    "plan.json": "944a6e620f9bb93e60bf2b797f3ef4a28c905a9db1a746ee9ba33291402042eb",
+    "interpolation_cube_plan.json": "15f2912904ec88e0b3e36c3a0d85784d017553c7015b36fe5aec33e77be9f125",
+    "interpolation_tworoom_plan.json": "36a7b7fab2371d211b9baa1f50c7d96c9ff6e41c057f01162e4835b766af714e"
+  },
+  "reference_outcomes_match": true
+}

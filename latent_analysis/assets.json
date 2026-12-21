@@ -1,0 +1,3213 @@
+{
+  "download_root": "https://github.com/hakanmuluk/GanExpansion/releases/download/v2.4.0-latent-sensitivity",
+  "original_archive_manifest_sha256": "b1b8f4896a8224b2d827a10ea7c99abb533c7ea64a93a533b9c5a7366e5526ca",
+  "assets": [
+    {
+      "name": "latent-sensitivity-inputs.tar.gz",
+      "group": "inputs",
+      "path": "downloads/latent-sensitivity-inputs.tar.gz",
+      "bytes": 1138489,
+      "sha256": "c4c460f4829701ebb24f68443e5b4bc2b00b4bc6e03d28e02db7333fe1f29070",
+      "members": {
+        "inputs/cube_test_protocol.json": {
+          "bytes": 25779,
+          "sha256": "3a13d588ca06a2d1e36598b70fd460e79718bfa9fb495043e61980dbc66fa6c4"
+        },
+        "inputs/deterministic_checkpoints.json": {
+          "bytes": 471,
+          "sha256": "c3d987bbd798fad246627d00d553c31c6737aed7509317f42b2c0cd30cc2a873"
+        },
+        "inputs/geometry_feasibility.json": {
+          "bytes": 177903,
+          "sha256": "747038e940d170b57c6b476ed99a18e04ca2e629c8cfee597ad826509fc87bec"
+        },
+        "inputs/historical_waypoint_ablations.json": {
+          "bytes": 118746,
+          "sha256": "bc2d13e0ddb116dda8866024281f8c38fef29b2f4aa7694cc4c89b8b5931139b"
+        },
+        "inputs/preflight.json": {
+          "bytes": 6643,
+          "sha256": "8e114824f0134de39573f212bf8bc4564603635384f7c0430b826482ab221561"
+        },
+        "inputs/raw_remote_SHA256SUMS": {
+          "bytes": 80107,
+          "sha256": "8362ec15d01964030c4f49744ebce616614afa61bd9d573269b159b73a8af318"
+        },
+        "inputs/tworoom_confirmation.json": {
+          "bytes": 455066,
+          "sha256": "9eadd39bb8c9328b4f3693096652eb96f33ee16386c0fb4e4492d89eca023074"
+        },
+        "interpolation_cube_plan.json": {
+          "bytes": 64079,
+          "sha256": "15f2912904ec88e0b3e36c3a0d85784d017553c7015b36fe5aec33e77be9f125"
+        },
+        "interpolation_tworoom_plan.json": {
+          "bytes": 129753,
+          "sha256": "36a7b7fab2371d211b9baa1f50c7d96c9ff6e41c057f01162e4835b766af714e"
+        },
+        "plan.json": {
+          "bytes": 8012940,
+          "sha256": "944a6e620f9bb93e60bf2b797f3ef4a28c905a9db1a746ee9ba33291402042eb"
+        }
+      }
+    },
+    {
+      "name": "latent-sensitivity-raw-traces.tar.gz",
+      "group": "evidence",
+      "path": "downloads/latent-sensitivity-raw-traces.tar.gz",
+      "bytes": 46423095,
+      "sha256": "e613b35452a6b1b7d7b8c0129b1210ec512de9aec02340202c47ad9d88d203d2",
+      "members": {
+        "runs/initial/cube/waypoint_000.json": {
+          "bytes": 709658,
+          "sha256": "3a920caa3357f520b2f2bdac7bac623dc1e8f5aad8f16c86f08b7a1a7ffa3621"
+        },
+        "runs/initial/cube/waypoint_000.npz": {
+          "bytes": 163432,
+          "sha256": "627e34fb9413347384ea41bee98afd7de168029afe0c9a8561c5567592e05268"
+        },
+        "runs/initial/cube/waypoint_001.json": {
+          "bytes": 19728,
+          "sha256": "9fdc904d78c56557c4ca1fae2a6ebab0a8b93dd9bc8102fa60bc2a512a56de9e"
+        },
+        "runs/initial/cube/waypoint_001.npz": {
+          "bytes": 65747,
+          "sha256": "423216750ee7e7e30c7b653ecdf0eb807659718c319008dbd1cf6549a4c0eace"
+        },
+        "runs/initial/cube/waypoint_002.json": {
+          "bytes": 19798,
+          "sha256": "24d2bc5d90dc61ef6a653e48e621a750f55b41d37fcd3f95679f805625e498a5"
+        },
+        "runs/initial/cube/waypoint_002.npz": {
+          "bytes": 77339,
+          "sha256": "c054d0c879529181b4802d32959113237fed1a2fc88f9a21aadab14544457f74"
+        },
+        "runs/initial/cube/waypoint_003.json": {
+          "bytes": 19750,
+          "sha256": "736a465eeab9c527e18fcd6729e71e973d1893973253e1dee19fb8a8cc985e93"
+        },
+        "runs/initial/cube/waypoint_003.npz": {
+          "bytes": 70978,
+          "sha256": "e9b41628be97dea78aecde3a35b8f0eb50ecd71bd895cdd63996a7795e6ee712"
+        },
+        "runs/initial/cube/waypoint_004.json": {
+          "bytes": 381810,
+          "sha256": "62985d31f57d41ccb7b485d961c2e7cfac96cdfae34108154e50328d909ebba9"
+        },
+        "runs/initial/cube/waypoint_004.npz": {
+          "bytes": 200277,
+          "sha256": "9f3b5e754f16489f993e3e85111d2a67b971417e84b747c4c7129739b474d8bd"
+        },
+        "runs/initial/cube/waypoint_005.json": {
+          "bytes": 19787,
+          "sha256": "7e9d2c2c0bcf111a2960b269b34cbdf8b4b5944c07ecacde84119846ae083fa2"
+        },
+        "runs/initial/cube/waypoint_005.npz": {
+          "bytes": 72750,
+          "sha256": "d3b5cd1986eb20ed3f290fb683fdd8ca3e8e07e305d98a22c911cb1be500e893"
+        },
+        "runs/initial/cube/waypoint_006.json": {
+          "bytes": 19902,
+          "sha256": "0b980b4720edee22cba1a50db687d4468fd8cf18b94c358e3736be922f5fa805"
+        },
+        "runs/initial/cube/waypoint_006.npz": {
+          "bytes": 72462,
+          "sha256": "ac3693854146970ef5b8c306bd5786818ac3b5d09d9a362cbc5037a8e94b13dd"
+        },
+        "runs/initial/cube/waypoint_007.json": {
+          "bytes": 19848,
+          "sha256": "cf4d9e178b2ae1b96e3f49a1aa7954cf5aa8105877163b85260dd609960385cc"
+        },
+        "runs/initial/cube/waypoint_007.npz": {
+          "bytes": 85688,
+          "sha256": "6d481693fd22a2662a81c0fec66137593f13cbc453c35666a2b3da13947153c5"
+        },
+        "runs/initial/cube/waypoint_008.json": {
+          "bytes": 380689,
+          "sha256": "2f5b8debac1152b30d8c7b86991b4d9568870d57f97c6fb1de731e8a1aae5587"
+        },
+        "runs/initial/cube/waypoint_008.npz": {
+          "bytes": 169873,
+          "sha256": "2c2444c71f1b110c333a53485ef8575e93207ef9bb78ef578a4bdfc4358e9723"
+        },
+        "runs/initial/cube/waypoint_009.json": {
+          "bytes": 19804,
+          "sha256": "081b89025c1558e3fb37e8f44911975674ad154f4739c6051aa480d664afe079"
+        },
+        "runs/initial/cube/waypoint_009.npz": {
+          "bytes": 72592,
+          "sha256": "e45f32f1a2f2ce05c99fe43a2b9f3fe42d7d982ea57ff0810339502f393c4dbc"
+        },
+        "runs/initial/cube/waypoint_010.json": {
+          "bytes": 19821,
+          "sha256": "0dbc29249e3c5475555dc4b9015af31e639d9f9fec8f018d819d0fe0d457fca5"
+        },
+        "runs/initial/cube/waypoint_010.npz": {
+          "bytes": 68876,
+          "sha256": "6100792c4e6954dd8a2b7dcb7e1de342d113095e72d1065592086d949c932998"
+        },
+        "runs/initial/cube/waypoint_011.json": {
+          "bytes": 19812,
+          "sha256": "58c66e8125f35735d394b8063f3c990cb428b7fbabc6532590bb92adc546c6e7"
+        },
+        "runs/initial/cube/waypoint_011.npz": {
+          "bytes": 62700,
+          "sha256": "f3ea926c7d35a7da147884e03bdcad8ec75f9b770a4cb934bf1b39eaeb027ad7"
+        },
+        "runs/initial/cube/waypoint_012.json": {
+          "bytes": 383773,
+          "sha256": "bb32f1d41782874806b4ff8a429364ef715a3e1c843e1f782527f86842165208"
+        },
+        "runs/initial/cube/waypoint_012.npz": {
+          "bytes": 205325,
+          "sha256": "c03ea704ef16ae8a9b522f165a01154b0aa7721a2d9f22cb4d07a12afb22f263"
+        },
+        "runs/initial/cube/waypoint_013.json": {
+          "bytes": 19783,
+          "sha256": "8d1828c53154092b5cad7bb5260cd4e75d96b5978324a29cb6ebbd007a07e3de"
+        },
+        "runs/initial/cube/waypoint_013.npz": {
+          "bytes": 62232,
+          "sha256": "9308e20bf3062d4c83ee861bd9bdd1614cac6a1fa384e45165960f68697c877a"
+        },
+        "runs/initial/cube/waypoint_014.json": {
+          "bytes": 19757,
+          "sha256": "6d40ea9c2755fbee66cad3614a034d2872edf311855370169ade6f6ef5a0136b"
+        },
+        "runs/initial/cube/waypoint_014.npz": {
+          "bytes": 64824,
+          "sha256": "263510d30466b015d6ee7b8011a0091923c0625a394c13496b49d8a4e3b85cbc"
+        },
+        "runs/initial/cube/waypoint_015.json": {
+          "bytes": 19822,
+          "sha256": "de760714d92be06a5b46d7a971b2175ea7bb60d180b8be26845a0b784b89c5a7"
+        },
+        "runs/initial/cube/waypoint_015.npz": {
+          "bytes": 67725,
+          "sha256": "6dbf9462fa469d6ea4903afd9f272ad4cbbba844c9649b035afbe507f54aee12"
+        },
+        "runs/initial/cube/waypoint_016.json": {
+          "bytes": 707385,
+          "sha256": "a599edc24d0e249b5ad36d897a7c30ba5ac919edc23ccb6e34ed70381c433767"
+        },
+        "runs/initial/cube/waypoint_016.npz": {
+          "bytes": 158964,
+          "sha256": "2676ce09c02de1b334314dafdc2f3287a9199dfb77d62fce227ac2ce8d4f3d8f"
+        },
+        "runs/initial/cube/waypoint_017.json": {
+          "bytes": 19793,
+          "sha256": "16ca8ad7371ebebfc9357b8e7168e083c85df02bba1a65d5d88c9f3193a6e23e"
+        },
+        "runs/initial/cube/waypoint_017.npz": {
+          "bytes": 64369,
+          "sha256": "44726a1dac6ba67481507cb0aa56d7f2c579d4b9dda922f8af029df8b7da61d6"
+        },
+        "runs/initial/cube/waypoint_018.json": {
+          "bytes": 19812,
+          "sha256": "293469cc5bf1a5d456f5e0b6341f2a6586bac9044e0a9d2c0defdb07146e0733"
+        },
+        "runs/initial/cube/waypoint_018.npz": {
+          "bytes": 75460,
+          "sha256": "97960b6ec31e4982675065a60808f440c6da1c05881d8005834fcb1cd45350b2"
+        },
+        "runs/initial/cube/waypoint_019.json": {
+          "bytes": 19760,
+          "sha256": "0d4399e8d1413122fd687b7a5b32501de91a35e1578196f97c3efc988f0e9d45"
+        },
+        "runs/initial/cube/waypoint_019.npz": {
+          "bytes": 68560,
+          "sha256": "6b3b2e8b79ac543cf437caae11f40aaa3133cf4d4bee95ffbe58b256d2cd3d11"
+        },
+        "runs/initial/cube/waypoint_020.json": {
+          "bytes": 380878,
+          "sha256": "4c87c67f0425a69adc01cdf1fbd72e1ac483975765b42d71d2a4dcbed30416d3"
+        },
+        "runs/initial/cube/waypoint_020.npz": {
+          "bytes": 197512,
+          "sha256": "18c890b87f1ac65309b6e749af7eb9cdb34e1f1da8904112b6b0f004ae19a6fa"
+        },
+        "runs/initial/cube/waypoint_021.json": {
+          "bytes": 19808,
+          "sha256": "e4f2dd90457b10320de84c79d8cea4dab71dc58a550daf130ea45d63306a7ced"
+        },
+        "runs/initial/cube/waypoint_021.npz": {
+          "bytes": 61254,
+          "sha256": "35a5295f799dd6fb1fc0b69c94c750e79402e429bad63e843447a9fce301cee1"
+        },
+        "runs/initial/cube/waypoint_022.json": {
+          "bytes": 19770,
+          "sha256": "e0e040d1b465b64f565c380b97caf43aefad36e6a9e0f0f1f7500bb8cbef7c64"
+        },
+        "runs/initial/cube/waypoint_022.npz": {
+          "bytes": 63412,
+          "sha256": "063a3558a7213fd2591cf044f8f4ab11e47fceef6295dd979582deb658d07fb5"
+        },
+        "runs/initial/cube/waypoint_023.json": {
+          "bytes": 19825,
+          "sha256": "cc6d2ab7e585239ca7ebd66f820a560fb8f08b5083c351fd028c5b4d4dbca293"
+        },
+        "runs/initial/cube/waypoint_023.npz": {
+          "bytes": 71011,
+          "sha256": "3b0ed8ae68082fb115a2e66079412f12f51c4a9da116f961d78f155b38162f11"
+        },
+        "runs/initial/cube/waypoint_024.json": {
+          "bytes": 380818,
+          "sha256": "afd081ab6ca36a1278ca7b18e1df9c9aafd787d6c47275d1e266832a26e15b3e"
+        },
+        "runs/initial/cube/waypoint_024.npz": {
+          "bytes": 289329,
+          "sha256": "ff3f5924578b2af8e056407dc537820649a5ee1b184d996e623905e2481b5863"
+        },
+        "runs/initial/cube/waypoint_025.json": {
+          "bytes": 19732,
+          "sha256": "0ff8fc4fc16da84d728d0ae1377b63540b213679aaa96bb10319d0f2401f1d19"
+        },
+        "runs/initial/cube/waypoint_025.npz": {
+          "bytes": 68084,
+          "sha256": "3f33139b9cfd025e71dccf211358822e97f41043dafb0058e829d5de47061093"
+        },
+        "runs/initial/cube/waypoint_026.json": {
+          "bytes": 19802,
+          "sha256": "0cb172baa28db1c904a16ce92c818fbf674d7ea0fe23fd8f700b3b36d11f247b"
+        },
+        "runs/initial/cube/waypoint_026.npz": {
+          "bytes": 79731,
+          "sha256": "2d1d233f5e81ab0310c9a6bbc1f4cd590c7c01a415c827a9c4327e5cc5a77c24"
+        },
+        "runs/initial/cube/waypoint_027.json": {
+          "bytes": 19797,
+          "sha256": "436de1279e43b909beb66ad80317119651b0ffe45e74266bea7e3898ac40ca43"
+        },
+        "runs/initial/cube/waypoint_027.npz": {
+          "bytes": 82797,
+          "sha256": "02815965d1a1be4dd7a3a7616c9b79b8fb67ee9b5ce8061e82a4f5703002b8d3"
+        },
+        "runs/initial/cube/waypoint_028.json": {
+          "bytes": 375704,
+          "sha256": "4cfc3acecd5ca2a059a6a255ad98032273aa56645fbb243dcc52786278cf9f90"
+        },
+        "runs/initial/cube/waypoint_028.npz": {
+          "bytes": 169319,
+          "sha256": "b448548e2a4963d979149e2566ffd1bd25b0f98839951adabd06232bca8cc213"
+        },
+        "runs/initial/cube/waypoint_029.json": {
+          "bytes": 19811,
+          "sha256": "f1fd4f6260be8b6d6497a04084b8a41c02ad9162022049b9f3646e3f090b67e7"
+        },
+        "runs/initial/cube/waypoint_029.npz": {
+          "bytes": 69432,
+          "sha256": "09813a1df11fe14b0c5263945bbf88575aae159def1eea02fd2166acdc164230"
+        },
+        "runs/initial/cube/waypoint_030.json": {
+          "bytes": 19790,
+          "sha256": "eb9c188ca8d2588c4e3a3cd19c3ad63ea580fbc3b3f9a96d30d5d563cea73c56"
+        },
+        "runs/initial/cube/waypoint_030.npz": {
+          "bytes": 59303,
+          "sha256": "3768d4cfdcd1dd31fefae3d4e3ef2880e6786497fa80032e1cdfd21da11d6ca3"
+        },
+        "runs/initial/cube/waypoint_031.json": {
+          "bytes": 19868,
+          "sha256": "78530140c754d992c5c1717fc60f84350df6d23ee7f28d62c40dfab220cadfe7"
+        },
+        "runs/initial/cube/waypoint_031.npz": {
+          "bytes": 80686,
+          "sha256": "b476247df6df2ac7b176d2ce7afa60ae655d7d8e6991426b17bf584b88fd58d7"
+        },
+        "runs/initial/cube/waypoint_032.json": {
+          "bytes": 714088,
+          "sha256": "1410b9a0708fbc0140dcc37e3d000789246e453ce01fd9bd7c8b81a260199bc2"
+        },
+        "runs/initial/cube/waypoint_032.npz": {
+          "bytes": 312548,
+          "sha256": "7cf0ba57290ed4629adaf6342ce7dc3e53afadecd3e62324289f5c5c51e11d41"
+        },
+        "runs/initial/cube/waypoint_033.json": {
+          "bytes": 19822,
+          "sha256": "21af4fb8c9a2a50baeff5979a567dcf4d9533d5b0c6eac7dd92919e7b63a4463"
+        },
+        "runs/initial/cube/waypoint_033.npz": {
+          "bytes": 72241,
+          "sha256": "e28d85bea1e9a187718d8e60a771399e71b6f26630dc020501c1a272e966221e"
+        },
+        "runs/initial/cube/waypoint_034.json": {
+          "bytes": 19827,
+          "sha256": "3e24974cd9caa5eb733c58fa5e911dc8d8bafd78687ee47afc119cc3569bd067"
+        },
+        "runs/initial/cube/waypoint_034.npz": {
+          "bytes": 69371,
+          "sha256": "1c3765bf4deb0cdff949b9328f645c1cb8241ea8a606283fa32f7fc28dc39173"
+        },
+        "runs/initial/cube/waypoint_035.json": {
+          "bytes": 19856,
+          "sha256": "8dd9288de25491c299e169ec40e0b0fe606da255fc4a97dde51a2e35bc8ecb88"
+        },
+        "runs/initial/cube/waypoint_035.npz": {
+          "bytes": 63117,
+          "sha256": "77972b7e5eb3dff88cd3b9bbdad3308a079018951a3136d142e4bcc14a3833d9"
+        },
+        "runs/initial/cube/waypoint_036.json": {
+          "bytes": 296375,
+          "sha256": "2edec9d98803362cd77125faf884baaf68ec571ed95fcab2b82cbb0d371eebe2"
+        },
+        "runs/initial/cube/waypoint_036.npz": {
+          "bytes": 137730,
+          "sha256": "0cf187723510ce4012b67406cee851e18b659baf6a36eb814cf2d00b0994883b"
+        },
+        "runs/initial/cube/waypoint_037.json": {
+          "bytes": 19748,
+          "sha256": "48e813c5ad68bab43ee012b2aeb7894894e31d6a1d6573eef04d2ec817497165"
+        },
+        "runs/initial/cube/waypoint_037.npz": {
+          "bytes": 77145,
+          "sha256": "cc1b6f21ecf47ac14c2dbf1ee47f6e63ae1a4f5b3f28882498b4e10e6a1317c1"
+        },
+        "runs/initial/cube/waypoint_038.json": {
+          "bytes": 19826,
+          "sha256": "084ba14c44ab53b5853859e4d817fcfc3a1faf0e924c0cdc51ff53ab24143f29"
+        },
+        "runs/initial/cube/waypoint_038.npz": {
+          "bytes": 63925,
+          "sha256": "f4f372cab5668b47fe125cf66d517bbdbb5b01e6c91ebb3a07e139cef32d8ab5"
+        },
+        "runs/initial/cube/waypoint_039.json": {
+          "bytes": 19671,
+          "sha256": "d65f07ec18950d1161ecc226f4e669db96a486a89fb2a43aa355dd0573da6116"
+        },
+        "runs/initial/cube/waypoint_039.npz": {
+          "bytes": 68171,
+          "sha256": "0a4f09fc1fa59b0891411cdf12c9f23d7fe92c11a28b3757476588a252c1ddfa"
+        },
+        "runs/initial/cube/waypoint_040.json": {
+          "bytes": 382195,
+          "sha256": "2545e2354c1ee05fcb57549575d60786bbde1a32d021b4ffd07f6217b1788317"
+        },
+        "runs/initial/cube/waypoint_040.npz": {
+          "bytes": 150488,
+          "sha256": "efeeb3cbf3a5c6a5e280631974aa4fa16a6bbe0e49bd660b3e8cbb12a93067ee"
+        },
+        "runs/initial/cube/waypoint_041.json": {
+          "bytes": 19846,
+          "sha256": "2d700eaeee42104d017cd4f35fb219635c53b3fb28208d22a842ee6631e26dc7"
+        },
+        "runs/initial/cube/waypoint_041.npz": {
+          "bytes": 79543,
+          "sha256": "bb6d10e0e3290dcc8bfb428d4ee032f545e7f8867f24f0dc74a297998a85e056"
+        },
+        "runs/initial/cube/waypoint_042.json": {
+          "bytes": 19766,
+          "sha256": "e4186e16f65961acc3c076859d7ecdd5433aa68de18b2a7638c2129db469e990"
+        },
+        "runs/initial/cube/waypoint_042.npz": {
+          "bytes": 72298,
+          "sha256": "c0d49a9dc2a5a09e323b85ec7ce38892dceb05aa632c4eee3e96d5b0b04c9d6e"
+        },
+        "runs/initial/cube/waypoint_043.json": {
+          "bytes": 19793,
+          "sha256": "ce42a0a1c6710bb48d92a4740fa6197b8726bfdcda5a6494f9ecd38bf20826dc"
+        },
+        "runs/initial/cube/waypoint_043.npz": {
+          "bytes": 71414,
+          "sha256": "c83d038ae21c79d4ec66b320dbce3736468cd2fe9b21182aa7158824770efb06"
+        },
+        "runs/initial/cube/waypoint_044.json": {
+          "bytes": 296140,
+          "sha256": "753de79d55ffc62041943b95f771c7e7aa8bad5d2a400c4c7d6f8b943289d8d9"
+        },
+        "runs/initial/cube/waypoint_044.npz": {
+          "bytes": 158479,
+          "sha256": "3ce98a5a79a2b5dbe5886071afff33698b48558f7cd6633174f314d55022f721"
+        },
+        "runs/initial/cube/waypoint_045.json": {
+          "bytes": 19735,
+          "sha256": "da8e3252d4b0a4b9992661b2e58e113ce18c5b88c2f1f20b6947bb70308bc5a8"
+        },
+        "runs/initial/cube/waypoint_045.npz": {
+          "bytes": 69084,
+          "sha256": "52a4dc0bcc4a6ef4d0e71f190221d91708d61d049e4c3b09df8ec4724453241b"
+        },
+        "runs/initial/cube/waypoint_046.json": {
+          "bytes": 19722,
+          "sha256": "551b795b3a0c1060e5adf80db6cdbbd4b1a4526aec2b46b33c9dcfc0657591e5"
+        },
+        "runs/initial/cube/waypoint_046.npz": {
+          "bytes": 64828,
+          "sha256": "ca336561a39b4bd9d8e8b70cbf494cbdf46e060e86aa40b38392ae6ab949ae25"
+        },
+        "runs/initial/cube/waypoint_047.json": {
+          "bytes": 19768,
+          "sha256": "0273881d5726e15d1664370e50dfb01aab63e58c6fa06a4f3138420662d10175"
+        },
+        "runs/initial/cube/waypoint_047.npz": {
+          "bytes": 59433,
+          "sha256": "8039782ae8d2f26eabb36025b00acc92c8f24e90d5a9b1d05060c48f1ca97805"
+        },
+        "runs/initial/cube/waypoint_048.json": {
+          "bytes": 713500,
+          "sha256": "3cf13f46715ee779dc184b0d2b0bb5ececb3a2c719ea5325a3ec075291518d73"
+        },
+        "runs/initial/cube/waypoint_048.npz": {
+          "bytes": 173442,
+          "sha256": "ddc1a512ecd32c44362a8fd747f22c02b5bb9d5a28b6cde27ee44af9f60493f3"
+        },
+        "runs/initial/cube/waypoint_049.json": {
+          "bytes": 19746,
+          "sha256": "d698e65c5528033e9cba252c84c398652686fc1dbbe301e6e6cfd988a57f21ae"
+        },
+        "runs/initial/cube/waypoint_049.npz": {
+          "bytes": 62756,
+          "sha256": "5b7b59c98cb82dbd3ef1eed780744dbc0a2f150f6e97bedfb72e25438fd33569"
+        },
+        "runs/initial/cube/waypoint_050.json": {
+          "bytes": 19764,
+          "sha256": "e165fc4f5c1eb13d706d31660c6e62b22030d8daeaf71dc8a2182093b3574ddb"
+        },
+        "runs/initial/cube/waypoint_050.npz": {
+          "bytes": 63356,
+          "sha256": "4fda88abb8d7fd783b30cc10473da84e18f9b778fdb5fbda01fceb5a624554d3"
+        },
+        "runs/initial/cube/waypoint_051.json": {
+          "bytes": 19889,
+          "sha256": "201733055738658a5bd70bf89b8b0550b0bca2c6853048d9749bb4e9dec542d3"
+        },
+        "runs/initial/cube/waypoint_051.npz": {
+          "bytes": 96004,
+          "sha256": "ee78aa7ca19b2ba85bf0befe44b0813d673d203388cf44f81db4519d1b60b973"
+        },
+        "runs/initial/cube/waypoint_052.json": {
+          "bytes": 379058,
+          "sha256": "0d1554193601d8d8a792691d486a1f3aefdd4734069fafb6a6c0662e9e5edb00"
+        },
+        "runs/initial/cube/waypoint_052.npz": {
+          "bytes": 163111,
+          "sha256": "a95845dd904dbe8acbe8ea2a1da3993d61cb3bfc23b44754eab1adb9dd46a569"
+        },
+        "runs/initial/cube/waypoint_053.json": {
+          "bytes": 19796,
+          "sha256": "766dc8f351507346b8b54e8762e22045ba642642ccbcea4c8d975870375b8031"
+        },
+        "runs/initial/cube/waypoint_053.npz": {
+          "bytes": 127001,
+          "sha256": "0498afc572004ef4035ff5c1aa9aecf068b7b08ac17acb19e0bdda3500b84efd"
+        },
+        "runs/initial/cube/waypoint_054.json": {
+          "bytes": 19748,
+          "sha256": "3105bae9df17290f085c56c9d7eebe359971c540b396427a27840b68454d4922"
+        },
+        "runs/initial/cube/waypoint_054.npz": {
+          "bytes": 77982,
+          "sha256": "e153fb62e4b2e877bae6f0255fa732660eade37871b84e8f9fda37e4180ebca1"
+        },
+        "runs/initial/cube/waypoint_055.json": {
+          "bytes": 19828,
+          "sha256": "d65c67599f7dccaff5ef26cd219d13d705b2a9767dda0711c4956dfb3331b1f4"
+        },
+        "runs/initial/cube/waypoint_055.npz": {
+          "bytes": 78111,
+          "sha256": "e17977f8775945b732c6ad12281e035fc1f71cfeca2fac6e8b71f12df88eb660"
+        },
+        "runs/initial/cube/waypoint_056.json": {
+          "bytes": 377793,
+          "sha256": "e03ba3a2bb5363b90e9cffdd1f75ec021d7bd582134741a302a64dfe2c5e9409"
+        },
+        "runs/initial/cube/waypoint_056.npz": {
+          "bytes": 168156,
+          "sha256": "3c82593f4a509212a21bca4b89375b42beba4ce27044e72cd382a0a8fb5989df"
+        },
+        "runs/initial/cube/waypoint_057.json": {
+          "bytes": 19775,
+          "sha256": "2dece90a53d12150570352c684678a1b9ae16c2ab94b29c2ee236327297ccfc3"
+        },
+        "runs/initial/cube/waypoint_057.npz": {
+          "bytes": 74025,
+          "sha256": "66312dad0cb455853f915e045ef94bfec084b0e6cf60d01ed1cda422e8de2a14"
+        },
+        "runs/initial/cube/waypoint_058.json": {
+          "bytes": 19713,
+          "sha256": "09dcb6ec98e3c5098fdd8cbb02fbfe5c96cb2c637d57a90d8866853cdc2455b7"
+        },
+        "runs/initial/cube/waypoint_058.npz": {
+          "bytes": 73297,
+          "sha256": "3afe200c6586041b240138b744f010a2dbbca371d369a71b2ee7adeb4f15f560"
+        },
+        "runs/initial/cube/waypoint_059.json": {
+          "bytes": 19865,
+          "sha256": "0926a2537b4b5b2756780e3c535fd8869198b28468c763ebf6c2323cf85e65f4"
+        },
+        "runs/initial/cube/waypoint_059.npz": {
+          "bytes": 75176,
+          "sha256": "9fae3f7ce7c093db3c6381d2917b84b29e1f216a04322a88dfbb7de1a0ba1265"
+        },
+        "runs/initial/cube/waypoint_060.json": {
+          "bytes": 381672,
+          "sha256": "8785a9d6274789dc6a8f713f64f8203279444f647116751e6bba49bcb11e6b16"
+        },
+        "runs/initial/cube/waypoint_060.npz": {
+          "bytes": 146281,
+          "sha256": "9e539202e565db946d0d62344c84dcb9b0bd06c5e7adcab66ac5cbb38ff21ece"
+        },
+        "runs/initial/cube/waypoint_061.json": {
+          "bytes": 19751,
+          "sha256": "040cc0b9f1bfd2e8aa596e1056e6095811ebef7641fcfd0f185423826af3d5e9"
+        },
+        "runs/initial/cube/waypoint_061.npz": {
+          "bytes": 67598,
+          "sha256": "c2e5074b7cd36c4a666a6291cede125fa908c9d367adb9b539bf2c41a3637b90"
+        },
+        "runs/initial/cube/waypoint_062.json": {
+          "bytes": 19841,
+          "sha256": "defa4e02aff4b9d797dd0055c09e03f8006f73f514daee0f9d675026d5b0ab8c"
+        },
+        "runs/initial/cube/waypoint_062.npz": {
+          "bytes": 116736,
+          "sha256": "4adf4ce8c032f65afa99d40e3f3af84aa6a2807c1e1e0cd52553019f3fdf4ddc"
+        },
+        "runs/initial/cube/waypoint_063.json": {
+          "bytes": 19749,
+          "sha256": "777d92faa80ce0f55458e4b112b0d778130639a55ee28c045704a88c7ae9431d"
+        },
+        "runs/initial/cube/waypoint_063.npz": {
+          "bytes": 64001,
+          "sha256": "3418aa0c0d38ebcb8d35c364960ddaa43e12d3ba5da01330cc51df668fa7b7b2"
+        },
+        "runs/initial/cube/waypoint_064.json": {
+          "bytes": 709999,
+          "sha256": "772643fefad0e47ee28f5fd5a0fc2d9c9152463ee4a1c67dc897a5c2c1d46ad6"
+        },
+        "runs/initial/cube/waypoint_064.npz": {
+          "bytes": 167119,
+          "sha256": "a901054e644901a979113a7df986a003ce3acfd3807608ba3a39577c2de3bf59"
+        },
+        "runs/initial/cube/waypoint_065.json": {
+          "bytes": 19763,
+          "sha256": "3f5fd7cde9598b68683bdef2f68dad638c362360c0b9144c386570a91b54aa13"
+        },
+        "runs/initial/cube/waypoint_065.npz": {
+          "bytes": 72766,
+          "sha256": "3419c5a513c1e44477bd08869a52241ac333f05570c9bf88a8d4b15252fac42a"
+        },
+        "runs/initial/cube/waypoint_066.json": {
+          "bytes": 19812,
+          "sha256": "3e22e5d39db0be54404595cb9e2a2a7fdba65a40531873407b217203a461d1ec"
+        },
+        "runs/initial/cube/waypoint_066.npz": {
+          "bytes": 69405,
+          "sha256": "64e04ece032a50376faafb9a812b73b1728f2945d5df22dd0787701d08940737"
+        },
+        "runs/initial/cube/waypoint_067.json": {
+          "bytes": 19853,
+          "sha256": "724e44bccc8631a742e110aeec49dddf6aac561e048bbd0f32ddc9bb033f07af"
+        },
+        "runs/initial/cube/waypoint_067.npz": {
+          "bytes": 77312,
+          "sha256": "041fb5ac5718df493bebe7d4aaeff1779b501ef865901983761b1de8c55db419"
+        },
+        "runs/initial/cube/waypoint_068.json": {
+          "bytes": 385837,
+          "sha256": "6b9e47142deaf4ce2ee42dfcf2982e15d564f5d2a9817e59b1d325387376c14b"
+        },
+        "runs/initial/cube/waypoint_068.npz": {
+          "bytes": 294056,
+          "sha256": "3594c52168bde65cfe6b81aebf55118422897f8bf512ec25c6e2c6622ec4b946"
+        },
+        "runs/initial/cube/waypoint_069.json": {
+          "bytes": 19748,
+          "sha256": "e220ebe01f9af0ccf207f7ba9439de8e4944c3e94c29d3c30135b55c560b5125"
+        },
+        "runs/initial/cube/waypoint_069.npz": {
+          "bytes": 62979,
+          "sha256": "325ac1c29585f2a07e83628c9c7f2dc350abaaa4a0f608454d47514c4218c1a6"
+        },
+        "runs/initial/cube/waypoint_070.json": {
+          "bytes": 19761,
+          "sha256": "e174198997b1f4400024f0410e43d441d53a8d5de949d6d894048783fa43e826"
+        },
+        "runs/initial/cube/waypoint_070.npz": {
+          "bytes": 80826,
+          "sha256": "a9b86bce1c3c117cbee90247b65210d021efa076013d5fd77274dffa88f3ad95"
+        },
+        "runs/initial/cube/waypoint_071.json": {
+          "bytes": 19887,
+          "sha256": "4508bbf2094ad1667168d663a6995279cf12bb9f9347a288b9fc420ed439306b"
+        },
+        "runs/initial/cube/waypoint_071.npz": {
+          "bytes": 63768,
+          "sha256": "ebc15988df518fe6eaea90edb7fd047458d28d6df8123d3d609c97bcd4107748"
+        },
+        "runs/initial/cube/waypoint_072.json": {
+          "bytes": 377711,
+          "sha256": "fa185ba06c2ca444ddf1e63c17a1ab539c101b47f3bf950083eb879087f0d642"
+        },
+        "runs/initial/cube/waypoint_072.npz": {
+          "bytes": 174661,
+          "sha256": "37ef143dfcdffede4014065664fef7aaf548c62938f8fab0da018256537b2db0"
+        },
+        "runs/initial/cube/waypoint_073.json": {
+          "bytes": 19801,
+          "sha256": "3cfb01ca305820b0a0146d1ccfab76a2b1cd5e0b35a0006f1f2b751c43a12d57"
+        },
+        "runs/initial/cube/waypoint_073.npz": {
+          "bytes": 74772,
+          "sha256": "f5b38b81436af6b3f86259fe32f5632a5bd3c929c90f30cdb8b19db4006df7cd"
+        },
+        "runs/initial/cube/waypoint_074.json": {
+          "bytes": 19857,
+          "sha256": "5643682269a162d575b64f1210018cd2b2b465c8a86159dfa87466ac1114fd24"
+        },
+        "runs/initial/cube/waypoint_074.npz": {
+          "bytes": 80956,
+          "sha256": "bb7e62138d92836f0d3599f94364603da82246631bb2cf1b7cce00cd296b0ac9"
+        },
+        "runs/initial/cube/waypoint_075.json": {
+          "bytes": 19876,
+          "sha256": "5d0e368aada436e6989522ae0e4c52106cf88df96ba400ba24cb61a81c7bf9bd"
+        },
+        "runs/initial/cube/waypoint_075.npz": {
+          "bytes": 70168,
+          "sha256": "2d986a390e2f5249950a596fdfcdea7e7fbb9ce40452ffc1cce947d409a5b28a"
+        },
+        "runs/initial/cube/waypoint_076.json": {
+          "bytes": 297748,
+          "sha256": "4f752126c6b6260fca66c8d095ae892b8a79489ea376af71637ad425dc4de0af"
+        },
+        "runs/initial/cube/waypoint_076.npz": {
+          "bytes": 149097,
+          "sha256": "73a905f7121a8f3493d1b9c175e1617093e4cd4517331a25e2882c1b8e968680"
+        },
+        "runs/initial/cube/waypoint_077.json": {
+          "bytes": 19750,
+          "sha256": "025d8cd1fef5c440f92723d445c0bcdd594580d81f26be71007552f749a4bc29"
+        },
+        "runs/initial/cube/waypoint_077.npz": {
+          "bytes": 117508,
+          "sha256": "2cb8a5ce9a50c19938cbed3c41b13600567e17de1e06b38cdea1deaf9b0b1ecb"
+        },
+        "runs/initial/cube/waypoint_078.json": {
+          "bytes": 19804,
+          "sha256": "7b5a17eb9cd0b9b0e637606192474e8ee76f019738af3b4de6ec86f1673e376f"
+        },
+        "runs/initial/cube/waypoint_078.npz": {
+          "bytes": 67105,
+          "sha256": "a3ddeebdd7f1746432a1a38537b2295a0d811e52ef9cc05f47fe6f26cfe9c1d4"
+        },
+        "runs/initial/cube/waypoint_079.json": {
+          "bytes": 19802,
+          "sha256": "2aaa24e5d69267d7a6a970eb4be91e92bd642ec11b2517aaca67f36b05d6ef31"
+        },
+        "runs/initial/cube/waypoint_079.npz": {
+          "bytes": 103404,
+          "sha256": "b7042abcf13c8915148152b5bafb6716ec3a01cce0bce662b1498679394a01d1"
+        },
+        "runs/initial/cube/waypoint_080.json": {
+          "bytes": 716379,
+          "sha256": "7803f4237e2d9cc4c440b964df2b15dace7f6245e0e9c94f52c9bdb14dd3dd91"
+        },
+        "runs/initial/cube/waypoint_080.npz": {
+          "bytes": 149504,
+          "sha256": "92aa2c7aa044011eb7ca8e331d4858bb93654f9bcc83ef3f0692e0b17b904247"
+        },
+        "runs/initial/cube/waypoint_081.json": {
+          "bytes": 19839,
+          "sha256": "52be8ac834d716e0b0784f87e6b3563d46ca9b6c8311355d410017010b54b54c"
+        },
+        "runs/initial/cube/waypoint_081.npz": {
+          "bytes": 63843,
+          "sha256": "d1d27fe7d0390dee9132cfe0f020dd8fa934a1491e090a9e30a2b34ac5cb9eb7"
+        },
+        "runs/initial/cube/waypoint_082.json": {
+          "bytes": 19790,
+          "sha256": "e2cb2870dbcfff3311224fad51e4f0d558a06abfcfd0626da69786cde511ec2e"
+        },
+        "runs/initial/cube/waypoint_082.npz": {
+          "bytes": 86180,
+          "sha256": "2e66b3d7a0af64715168182a1c22aa796195fdffad88b989c17113613c5be481"
+        },
+        "runs/initial/cube/waypoint_083.json": {
+          "bytes": 19659,
+          "sha256": "549026513ade12055a7fd7cf94cd9e379d6efd5bdc5f059b046b6c0fe30bbbcc"
+        },
+        "runs/initial/cube/waypoint_083.npz": {
+          "bytes": 68504,
+          "sha256": "ea3e6860c1876544e7f4093be0fd39c62d1283a1a8de501571f6ea9ba0883139"
+        },
+        "runs/initial/cube/waypoint_084.json": {
+          "bytes": 375016,
+          "sha256": "0670632956bb40a4fcccdaefe7aad050a7fa17b69121c82c6af37edafb32ce11"
+        },
+        "runs/initial/cube/waypoint_084.npz": {
+          "bytes": 176840,
+          "sha256": "b2247edce5bb6c7cd2641640541bb7e94fa760d70f54e8f1b490cd502f7991ba"
+        },
+        "runs/initial/cube/waypoint_085.json": {
+          "bytes": 19731,
+          "sha256": "e39a43dfd45d631c6ba206a12e998a14d3d750c583cd59e039a8ef7cef62c088"
+        },
+        "runs/initial/cube/waypoint_085.npz": {
+          "bytes": 69955,
+          "sha256": "d319d330c22c532d641d6e4f1bdc078c84440f613ca49074a52c9fcb1985cd38"
+        },
+        "runs/initial/cube/waypoint_086.json": {
+          "bytes": 19830,
+          "sha256": "a465262e591674744019c2954ffb297163ad8b98569fa205ff382c03f71c2125"
+        },
+        "runs/initial/cube/waypoint_086.npz": {
+          "bytes": 74072,
+          "sha256": "3fb6034db6a89096284295e5f581f9488b7b62e22dadb5db0247177257169c21"
+        },
+        "runs/initial/cube/waypoint_087.json": {
+          "bytes": 19830,
+          "sha256": "61e2b8026beb98f7eeb379e73c52b83c580e5095e5634f8c16302cb99db3b607"
+        },
+        "runs/initial/cube/waypoint_087.npz": {
+          "bytes": 110013,
+          "sha256": "8895e4c6093f7393efd12464b5f71d06e681dd6f9b8317cf346d70a58c9229a8"
+        },
+        "runs/initial/cube/waypoint_088.json": {
+          "bytes": 375751,
+          "sha256": "1087a7722e6b15e8b1c3d397bded1f89605bf26fad72fe46a7223ae08e293a54"
+        },
+        "runs/initial/cube/waypoint_088.npz": {
+          "bytes": 159529,
+          "sha256": "564d818965a42a612b25583eb0583919b0fa541a12bfccb513ac162575437d2b"
+        },
+        "runs/initial/cube/waypoint_089.json": {
+          "bytes": 19723,
+          "sha256": "d2cd8e0eb4d1a442117ecf62d152cf1bfa9c0efa7525820976533269ee97d717"
+        },
+        "runs/initial/cube/waypoint_089.npz": {
+          "bytes": 62000,
+          "sha256": "6c4f1d5aaab06d0fc05075561ff5957e9bf98ee9ab98d854753717ecbc45f9a9"
+        },
+        "runs/initial/cube/waypoint_090.json": {
+          "bytes": 19831,
+          "sha256": "16b81171ed83d1445a1f3a2d6d3fbee061af7bd103c43d360d04380ac63608b2"
+        },
+        "runs/initial/cube/waypoint_090.npz": {
+          "bytes": 75310,
+          "sha256": "a483fd9e43b9336b1ba94643018568380dc76a097e3d20f151bca4902b983db0"
+        },
+        "runs/initial/cube/waypoint_091.json": {
+          "bytes": 19887,
+          "sha256": "394a1cc07721702dc5cb929893372a434416ab362dddf9c68e41bb7897f60ed4"
+        },
+        "runs/initial/cube/waypoint_091.npz": {
+          "bytes": 69260,
+          "sha256": "94662d3907ca1fbeb84cc52b82e7baccaf8605f208ed5da692379a7d82b32f5f"
+        },
+        "runs/initial/cube/waypoint_092.json": {
+          "bytes": 295180,
+          "sha256": "f45df0cb1f854171bce5a98d1b4868deb7c8c763b1c7c64e3f16d8d913498cbc"
+        },
+        "runs/initial/cube/waypoint_092.npz": {
+          "bytes": 304317,
+          "sha256": "29e463e479f697333ca93848ab91d4115dd2265fb8200a9f10ec42936488e06e"
+        },
+        "runs/initial/cube/waypoint_093.json": {
+          "bytes": 19706,
+          "sha256": "2312e5aa9590b6f7c649fa63890205dcdfb035700fc3a67999f49d6027788e10"
+        },
+        "runs/initial/cube/waypoint_093.npz": {
+          "bytes": 69007,
+          "sha256": "2c76a710f7e991f38071a5cee74406ab79fd051d8fbc1ae8f47d7e6d2a4b293e"
+        },
+        "runs/initial/cube/waypoint_094.json": {
+          "bytes": 19778,
+          "sha256": "75e87724ae166b9ed726d58932572995fbbafe8d53e4af2eb3aa0546db3a4966"
+        },
+        "runs/initial/cube/waypoint_094.npz": {
+          "bytes": 75301,
+          "sha256": "f60387ca2e9bcad7f8eea3d8dad00864f4490ca4725cfb1d2aa90bd3732b6587"
+        },
+        "runs/initial/cube/waypoint_095.json": {
+          "bytes": 19783,
+          "sha256": "862ef3a48736bd1d26931cb20d4809f867cde3cc2aced41e61c64faec99597a6"
+        },
+        "runs/initial/cube/waypoint_095.npz": {
+          "bytes": 126618,
+          "sha256": "f5934fe01474ba09913cbb5b541681dadd394e3ef071f87d61cc52dfca5c58bc"
+        },
+        "runs/initial/cube/waypoint_096.json": {
+          "bytes": 707142,
+          "sha256": "2c2d9957aa992121e68c63fa957761c86bf696034d1864a2a82f81db489b1955"
+        },
+        "runs/initial/cube/waypoint_096.npz": {
+          "bytes": 305772,
+          "sha256": "02c7536368a063d9adbda378e73dbd6e3fd88c3e6ca5ae1033765d1c3bad3dfa"
+        },
+        "runs/initial/cube/waypoint_097.json": {
+          "bytes": 19813,
+          "sha256": "4d912e0a8d024303ab7503f374e7dfe17999835d94260a3d7d025898bd744d51"
+        },
+        "runs/initial/cube/waypoint_097.npz": {
+          "bytes": 78922,
+          "sha256": "c46316487dc757690f7227c6e5c686dae25d1de5640fd72f1b375c2d2865e365"
+        },
+        "runs/initial/cube/waypoint_098.json": {
+          "bytes": 19810,
+          "sha256": "0a4df42ced194a4a6f2224e73cba746387890bfb6dc2e4697648ed5d29d4123d"
+        },
+        "runs/initial/cube/waypoint_098.npz": {
+          "bytes": 81832,
+          "sha256": "d581e55a85a07465dda5fd45d0363fa98b86ef730d9d6cf6964b8c72dd03d821"
+        },
+        "runs/initial/cube/waypoint_099.json": {
+          "bytes": 19923,
+          "sha256": "d7a3c10a837e3b8c9d927d81b1b62201d234a6274de9e1ec0f69307a44c56845"
+        },
+        "runs/initial/cube/waypoint_099.npz": {
+          "bytes": 66185,
+          "sha256": "c4fd5bb482b3ee442217a6d2ac47d4d91256abc7d9d14f2583b6d7eb4e8e256a"
+        },
+        "runs/initial/cube/waypoint_100.json": {
+          "bytes": 377686,
+          "sha256": "6605036418fb5f66018e0c7dd9bdd9f02532816409e1d7c57b83cb4247e9e03b"
+        },
+        "runs/initial/cube/waypoint_100.npz": {
+          "bytes": 148496,
+          "sha256": "4bf0a4b0390079d1016a1b216903501ec801ef71f0153c96540363b63a524155"
+        },
+        "runs/initial/cube/waypoint_101.json": {
+          "bytes": 19862,
+          "sha256": "bdc7f7877ce8d8f43fa3c45f168516fdf52efd4f0518303c8f06dec3ad6c6ee0"
+        },
+        "runs/initial/cube/waypoint_101.npz": {
+          "bytes": 69613,
+          "sha256": "e6eea9dec18dfbf09867232c533d6ea85a99e38e32a5ad58fbff5a431534d1f4"
+        },
+        "runs/initial/cube/waypoint_102.json": {
+          "bytes": 19786,
+          "sha256": "949e811adca66bcb746ac121be371fb282591d3a36904b5e1b474af245946fd8"
+        },
+        "runs/initial/cube/waypoint_102.npz": {
+          "bytes": 63285,
+          "sha256": "a280f22865ff9321ced1568c65a2faa3ad9c7d48e24e72690472bd400723dc91"
+        },
+        "runs/initial/cube/waypoint_103.json": {
+          "bytes": 19863,
+          "sha256": "b98822e72fd045ba8bfcef701a99f2090a5e0d9269ffd52dd8cb9e611a293f26"
+        },
+        "runs/initial/cube/waypoint_103.npz": {
+          "bytes": 68833,
+          "sha256": "db6c2abed120da000bd111531cfa5668206e3cff39f8498af61935cb9cda06d5"
+        },
+        "runs/initial/cube/waypoint_104.json": {
+          "bytes": 384009,
+          "sha256": "cecf31411b40fe2acf1e6199dd09698d8a4e6d283e150e45cb50d065bfd22d56"
+        },
+        "runs/initial/cube/waypoint_104.npz": {
+          "bytes": 149731,
+          "sha256": "8ba167b964ada73b248dd74a5a41bc70abfd3f0d2e2dee10ae30c719467c2dd4"
+        },
+        "runs/initial/cube/waypoint_105.json": {
+          "bytes": 19744,
+          "sha256": "fc7527b143059bcd8b5d5fca59554b6351282a9c392ae1de0d4ea7f779d5e6d5"
+        },
+        "runs/initial/cube/waypoint_105.npz": {
+          "bytes": 72568,
+          "sha256": "001974178b375146fa7e2ddacc1c907114d85bbaa882dcc24a39332efe4aefdb"
+        },
+        "runs/initial/cube/waypoint_106.json": {
+          "bytes": 19741,
+          "sha256": "5d6635eb664eafc7bd3e6cfce1bdc1028d3b0590f8689ac3c1b3437e8d422335"
+        },
+        "runs/initial/cube/waypoint_106.npz": {
+          "bytes": 63435,
+          "sha256": "6abf07b043da4d6a4ca722262e143b206e16540ba698bc5d2aa5e85c53bbd725"
+        },
+        "runs/initial/cube/waypoint_107.json": {
+          "bytes": 19786,
+          "sha256": "200cd4e0a6d3a61ef4d1933ca894e3937ee1a3c27c91f73e4ecc2d91dc207cf2"
+        },
+        "runs/initial/cube/waypoint_107.npz": {
+          "bytes": 68219,
+          "sha256": "4399e6980e4bd5a4db23f4680a7004941b4d1508bcfcef10fe549fd743f50eb2"
+        },
+        "runs/initial/cube/waypoint_108.json": {
+          "bytes": 379820,
+          "sha256": "73d651c26c178a4fefd50b490a1cfbfc426ffeaef619a6601e0f29350637c41d"
+        },
+        "runs/initial/cube/waypoint_108.npz": {
+          "bytes": 163800,
+          "sha256": "24a833f32f5172da95d52412cb167355f4fc142ae705b8a2506f8d3122286b52"
+        },
+        "runs/initial/cube/waypoint_109.json": {
+          "bytes": 19941,
+          "sha256": "a37dd46a87d89847d77ed6a4ecd44384623d960affbcbe7414293863d6887c66"
+        },
+        "runs/initial/cube/waypoint_109.npz": {
+          "bytes": 72640,
+          "sha256": "d34d8c0516f2da5c33eabf2a70f0921ce9c060a76f7e65f632f06d181752a666"
+        },
+        "runs/initial/cube/waypoint_110.json": {
+          "bytes": 19956,
+          "sha256": "938a6e35675f68fbb0bc0df3080cfd082ff3207a18e87affaaa79f09a6af4953"
+        },
+        "runs/initial/cube/waypoint_110.npz": {
+          "bytes": 69096,
+          "sha256": "259093d49ad134e9e2ba2355f2e0e8c121d1f2ca3635c527826c5c0c79962659"
+        },
+        "runs/initial/cube/waypoint_111.json": {
+          "bytes": 19710,
+          "sha256": "47ce15a559b9a280cb9acfce48f4104697bf5dcf346bcc7d1b211a59f505858e"
+        },
+        "runs/initial/cube/waypoint_111.npz": {
+          "bytes": 125651,
+          "sha256": "73ba8599b048e8863585c99293e8869916b99a224ddda662aed6a6247a6038dc"
+        },
+        "runs/initial/cube/waypoint_112.json": {
+          "bytes": 707642,
+          "sha256": "4633b2138a1bc9a11d2e101599aef87b177840e0854dc5de88ffd62ee18fe4ae"
+        },
+        "runs/initial/cube/waypoint_112.npz": {
+          "bytes": 173294,
+          "sha256": "0f14a588dc5a1d40017145401aee9a193035bc6081afcb75b6ea9ec7e6d39e0e"
+        },
+        "runs/initial/cube/waypoint_113.json": {
+          "bytes": 19732,
+          "sha256": "c8cf7c4f82fd0e73744fb4ed3cdf95b3da7a642d240719c4df1321fd89fbce80"
+        },
+        "runs/initial/cube/waypoint_113.npz": {
+          "bytes": 61714,
+          "sha256": "a6da10e63f8e67ac8b299e4391d304a028cf3c6d121cb02db018d55bb42d0749"
+        },
+        "runs/initial/cube/waypoint_114.json": {
+          "bytes": 19862,
+          "sha256": "c72e81df406b96db4dd3784b9eaa3a6c72965d9824d0d2a26b0d90f61ccbf335"
+        },
+        "runs/initial/cube/waypoint_114.npz": {
+          "bytes": 65515,
+          "sha256": "7ab391cb601b7fb33ee8183c7686a78a3a4481dad98e1b8e4b6438d561db2c3d"
+        },
+        "runs/initial/cube/waypoint_115.json": {
+          "bytes": 19830,
+          "sha256": "77ebccafeb10b1d616a4ba49a356865d2c6f257787e503e2008b96953918600b"
+        },
+        "runs/initial/cube/waypoint_115.npz": {
+          "bytes": 69844,
+          "sha256": "7fa0b81c0a5578fbbf9e8627b65c098813d058fc92a0e68d13bd6bd6435e6f84"
+        },
+        "runs/initial/cube/waypoint_116.json": {
+          "bytes": 376636,
+          "sha256": "46d4477c88e7483291a6ccb40cc87847c7f0b89eafaa65a1f2a43bb31a4bd8ab"
+        },
+        "runs/initial/cube/waypoint_116.npz": {
+          "bytes": 147592,
+          "sha256": "b2b6756af45587299d10c50cb0ef865e18f4fd7218e2883e226b744afcb41ccf"
+        },
+        "runs/initial/cube/waypoint_117.json": {
+          "bytes": 19789,
+          "sha256": "f24f8d869170782fe7b14c36a030f0a8e14b058b39a2c181ba9224d6a5d3cbc0"
+        },
+        "runs/initial/cube/waypoint_117.npz": {
+          "bytes": 69761,
+          "sha256": "dcdeba099bfd8516068336aca5bf88c2a67a7a8b1b24c213693fc9bdb9eec404"
+        },
+        "runs/initial/cube/waypoint_118.json": {
+          "bytes": 19824,
+          "sha256": "964e81ba9a438369a69224f24506818f63fc132d323815e6a988e401e72da222"
+        },
+        "runs/initial/cube/waypoint_118.npz": {
+          "bytes": 70439,
+          "sha256": "3be939ec7ddb5fa4752d0d2ee316e0010f99f630d94989956d7e352e9264bb07"
+        },
+        "runs/initial/cube/waypoint_119.json": {
+          "bytes": 19841,
+          "sha256": "35fc80d4732f62b7542e09cc5fe984482246ab115607021c0ac41c77700a90e4"
+        },
+        "runs/initial/cube/waypoint_119.npz": {
+          "bytes": 76253,
+          "sha256": "c4e228e9aa22240a16fafa589d4b14356d33d7999859dd9b6cdd00b2b41ca986"
+        },
+        "runs/initial/cube/waypoint_120.json": {
+          "bytes": 375621,
+          "sha256": "0bda8875f1174b4ade3cf77960083d5893fbf4d223012f719e5d4cdc86b39ede"
+        },
+        "runs/initial/cube/waypoint_120.npz": {
+          "bytes": 175207,
+          "sha256": "9977422b918c0cedee301b135fac500dd5bf16985a277d59931bdd32aeea5cf9"
+        },
+        "runs/initial/cube/waypoint_121.json": {
+          "bytes": 19927,
+          "sha256": "14548a70b4e6607976ad4c14f1a03f525d2881127d855bca8deca1693444f93a"
+        },
+        "runs/initial/cube/waypoint_121.npz": {
+          "bytes": 96090,
+          "sha256": "d4b87ec9a8d024d06941d58448a174ecd4587cf7f548781e5386370d4e75857e"
+        },
+        "runs/initial/cube/waypoint_122.json": {
+          "bytes": 19744,
+          "sha256": "c005de50e7fc005b2900df85367ef99e3afbfe556d6aade6d682d8caad41aa3c"
+        },
+        "runs/initial/cube/waypoint_122.npz": {
+          "bytes": 73503,
+          "sha256": "3085c9f5a75a247f80355288237d53c33bc8ceff8f865144f889d10c2def9277"
+        },
+        "runs/initial/cube/waypoint_123.json": {
+          "bytes": 19749,
+          "sha256": "71f97cfdfc913b3fe67867a92925a989f22ad522c1cf331e0d3f9b9e4e5a5066"
+        },
+        "runs/initial/cube/waypoint_123.npz": {
+          "bytes": 64152,
+          "sha256": "d9837cbee26d91c305484fcf325d239163fbac7e7ce0c828959db5592f6a014d"
+        },
+        "runs/initial/cube/waypoint_124.json": {
+          "bytes": 294779,
+          "sha256": "cf9b7db77acedbf7a6cf692abc51bb0117a78d89da45e2bfb0ae6d0cf2747b1c"
+        },
+        "runs/initial/cube/waypoint_124.npz": {
+          "bytes": 139742,
+          "sha256": "ebabd26fdf2b8865ebce2be35355b59aef286b8f41e226deca54d1b8d2e11b9f"
+        },
+        "runs/initial/cube/waypoint_125.json": {
+          "bytes": 19855,
+          "sha256": "cd39d642ebdd95d59b166a07fc992e5078b64ff007a11a00860e758fe7e04436"
+        },
+        "runs/initial/cube/waypoint_125.npz": {
+          "bytes": 63895,
+          "sha256": "9da0cdb477ea96179cc6cbf75be43cc3b2b61aa3e4cb43ee0303208119f07138"
+        },
+        "runs/initial/cube/waypoint_126.json": {
+          "bytes": 19797,
+          "sha256": "e6067343511dc9b0e4664f608570b62a7cd34d81a2d16d03948e8d98f4c6e30a"
+        },
+        "runs/initial/cube/waypoint_126.npz": {
+          "bytes": 67829,
+          "sha256": "5cdb04a662bbb87521a7596510316de745c249449fb24afc07de8fae443ddb4c"
+        },
+        "runs/initial/cube/waypoint_127.json": {
+          "bytes": 19804,
+          "sha256": "afb659d5cf13aebc27502aea28d66b8b07db67ab255d0aaac1ba2792af7a68ff"
+        },
+        "runs/initial/cube/waypoint_127.npz": {
+          "bytes": 68545,
+          "sha256": "acec02e6e97348830f4e2ea7302bdd307d34ea4682782695cdfe346d90b26d86"
+        },
+        "runs/initial/cube/waypoint_128.json": {
+          "bytes": 719649,
+          "sha256": "346bf00ae138bab5a02ae218d99365e30ce8affc35dcad7c8ebae40243c6f0a3"
+        },
+        "runs/initial/cube/waypoint_128.npz": {
+          "bytes": 169273,
+          "sha256": "03199bafaadb6e4bc620985b307b64694282c484738a48351cd5a7054b5a75ef"
+        },
+        "runs/initial/cube/waypoint_129.json": {
+          "bytes": 19830,
+          "sha256": "b904e3d570450c24e77b1e39682c5c8033e56bb093d3cca7feafa5e57365f34b"
+        },
+        "runs/initial/cube/waypoint_129.npz": {
+          "bytes": 68382,
+          "sha256": "be3bfbdc5e7b960022e6a94aa86a0b52d1d879f2107764fe48cb6de915c23788"
+        },
+        "runs/initial/cube/waypoint_130.json": {
+          "bytes": 19915,
+          "sha256": "7fc8f049778278bbe5f3544dbfa3ba69ff3034235bb95ca827c47afede909551"
+        },
+        "runs/initial/cube/waypoint_130.npz": {
+          "bytes": 68344,
+          "sha256": "43b05adf417dc722cba61ad1419f3598b95a033640b79ac8ca312aa51507bdb1"
+        },
+        "runs/initial/cube/waypoint_131.json": {
+          "bytes": 19683,
+          "sha256": "169e068e371428b0da709a16e9b2665bdf675ef887e6e49fe1c622d48499886a"
+        },
+        "runs/initial/cube/waypoint_131.npz": {
+          "bytes": 71930,
+          "sha256": "46d82bc349e33d47b137c931092b05f8a23d223efd6210e7d50715d2c9f2ebd3"
+        },
+        "runs/initial/cube/waypoint_132.json": {
+          "bytes": 378930,
+          "sha256": "d827dbc1e96def1102cef3a3bfda5472da4475c77f033ea0c035cab7ee92c472"
+        },
+        "runs/initial/cube/waypoint_132.npz": {
+          "bytes": 152970,
+          "sha256": "8e04227726bbd1e6ab16eaa81ccf8cff6b1ecfc98ae8cfe0c7e5717f1e6d7413"
+        },
+        "runs/initial/cube/waypoint_133.json": {
+          "bytes": 19729,
+          "sha256": "7b63819b4a75a723519115f565f2a015fdcb0748a44c1776ed59ef401b7e3ed0"
+        },
+        "runs/initial/cube/waypoint_133.npz": {
+          "bytes": 80001,
+          "sha256": "7c920a25209523d6bded072a6570149fb5f069e873d6b6848351a390d1bb9527"
+        },
+        "runs/initial/cube/waypoint_134.json": {
+          "bytes": 19880,
+          "sha256": "198e17d25938e24843c09f6b9e2f0283d09420e39fbc63832e8bf2c83a9ed21b"
+        },
+        "runs/initial/cube/waypoint_134.npz": {
+          "bytes": 63143,
+          "sha256": "e71f13ae62fbbab79de1757692d7e9b018f885a0ad3ea58cab31449b7f8b1700"
+        },
+        "runs/initial/cube/waypoint_135.json": {
+          "bytes": 19810,
+          "sha256": "d4430ec9aa6d472abdc2e8310d6992d1dabcac2a1c7c511d42a9405aa54a009d"
+        },
+        "runs/initial/cube/waypoint_135.npz": {
+          "bytes": 88157,
+          "sha256": "a55df07261e85061960219184ed601a3cab120cf5a8de5a638c6f2e1b39ad779"
+        },
+        "runs/initial/cube/waypoint_136.json": {
+          "bytes": 381697,
+          "sha256": "e6f19fba8834a5a52923a0c2bfcbbac76b780a48525fc06669d12618f9eb9e49"
+        },
+        "runs/initial/cube/waypoint_136.npz": {
+          "bytes": 157897,
+          "sha256": "9d39c2787aec57b70d2c28ed0190613b9a1bfa7b2972ac51430ccea6d440a6f9"
+        },
+        "runs/initial/cube/waypoint_137.json": {
+          "bytes": 19808,
+          "sha256": "1e0217829fc9f2951c46aace5f01c253d3215f8cf27cfeb973dc77a3f92f1d32"
+        },
+        "runs/initial/cube/waypoint_137.npz": {
+          "bytes": 63982,
+          "sha256": "14f1aec23c90631691cff49a0e4f613f4a67f35650f4926eb30fd2e2d28f5945"
+        },
+        "runs/initial/cube/waypoint_138.json": {
+          "bytes": 19763,
+          "sha256": "f2145262a08766b6d3a4897e4a2b7809087513d48a2ad2cd91d4cf5f9e1055b7"
+        },
+        "runs/initial/cube/waypoint_138.npz": {
+          "bytes": 79272,
+          "sha256": "101b6556352e7bd78bc53439c9cc494cc0ed027e3ed832fd5441278ddf729729"
+        },
+        "runs/initial/cube/waypoint_139.json": {
+          "bytes": 19885,
+          "sha256": "afd5cc10468949b58bfda19fabf955a9c0e0f7662919d2eeddab0fcddda21ed3"
+        },
+        "runs/initial/cube/waypoint_139.npz": {
+          "bytes": 66507,
+          "sha256": "98d0f1d383f8356f9f1f89ac800d56380b1cd54026084fa1833bf1af6c094012"
+        },
+        "runs/initial/cube/waypoint_140.json": {
+          "bytes": 375754,
+          "sha256": "a4ab2657b27642c7ba632bd1d7ede0f052c421bd3ccd824780dc30158dccca4b"
+        },
+        "runs/initial/cube/waypoint_140.npz": {
+          "bytes": 185178,
+          "sha256": "e70f9edf7d386564560630b30c12d56589260f7bcd23b0e9797f52618dfb0f5a"
+        },
+        "runs/initial/cube/waypoint_141.json": {
+          "bytes": 19819,
+          "sha256": "5fbe4c5937e18a820f50cf8684ad1284667cca98921620017381622eb4a0da14"
+        },
+        "runs/initial/cube/waypoint_141.npz": {
+          "bytes": 72716,
+          "sha256": "e4082d81be6e828a451fa519ad0c5cb8db5bfe30c9195f11a3f3e8dd1505601f"
+        },
+        "runs/initial/cube/waypoint_142.json": {
+          "bytes": 19788,
+          "sha256": "ad9b27cdf6ff763310b203c0e0a835dc26adeb7452bb7478b5affb89aa8b0d7b"
+        },
+        "runs/initial/cube/waypoint_142.npz": {
+          "bytes": 72530,
+          "sha256": "e8edb198d8c307003d8042a7fe012961498110912a62228052687af4e4df9a92"
+        },
+        "runs/initial/cube/waypoint_143.json": {
+          "bytes": 19794,
+          "sha256": "74dc3fd96b776ea058917c3a43d1a1ef593dd386ea4bea828b1ff2b0bf8062e4"
+        },
+        "runs/initial/cube/waypoint_143.npz": {
+          "bytes": 72790,
+          "sha256": "c25d331b422d1e12be649c5b6d6c22b9df5b32481f9e6fb3ff2601d11d0e56e8"
+        },
+        "runs/initial/cube/waypoint_144.json": {
+          "bytes": 701298,
+          "sha256": "1dc10a15436f531d1d68eb53a4c574b733a916e1df02c177a8514a39f10d56c3"
+        },
+        "runs/initial/cube/waypoint_144.npz": {
+          "bytes": 187453,
+          "sha256": "a9487ac2664271c6de5d89efee4b9a76354ec5f724fc83410b545c0f4798e801"
+        },
+        "runs/initial/cube/waypoint_145.json": {
+          "bytes": 19723,
+          "sha256": "b3907380b100219345ffa984df13afe9db1a693206e86621b06f7b022934ebc0"
+        },
+        "runs/initial/cube/waypoint_145.npz": {
+          "bytes": 67627,
+          "sha256": "76986a6c4e57e302b26c8c2e6bae5f669b4c4f129c59d06ae9dea2b57842442a"
+        },
+        "runs/initial/cube/waypoint_146.json": {
+          "bytes": 19882,
+          "sha256": "0a290eb6350790f001683ac9fd6ddd4dc5bda07b368001cdd83e9161597dd439"
+        },
+        "runs/initial/cube/waypoint_146.npz": {
+          "bytes": 67600,
+          "sha256": "96b4c26db2a9c88fe58dfe4222d1f06fe3970710ab8bee0aae67a74f63e8e119"
+        },
+        "runs/initial/cube/waypoint_147.json": {
+          "bytes": 19768,
+          "sha256": "c1060bc691f019f42d5980c17c5b79b5d47604f3cbb90b5be54213a1b58bdf7c"
+        },
+        "runs/initial/cube/waypoint_147.npz": {
+          "bytes": 70683,
+          "sha256": "69b3f721b24486078eea1e81df76b31f61bca2525b3ce0f35fcd0f29b87e0885"
+        },
+        "runs/initial/cube/waypoint_148.json": {
+          "bytes": 380282,
+          "sha256": "72097363541c6826a0f87d0e8bce2d0f7fb43d11ddf198b79ef6cbdf65d0c2de"
+        },
+        "runs/initial/cube/waypoint_148.npz": {
+          "bytes": 171152,
+          "sha256": "38e88c175d9d7f2ec84b61d7edcfbf5121c7b5575d1d05cd8732007331da23c7"
+        },
+        "runs/initial/cube/waypoint_149.json": {
+          "bytes": 19892,
+          "sha256": "8f320243f72cf5e1bc6454277ef6e2d32f691b9c64749d483faf8b15f075072e"
+        },
+        "runs/initial/cube/waypoint_149.npz": {
+          "bytes": 126403,
+          "sha256": "0803f5783cd3719aca10c18ace2e417c1521a22fb7272749e0cbe1bbf3cef7c3"
+        },
+        "runs/initial/cube/waypoint_150.json": {
+          "bytes": 19715,
+          "sha256": "b936dd942e74b3244353e19dad39c7d1a0eaf7176f998c6b58c7e4c26bfb2025"
+        },
+        "runs/initial/cube/waypoint_150.npz": {
+          "bytes": 59522,
+          "sha256": "1faeb8b53c892ad37c890dae7904ca7b02e6ecab6fa6da06736a2c457d793505"
+        },
+        "runs/initial/cube/waypoint_151.json": {
+          "bytes": 19786,
+          "sha256": "bc854343ce0cf5421007d866fd03020a59215318bedace9b8800c02aeeb945bf"
+        },
+        "runs/initial/cube/waypoint_151.npz": {
+          "bytes": 116539,
+          "sha256": "e94af897bce59246113a169dde68cf5d226be9a69ba34608436ac45c73235c3f"
+        },
+        "runs/initial/cube/waypoint_152.json": {
+          "bytes": 378250,
+          "sha256": "d8d619acc04f4d3b9c1ba0cea02d8987070a5272daedcfd9db87d28d0cd865ee"
+        },
+        "runs/initial/cube/waypoint_152.npz": {
+          "bytes": 164155,
+          "sha256": "1e246b2d3bab87eb3189d902de69b66bbbd79cd828811f2fe91ec5f522f20b1b"
+        },
+        "runs/initial/cube/waypoint_153.json": {
+          "bytes": 19774,
+          "sha256": "900c6d5e192d32d7cbd7f0c971df05371f583e39bdee4dc75304c51629e81128"
+        },
+        "runs/initial/cube/waypoint_153.npz": {
+          "bytes": 73443,
+          "sha256": "f163a0c6032a7c251ca75fd018d0e238e77dc4f1186c614a0bb04ffd83790d1b"
+        },
+        "runs/initial/cube/waypoint_154.json": {
+          "bytes": 19809,
+          "sha256": "4427d6dce65dfe9305ae9ef9cbad6a21673c728122ebd6f8232a451d5fee36c8"
+        },
+        "runs/initial/cube/waypoint_154.npz": {
+          "bytes": 126706,
+          "sha256": "484c8ad3d8b4271963f138287cd84096c3cf59073091b7e76518bccf529c1112"
+        },
+        "runs/initial/cube/waypoint_155.json": {
+          "bytes": 19863,
+          "sha256": "f14bf1fa21f194f8f6815883c2b5ae186713761979a25f13a6b80015153559a7"
+        },
+        "runs/initial/cube/waypoint_155.npz": {
+          "bytes": 73298,
+          "sha256": "78a7dda76e313439cec3e8ab77b38c74ce67b920ebf97fd70c7c6cc7ab25212a"
+        },
+        "runs/initial/cube/waypoint_156.json": {
+          "bytes": 378176,
+          "sha256": "578d6d83d170a60fa1473dfaeb0f06f85f9bc7b04b017ff8c17351e05784be08"
+        },
+        "runs/initial/cube/waypoint_156.npz": {
+          "bytes": 209091,
+          "sha256": "9479e1d7ffb202eff29e51493edc1fbb0e3b84eac6eb858c87378b285edebd49"
+        },
+        "runs/initial/cube/waypoint_157.json": {
+          "bytes": 19705,
+          "sha256": "52ec5245d5ece1625ffc3870c9b9827f77d5c6713b869943c26275948deec861"
+        },
+        "runs/initial/cube/waypoint_157.npz": {
+          "bytes": 58943,
+          "sha256": "128f62f96023169f231a43ebe2da10175cf91e7250c0c05ccdefc7b513161970"
+        },
+        "runs/initial/cube/waypoint_158.json": {
+          "bytes": 19853,
+          "sha256": "6f35b0b2a29d2b40c1170dde6e0a2c5cac5ce24bb3708fdab80dc9def7d06d6b"
+        },
+        "runs/initial/cube/waypoint_158.npz": {
+          "bytes": 64722,
+          "sha256": "3e911b0b0d900ec518dc67f6137c3c469c01f0dbd7048ae0070cec4f4fef7a1e"
+        },
+        "runs/initial/cube/waypoint_159.json": {
+          "bytes": 19832,
+          "sha256": "4453139f09db43c4dced9903541cdf4770ced49a25856f1c91207aa0abc71d13"
+        },
+        "runs/initial/cube/waypoint_159.npz": {
+          "bytes": 72362,
+          "sha256": "272a881c57d3a41c86e0dbf633dc229bd199b4227ae1ee43db68fd924e1a65e1"
+        },
+        "runs/initial/cube/waypoint_160.json": {
+          "bytes": 714677,
+          "sha256": "9088cf77cfb680fa403991eb8c65cf98e747f6923519057f2587b5bb15e814ef"
+        },
+        "runs/initial/cube/waypoint_160.npz": {
+          "bytes": 277084,
+          "sha256": "9c23e88c42c458b2a517c044efd2dfd97289c3a9cdbae2c3794bdefe84e037d8"
+        },
+        "runs/initial/cube/waypoint_161.json": {
+          "bytes": 19700,
+          "sha256": "f87b0014a245925e8249ff27216552e903eab3f476e57519851d150a0d052b86"
+        },
+        "runs/initial/cube/waypoint_161.npz": {
+          "bytes": 82354,
+          "sha256": "33a5fd8738265083f4c18d5d74839948f8b7d547f819f885a6206408c4f6ae5c"
+        },
+        "runs/initial/cube/waypoint_162.json": {
+          "bytes": 19839,
+          "sha256": "8d20ce63cc7bf9a8f922eca02763c4177e099f6b2a6c6dff7e192f3ab89cc876"
+        },
+        "runs/initial/cube/waypoint_162.npz": {
+          "bytes": 64773,
+          "sha256": "cf23bca38faeb9473b1a9e59915a250c135337fe9a8af5b373deafbd630737a1"
+        },
+        "runs/initial/cube/waypoint_163.json": {
+          "bytes": 19742,
+          "sha256": "da2ab4601247c434b80e8e187b29b3cbf9fac4ed06f5510559d70bd682bbd00f"
+        },
+        "runs/initial/cube/waypoint_163.npz": {
+          "bytes": 69006,
+          "sha256": "5c2c2a682e33b8085bd91c429405de0d435b50c5b3fb4ec1a6c234cb246eb421"
+        },
+        "runs/initial/cube/waypoint_164.json": {
+          "bytes": 375684,
+          "sha256": "9269ab423d9e7b9c0bbdddc6653dfcae6377a6807192548cad98d46099295d7a"
+        },
+        "runs/initial/cube/waypoint_164.npz": {
+          "bytes": 173652,
+          "sha256": "e5815c8d2a93b88b21831c52fc98034c7d767ae2f9e302cc7660f7a33b520a34"
+        },
+        "runs/initial/cube/waypoint_165.json": {
+          "bytes": 19771,
+          "sha256": "7352a389eb13726c57e8718e81cded7c7288a20a1c88b2d6319ad0d5903e8fbb"
+        },
+        "runs/initial/cube/waypoint_165.npz": {
+          "bytes": 73924,
+          "sha256": "4d653822d5a6083579c50de25cb8be72e25926d288bc3cb28576557c9b5f789c"
+        },
+        "runs/initial/cube/waypoint_166.json": {
+          "bytes": 19911,
+          "sha256": "fa2f43af696297dc593976d800917a757cef2cc453a69939e6c0e11a88823914"
+        },
+        "runs/initial/cube/waypoint_166.npz": {
+          "bytes": 99767,
+          "sha256": "2fd58b701d1fddf64c35983bef966833179e6e53557516a13b3056b3516fdc79"
+        },
+        "runs/initial/cube/waypoint_167.json": {
+          "bytes": 19801,
+          "sha256": "1b60dd021f358858b18438ce5d90f8e2dc31177adecad4dfefb25161bfca9331"
+        },
+        "runs/initial/cube/waypoint_167.npz": {
+          "bytes": 70600,
+          "sha256": "90e6182341480b61cba6253bb67baf4021051a62091f95237cadefacb4d49a2f"
+        },
+        "runs/initial/cube/waypoint_168.json": {
+          "bytes": 378077,
+          "sha256": "0fbd929099ab692a8f376775ac4c15c21defd099f168233e7ae0f652588bb647"
+        },
+        "runs/initial/cube/waypoint_168.npz": {
+          "bytes": 159155,
+          "sha256": "b7d9eee7fe9ebf1aaa00bd11acb69c2bef85c163c88b9521f60d758fc6d86f6e"
+        },
+        "runs/initial/cube/waypoint_169.json": {
+          "bytes": 19756,
+          "sha256": "79845beec3e4e3d233dc9f612b6a29e16c31cbf835c0e457dd8138f6023fb899"
+        },
+        "runs/initial/cube/waypoint_169.npz": {
+          "bytes": 82882,
+          "sha256": "33e3afe630cff35e939f67f62540fda38f1e248947b7b68069af87a6c43ad772"
+        },
+        "runs/initial/cube/waypoint_170.json": {
+          "bytes": 19931,
+          "sha256": "8b84c8c4f9a944cb632da6b4f416532180ded1ecde1be7ed114a094ad517acf0"
+        },
+        "runs/initial/cube/waypoint_170.npz": {
+          "bytes": 70446,
+          "sha256": "75c9ddf1d03614f5741f4e84bbf349e9edc0547993803dbd7be3bf239faded0a"
+        },
+        "runs/initial/cube/waypoint_171.json": {
+          "bytes": 19806,
+          "sha256": "ae44742f96608f33d852d60ae60aefce0aaa282071a576a586a3b800c6e234f2"
+        },
+        "runs/initial/cube/waypoint_171.npz": {
+          "bytes": 87724,
+          "sha256": "9034b367d8b54adc1b642f3b316094483c0fb0a2efba6c24c80c143efb333cb8"
+        },
+        "runs/initial/cube/waypoint_172.json": {
+          "bytes": 378413,
+          "sha256": "4fd90b5afdb6c58bb8f57611b4c8680215766fae3970a0b06e7ee8c7c36bb760"
+        },
+        "runs/initial/cube/waypoint_172.npz": {
+          "bytes": 156872,
+          "sha256": "b4de62239e251a58392210d66d9b92171988e8f6bfe05e3ff69ab879f2be57fa"
+        },
+        "runs/initial/cube/waypoint_173.json": {
+          "bytes": 19795,
+          "sha256": "fa68f1db32971c9ff6249bb3eaf63a67afffa0f33cfe92c913a8f79efb8e2e5a"
+        },
+        "runs/initial/cube/waypoint_173.npz": {
+          "bytes": 67891,
+          "sha256": "bbeeed0cf0435fc43a074f0e88dc678b6c26c0d96a944aa4d4ad21342627187e"
+        },
+        "runs/initial/cube/waypoint_174.json": {
+          "bytes": 19818,
+          "sha256": "a7f045eb7842dca62634f57af071c2f084936f9e0f7b86cd9dc8fb406a2edfd1"
+        },
+        "runs/initial/cube/waypoint_174.npz": {
+          "bytes": 73999,
+          "sha256": "1e2ff180b23da47ec8439d165ccd836319a4d3fc33603f4b353b0bafa9d9bedd"
+        },
+        "runs/initial/cube/waypoint_175.json": {
+          "bytes": 19789,
+          "sha256": "6b7b2aed8a326aefa5a28a4f91dbf1122699c55492d638ceca9d3b0b71fd383b"
+        },
+        "runs/initial/cube/waypoint_175.npz": {
+          "bytes": 62885,
+          "sha256": "e6222df545cba1b12065ead917a7fb0fe9c07d6237446c2c6da2c00229c99073"
+        },
+        "runs/initial/cube/waypoint_176.json": {
+          "bytes": 705602,
+          "sha256": "dd4d67b41e0ce0413d5ff72992971adb56123ee1dc84ea65d398774442966e58"
+        },
+        "runs/initial/cube/waypoint_176.npz": {
+          "bytes": 159396,
+          "sha256": "8800e026cf717f7bd2fd82d15dd2ba32da8bb25b30d044573124e33e64bce9cb"
+        },
+        "runs/initial/cube/waypoint_177.json": {
+          "bytes": 19891,
+          "sha256": "dc117820088d7453dd1cc36ba4ee40150a69fa3d3306e4e445823371e2360f80"
+        },
+        "runs/initial/cube/waypoint_177.npz": {
+          "bytes": 78224,
+          "sha256": "7f9a1633d0b7954eb4049eae9dbd3b85d2a08b37dd03996d4430462879dcab80"
+        },
+        "runs/initial/cube/waypoint_178.json": {
+          "bytes": 19803,
+          "sha256": "c81ffcc5521098cf08182c3a117e627138488ef35b8e7c9c427a2b3f553e1842"
+        },
+        "runs/initial/cube/waypoint_178.npz": {
+          "bytes": 73783,
+          "sha256": "d527ed17a2c33ef6c2edb6d64a7107b16a8cf2bacdfeff9c3ebf5216c2060163"
+        },
+        "runs/initial/cube/waypoint_179.json": {
+          "bytes": 19803,
+          "sha256": "8b064eb5c90bc17d1bed4ab8d3ca69341f4058905dabbab7f78d6fc250d3e6dd"
+        },
+        "runs/initial/cube/waypoint_179.npz": {
+          "bytes": 126579,
+          "sha256": "92a45f24c26b6519d079dc26eaf636ba745d29f13f204c45f0f941e12d2bf27a"
+        },
+        "runs/initial/cube/waypoint_180.json": {
+          "bytes": 376749,
+          "sha256": "73e059243b75510c1ec386c56650dea4dadd09d6af01c6304ab7977527045a51"
+        },
+        "runs/initial/cube/waypoint_180.npz": {
+          "bytes": 232191,
+          "sha256": "caf733df1f1b611bd2fd2e4187af29c49a5954bb6ac4519d51038ab9c5f0b14c"
+        },
+        "runs/initial/cube/waypoint_181.json": {
+          "bytes": 19667,
+          "sha256": "31bd451e4596ce571df3e1a650decd290e9703accb603b214f56c62b9452337e"
+        },
+        "runs/initial/cube/waypoint_181.npz": {
+          "bytes": 61967,
+          "sha256": "ba8a6f1c132e658a2f87b505413f2d25dbb816554a92fd489044737bcc14efa0"
+        },
+        "runs/initial/cube/waypoint_182.json": {
+          "bytes": 19839,
+          "sha256": "308a74f89ea9385be9324c836b8631666cc31e7e0fc648d27b365da64b07de27"
+        },
+        "runs/initial/cube/waypoint_182.npz": {
+          "bytes": 68397,
+          "sha256": "b1844384eb960de6f8e8d48cd55e7926a7525ff806ea44703ef2f8c06b4423b8"
+        },
+        "runs/initial/cube/waypoint_183.json": {
+          "bytes": 19757,
+          "sha256": "a21cd021d66bdad405aa15c6e50a07b2d521caaac73803a2d5fc123d9ea0b650"
+        },
+        "runs/initial/cube/waypoint_183.npz": {
+          "bytes": 69089,
+          "sha256": "9fb64c2903c9a7a3ab8f0ea8fbd154b1ba2ec53d11307e3a124abd508a813217"
+        },
+        "runs/initial/cube/waypoint_184.json": {
+          "bytes": 376474,
+          "sha256": "fe374a085a7d05fca87cd32460b49ad3f1af0d07c86b63c9631e211dcd4d69a0"
+        },
+        "runs/initial/cube/waypoint_184.npz": {
+          "bytes": 165037,
+          "sha256": "1ceae07f593d7e0eb0367f7e3cc30f5f5886ec8b99b922d0a15b10db0f891581"
+        },
+        "runs/initial/cube/waypoint_185.json": {
+          "bytes": 19844,
+          "sha256": "3a9c6680c61a3ff9fdedbe12c9c8e4e18f709eeea3cdb0f21b62a0a9242f1cc4"
+        },
+        "runs/initial/cube/waypoint_185.npz": {
+          "bytes": 73881,
+          "sha256": "12da6840dd924c74b0504bc74ebadef1ddc1b411d16d6956286708a627644bf9"
+        },
+        "runs/initial/cube/waypoint_186.json": {
+          "bytes": 19782,
+          "sha256": "e0d0e946c4e75b28d98fb1a4772e620a66f81c66a4c7e09fe612a0c55b444b8d"
+        },
+        "runs/initial/cube/waypoint_186.npz": {
+          "bytes": 71733,
+          "sha256": "342462b13dfe5b6289a9b8633738da81338d68dd5b48cb412b9238dc8b3d9e5a"
+        },
+        "runs/initial/cube/waypoint_187.json": {
+          "bytes": 19701,
+          "sha256": "6cefcacca543fa81319e5f623bb742fdae95b1be560af5815fed0101afc4eecf"
+        },
+        "runs/initial/cube/waypoint_187.npz": {
+          "bytes": 70167,
+          "sha256": "8241c3b97277644128cba20f059b8b000a1bfb33605a46e1066b2d115bc17905"
+        },
+        "runs/initial/cube/waypoint_188.json": {
+          "bytes": 379166,
+          "sha256": "f4925f1f21efbb33d5df452fb602a14a57d55fb68b23b8f16bd566ea178cd149"
+        },
+        "runs/initial/cube/waypoint_188.npz": {
+          "bytes": 305525,
+          "sha256": "80fbb675094320e197fe197adf5f15d4d1c76a845b09ddf8c59d9b52966ceb82"
+        },
+        "runs/initial/cube/waypoint_189.json": {
+          "bytes": 19734,
+          "sha256": "1d0b49bb05e6996fd5dccb91d757d535ecdf80b0c806b9040b0e19c45f1d989c"
+        },
+        "runs/initial/cube/waypoint_189.npz": {
+          "bytes": 75380,
+          "sha256": "388151db607fd0db7416f94f981a4170d4e83ba0d3153878e596ded4b80a66ed"
+        },
+        "runs/initial/cube/waypoint_190.json": {
+          "bytes": 19820,
+          "sha256": "7276b7aeb84fcb49b2efe2910f409fae47d4cbd66fec82fda9358d6911647e07"
+        },
+        "runs/initial/cube/waypoint_190.npz": {
+          "bytes": 85675,
+          "sha256": "fef783d68383c03a11e039f7ab7b6933b5561c640c889ad0a79d3fec45b5f75a"
+        },
+        "runs/initial/cube/waypoint_191.json": {
+          "bytes": 19795,
+          "sha256": "265ba4208dc664ffcc5606fb9d98a2c7d8c94e8459711c5e03daf51776edb400"
+        },
+        "runs/initial/cube/waypoint_191.npz": {
+          "bytes": 78362,
+          "sha256": "11328e961852b9f7bc3a35909304d2cf6b97cddf9d42b841931587f26cd41aed"
+        },
+        "runs/initial/cube/waypoint_192.json": {
+          "bytes": 711533,
+          "sha256": "a53d4ce0653230e049c0ea69788965348581ab0c68c207d144a6de5bb53b41cf"
+        },
+        "runs/initial/cube/waypoint_192.npz": {
+          "bytes": 175080,
+          "sha256": "a3bb867b37d18407f2fa61730b6a9f9afc2eb9615199fc2520451b4a6b3cf21e"
+        },
+        "runs/initial/cube/waypoint_193.json": {
+          "bytes": 19798,
+          "sha256": "f9f0e20a46284650e07846793449852789aabc027c4b1ec99c2b8a94b209c617"
+        },
+        "runs/initial/cube/waypoint_193.npz": {
+          "bytes": 65433,
+          "sha256": "64c49200a059832ec0aa752114bb33fba4d058acb406b654ef62c1399c9f8338"
+        },
+        "runs/initial/cube/waypoint_194.json": {
+          "bytes": 19752,
+          "sha256": "d0c8480ca9b9e752884245c1445db9e97115093ae5236a94f0ad007456efeb68"
+        },
+        "runs/initial/cube/waypoint_194.npz": {
+          "bytes": 67735,
+          "sha256": "ea28bd9a972ca9b0afd729db09710f3af9ec2b088d51dc34fa58bf1509f152c1"
+        },
+        "runs/initial/cube/waypoint_195.json": {
+          "bytes": 19789,
+          "sha256": "5227c88bab186023e6eec53f06822d74d8756b50c0f45874d9e6f1f6a14fd3fd"
+        },
+        "runs/initial/cube/waypoint_195.npz": {
+          "bytes": 67456,
+          "sha256": "33dc9094b6f619d741d28283807689dc456117c1d7148393398b443751364390"
+        },
+        "runs/initial/cube/waypoint_196.json": {
+          "bytes": 380908,
+          "sha256": "54e9b88651246f179d9292aca5da770ac7f54a21230e4554ecc6be7083b817b6"
+        },
+        "runs/initial/cube/waypoint_196.npz": {
+          "bytes": 157127,
+          "sha256": "7a4a2b4b17744bd3490964063cfdd498651fd37b56fda5da9b5fa1468aeea67f"
+        },
+        "runs/initial/cube/waypoint_197.json": {
+          "bytes": 19877,
+          "sha256": "b9e7dc1b6bab055f1cc948edd30777c4c68ef440d2b9fbfb19f15d97ced11d67"
+        },
+        "runs/initial/cube/waypoint_197.npz": {
+          "bytes": 64023,
+          "sha256": "fccd35ad69d50d3c19fde1aa9d7dd275b8afbba278daf022c3b90f819a7e2119"
+        },
+        "runs/initial/cube/waypoint_198.json": {
+          "bytes": 19811,
+          "sha256": "cd061d4f60b3f9ef8180995e04bce450cc6fe28a501b6de7362ebb9afde5298f"
+        },
+        "runs/initial/cube/waypoint_198.npz": {
+          "bytes": 125953,
+          "sha256": "857862c363f56e48a9bac85c56b46179c960a5e3e7112c55a8c58defc01e6501"
+        },
+        "runs/initial/cube/waypoint_199.json": {
+          "bytes": 19806,
+          "sha256": "2f816b1dd72385dd4f52504e0def25b2681adb7bead0e10bee849db89846bd7b"
+        },
+        "runs/initial/cube/waypoint_199.npz": {
+          "bytes": 63142,
+          "sha256": "3f29432e0f50355655419c78b4e7fe058d7cb64afc75692b377eb8392484b03a"
+        },
+        "runs/initial/cube/waypoint_200.json": {
+          "bytes": 373583,
+          "sha256": "92fed14919d9849dd2cbdd5f35247f000363b188edec7273dd76c81081d339aa"
+        },
+        "runs/initial/cube/waypoint_200.npz": {
+          "bytes": 188393,
+          "sha256": "2acb43f18cff67ae15a48dfe2a2874c29c69b41eb74ca1d5fa6f18c3ffc3c357"
+        },
+        "runs/initial/cube/waypoint_201.json": {
+          "bytes": 19845,
+          "sha256": "e6d2a7131495fa18c71037a1a68082b00904ea2cd0491e5fc29c11861fa05d65"
+        },
+        "runs/initial/cube/waypoint_201.npz": {
+          "bytes": 66616,
+          "sha256": "670dad13236d4a42110055c4c64fac662b005ff46586924ea25d94a406fad750"
+        },
+        "runs/initial/cube/waypoint_202.json": {
+          "bytes": 19930,
+          "sha256": "7a5db562c7a6cfe20f116710439b9658375aeceac98f48c82bb39d7987a0ef03"
+        },
+        "runs/initial/cube/waypoint_202.npz": {
+          "bytes": 69402,
+          "sha256": "3c73566c69cf97976d425101b3d0abe193a959b3eae2274957d2bfc4d5808379"
+        },
+        "runs/initial/cube/waypoint_203.json": {
+          "bytes": 19803,
+          "sha256": "7dd5bb3afb3345ad4b6c34bfd93d5192356b1c39182f26b13936f7c3cb3348e2"
+        },
+        "runs/initial/cube/waypoint_203.npz": {
+          "bytes": 73904,
+          "sha256": "de02dbecacb3d19d9c4674faa7f58ec2733f097631d0c2ec396c8aabc740cd4e"
+        },
+        "runs/initial/cube/waypoint_204.json": {
+          "bytes": 380882,
+          "sha256": "113f557c3fdb8eb72dadb0dda3240e33c4b6e8604c262f567597e11b3ba9b2e7"
+        },
+        "runs/initial/cube/waypoint_204.npz": {
+          "bytes": 155539,
+          "sha256": "930b5e6e15210d1d6696cb7df8bcb17959372ef58192146ec38ba32ce58653f4"
+        },
+        "runs/initial/cube/waypoint_205.json": {
+          "bytes": 19742,
+          "sha256": "55771dd1b5d6e08de35505d05524c630b994e2c353b434fe93215472c8b61e6e"
+        },
+        "runs/initial/cube/waypoint_205.npz": {
+          "bytes": 126425,
+          "sha256": "4d60ed7f4ffde9af8b628b5d2cbd713cba45ebe6b63b7ee7d45950a6aa11bb35"
+        },
+        "runs/initial/cube/waypoint_206.json": {
+          "bytes": 19766,
+          "sha256": "f46dd5b01c9902d58a6d91155fec91f1d18b9edd114bdf58bcb79868d1f1968c"
+        },
+        "runs/initial/cube/waypoint_206.npz": {
+          "bytes": 66185,
+          "sha256": "de96403e742c2884af600b1f68ba1bfc51bed160f9437024ddb21f42731d0a97"
+        },
+        "runs/initial/cube/waypoint_207.json": {
+          "bytes": 19908,
+          "sha256": "c47c1f96cf40e5f1f2ad37dd3334a8db1d44c4e22c9b7c6c69971793dd740074"
+        },
+        "runs/initial/cube/waypoint_207.npz": {
+          "bytes": 65495,
+          "sha256": "469920a341cb482d506aff77ed20778fa27ca1edc7d6621903f3b0d0ac878395"
+        },
+        "runs/initial/cube/waypoint_208.json": {
+          "bytes": 713525,
+          "sha256": "abd7fe4da2c8c9bf456dff86670da82aad51c187c390c3563d6237050cd228dd"
+        },
+        "runs/initial/cube/waypoint_208.npz": {
+          "bytes": 159038,
+          "sha256": "90ad28ddc7ce61ba92abd969adafe4e3f244e4f082359d9aa902293704967861"
+        },
+        "runs/initial/cube/waypoint_209.json": {
+          "bytes": 19844,
+          "sha256": "5ba58d3d80693c6199a40920f66c54e896c66989839b774fe989f4072af8fc53"
+        },
+        "runs/initial/cube/waypoint_209.npz": {
+          "bytes": 126328,
+          "sha256": "f4e98511949247d5c763ce012992d348ab7bb0a49f050ae74475f10f752bf79e"
+        },
+        "runs/initial/cube/waypoint_210.json": {
+          "bytes": 19771,
+          "sha256": "18dbd6cace4b98ec225e6caca2e9988c589d93cc6ca75abd74821732be5e37b3"
+        },
+        "runs/initial/cube/waypoint_210.npz": {
+          "bytes": 121534,
+          "sha256": "90718a5465a5c514c007bb6d6d6ddf84164ed402f7cb57f5afe281d3f85cfc24"
+        },
+        "runs/initial/cube/waypoint_211.json": {
+          "bytes": 19763,
+          "sha256": "533949c574cb15dd9b899e585e6610ad739258620b23b2270b2b15c4de74e1a7"
+        },
+        "runs/initial/cube/waypoint_211.npz": {
+          "bytes": 69275,
+          "sha256": "bfdb415afaf7d955a28696336b16ea77eecd73581243c4eab2ec95431cc45c5d"
+        },
+        "runs/initial/cube/waypoint_212.json": {
+          "bytes": 379050,
+          "sha256": "619c382579055eff73e26e75bf29feb35f361bf5a66af6b2e7b1a68ac3cbe90e"
+        },
+        "runs/initial/cube/waypoint_212.npz": {
+          "bytes": 170155,
+          "sha256": "14ba2b55f2ebd0400822c97d02b3f62414b7f8b3c11e0a7139c13d59956e564a"
+        },
+        "runs/initial/cube/waypoint_213.json": {
+          "bytes": 19790,
+          "sha256": "f3d7d63b48bc963e1507ce8ccc711b7ed68404d92a08b6f4b8e78bb35987934e"
+        },
+        "runs/initial/cube/waypoint_213.npz": {
+          "bytes": 69701,
+          "sha256": "ddd2edaf169f6b550fe2a25d3c35a5074ec518927e229ac183875f0a3a6b0993"
+        },
+        "runs/initial/cube/waypoint_214.json": {
+          "bytes": 19769,
+          "sha256": "ce62e1067ec9588bcf10a9fbcd33774ccfdd49c1a2bbad1638be6b625112abcb"
+        },
+        "runs/initial/cube/waypoint_214.npz": {
+          "bytes": 60988,
+          "sha256": "449319d79d4d45f7233697aac168ef1a6a1788b6e38e70cd94d03f2105ef0b36"
+        },
+        "runs/initial/cube/waypoint_215.json": {
+          "bytes": 19741,
+          "sha256": "884322d009688895846e237faa615785d9fecb67c9c2bb7a5d05539ff3513ca9"
+        },
+        "runs/initial/cube/waypoint_215.npz": {
+          "bytes": 68521,
+          "sha256": "61ac66820127c15e0f7c910f7a875205c605af09ecc66fcf79c11431b5d9ee0d"
+        },
+        "runs/initial/cube/waypoint_216.json": {
+          "bytes": 381390,
+          "sha256": "67b85967c5a9e335dc24f1c0800cb33e84ba6c8c566f2311b353cfbda1fb7788"
+        },
+        "runs/initial/cube/waypoint_216.npz": {
+          "bytes": 301503,
+          "sha256": "915610cc9741a7426b153427c291b724aed084847b51dab85f3167d52683765d"
+        },
+        "runs/initial/cube/waypoint_217.json": {
+          "bytes": 19774,
+          "sha256": "54fcba3ad88e0d7cbca14d35fce074613945ead73c6dbe4141b2fae19661cca7"
+        },
+        "runs/initial/cube/waypoint_217.npz": {
+          "bytes": 72133,
+          "sha256": "f06da3449962b5c9281d47cdaef9e93910050e22f8c7f9982e06349912aa3d14"
+        },
+        "runs/initial/cube/waypoint_218.json": {
+          "bytes": 19790,
+          "sha256": "4866cc30160af5415509f77eea9b30b73bd6582f0dc353e3a1dafb6edd83dabf"
+        },
+        "runs/initial/cube/waypoint_218.npz": {
+          "bytes": 64982,
+          "sha256": "08c5829c5d83a895c3855a71de6dfb5e820b177a553063e283727decb7f207f3"
+        },
+        "runs/initial/cube/waypoint_219.json": {
+          "bytes": 19845,
+          "sha256": "3aa619fc6441f2b6cbca6395aac98f43159b2486b7b404555ee876673825a4f9"
+        },
+        "runs/initial/cube/waypoint_219.npz": {
+          "bytes": 62966,
+          "sha256": "296245188c272552e3576c18cfea27bd5dc4d2b58fc3101a8369cc673809114f"
+        },
+        "runs/initial/cube/waypoint_220.json": {
+          "bytes": 381626,
+          "sha256": "7ff219646e70ff59c5545045eacff1e1af5ea885cea531df83c4ba14ef46abe8"
+        },
+        "runs/initial/cube/waypoint_220.npz": {
+          "bytes": 153418,
+          "sha256": "0139b06b77618fac5eb8c03c55eabd1a9c39d5d4a0f96ffab188c4f569dceb13"
+        },
+        "runs/initial/cube/waypoint_221.json": {
+          "bytes": 19785,
+          "sha256": "63a2438fce77dff050ed727f81218424463c47c43c7986f22f88e3def8cbe049"
+        },
+        "runs/initial/cube/waypoint_221.npz": {
+          "bytes": 70627,
+          "sha256": "ee994211ff5fbc866966d30af5c9a5950a9c9c8dcac77553ffaf7e54b3d7cc23"
+        },
+        "runs/initial/cube/waypoint_222.json": {
+          "bytes": 19839,
+          "sha256": "179209fbe4aca38a3313d17a0a1efa907370a776542d819d1fd21c800d61e97e"
+        },
+        "runs/initial/cube/waypoint_222.npz": {
+          "bytes": 72603,
+          "sha256": "42129c14c985bd934946b97ee08b949cccacf6277aac8436dd95cd293c93a8b4"
+        },
+        "runs/initial/cube/waypoint_223.json": {
+          "bytes": 19800,
+          "sha256": "366351d281b48190a9b829fe0c4baf906cb4154dc18e05e3818854ea6efff4a7"
+        },
+        "runs/initial/cube/waypoint_223.npz": {
+          "bytes": 62801,
+          "sha256": "40497c4cd61aff392a86bbd588f3f7e3793c3c1fd847706c2c17fa9932f82e06"
+        },
+        "runs/initial/cube/waypoint_224.json": {
+          "bytes": 720229,
+          "sha256": "9db1198013b9fcaf8e9c3c6d961e3a4d9a35f09d5db79e72d0c715c1f08834ad"
+        },
+        "runs/initial/cube/waypoint_224.npz": {
+          "bytes": 165715,
+          "sha256": "89bb3a8746a531a48aabdfedef5cbf1c78fe9575c482f0df5d3bad7899dbd8df"
+        },
+        "runs/initial/cube/waypoint_225.json": {
+          "bytes": 19814,
+          "sha256": "2db38acb4e514dd5429bf80432aa5ef6917584a0346fa8a7e27551e7a3c09e59"
+        },
+        "runs/initial/cube/waypoint_225.npz": {
+          "bytes": 95011,
+          "sha256": "1dba5906d8e4d86b1c6a8f945943cee2a19d47396da98210c79f9a6ad6b02859"
+        },
+        "runs/initial/cube/waypoint_226.json": {
+          "bytes": 19921,
+          "sha256": "a1d34390069a7667fa0aa8d5ea17f9a7b9de7f6fdcdaf39d511c39cef8c43e87"
+        },
+        "runs/initial/cube/waypoint_226.npz": {
+          "bytes": 105398,
+          "sha256": "9c1bbd048eada8488c03e4a5bebce6c5cacef1bcec174ee975c69db5838bda6e"
+        },
+        "runs/initial/cube/waypoint_227.json": {
+          "bytes": 19744,
+          "sha256": "cea24f3f773777fc26ff755d9fd3719cdf63704d80091252758c2cce3107afac"
+        },
+        "runs/initial/cube/waypoint_227.npz": {
+          "bytes": 69011,
+          "sha256": "5aa6d7605a394de9cf58640bf73cb43cc676a3e357d7b589b724eac1511edf64"
+        },
+        "runs/initial/cube/waypoint_228.json": {
+          "bytes": 381124,
+          "sha256": "1ec750e4ec074aa768ec42af77340863bb84d0eca8d5caff4e388ede6d170a38"
+        },
+        "runs/initial/cube/waypoint_228.npz": {
+          "bytes": 305408,
+          "sha256": "597e5e22bc0597d9ac622d8ad19bee1414d64f8f4afcca925c2c563255d4f5fe"
+        },
+        "runs/initial/cube/waypoint_229.json": {
+          "bytes": 19794,
+          "sha256": "adb3839f22d13891f44098ecdad500fcbc738cedfe9b83fbb0c70123a6edfe19"
+        },
+        "runs/initial/cube/waypoint_229.npz": {
+          "bytes": 78419,
+          "sha256": "9028b3fb8ee262a31a85f69eb0bcda00f527738dd277d18bbddd34dbefd6381f"
+        },
+        "runs/initial/cube/waypoint_230.json": {
+          "bytes": 19924,
+          "sha256": "8e71a6a59b76dcd6e456ee9f6828568d9f13f761f6273398577e9f9f134b92f2"
+        },
+        "runs/initial/cube/waypoint_230.npz": {
+          "bytes": 67711,
+          "sha256": "9d34b36df54c9a5dd347db2c05ff6409004f2f536d9424d67692db22531647e8"
+        },
+        "runs/initial/cube/waypoint_231.json": {
+          "bytes": 19700,
+          "sha256": "5087b56d383d4d59b13fd77f78c40f7fa4913319ede4768a75687e3eecf9ff17"
+        },
+        "runs/initial/cube/waypoint_231.npz": {
+          "bytes": 86611,
+          "sha256": "b36287be0b73dceec90a543b12b0b70aabc1754459c726f75f9faae76e7fd6a1"
+        },
+        "runs/initial/cube/waypoint_232.json": {
+          "bytes": 374261,
+          "sha256": "7017e405a0393bf98ff25a204754953a13ec1c3ae418c2836f56e0c1148611f7"
+        },
+        "runs/initial/cube/waypoint_232.npz": {
+          "bytes": 175780,
+          "sha256": "6f5c5a2f08e878567e161206a2d231071c1ef9d7748f2eb0e2351dc33acdee19"
+        },
+        "runs/initial/cube/waypoint_233.json": {
+          "bytes": 19837,
+          "sha256": "ba7a1b8622043774e3d258f90ff2be15dd8e615a06686fe71b1de1adfd9d3a94"
+        },
+        "runs/initial/cube/waypoint_233.npz": {
+          "bytes": 68624,
+          "sha256": "f446e0de9f0c5301d475c548bc392ee371f58789ba9c638b876cbfe72293c417"
+        },
+        "runs/initial/cube/waypoint_234.json": {
+          "bytes": 19782,
+          "sha256": "d3bc042876566ebadaa99279c6f72ddcc9db6f2f1316042468fc23352c2643dc"
+        },
+        "runs/initial/cube/waypoint_234.npz": {
+          "bytes": 70318,
+          "sha256": "e8f8a8fc13658da93ca87682821b032cc35a373fcdbb0b1d9511c5ecb6aaae6b"
+        },
+        "runs/initial/cube/waypoint_235.json": {
+          "bytes": 19715,
+          "sha256": "864840788d48744ae2a707fca9e774ac47f32c1ef9ce32be25285f3b67b1d472"
+        },
+        "runs/initial/cube/waypoint_235.npz": {
+          "bytes": 67419,
+          "sha256": "baa9de17cb20c95a9d45ef9caea29c8637dbdf41e23d51df1a8d88eb63b97938"
+        },
+        "runs/initial/cube/waypoint_236.json": {
+          "bytes": 380754,
+          "sha256": "6bfecec402c05cbb07b45c55e8a647f62cf781d336934abe0c84b05c83874416"
+        },
+        "runs/initial/cube/waypoint_236.npz": {
+          "bytes": 181180,
+          "sha256": "82c29ea7270d8d3634594b8182ddb9a1001c1a8664482b6fb906368e5a7d9f86"
+        },
+        "runs/initial/cube/waypoint_237.json": {
+          "bytes": 19783,
+          "sha256": "fa2728caf81a402ac70e139262ad39db848a390f68a29b343dd8c59612d9d074"
+        },
+        "runs/initial/cube/waypoint_237.npz": {
+          "bytes": 63712,
+          "sha256": "b8efbaf90d3821e25fc04237b55f9f6c2bca48d2823cf96dc152065278284aad"
+        },
+        "runs/initial/cube/waypoint_238.json": {
+          "bytes": 19903,
+          "sha256": "91414517fde2164fcf2a839fbc8c53a20f8170cc64b4c660304d412766e55721"
+        },
+        "runs/initial/cube/waypoint_238.npz": {
+          "bytes": 122079,
+          "sha256": "4de2b9beff59de1715bbeaf9d9d734f4963f3e4e950e8532ef2458915beef3d9"
+        },
+        "runs/initial/cube/waypoint_239.json": {
+          "bytes": 19725,
+          "sha256": "6446e8799f2d3cccb29974b56859e8b9c2e832a58842ea6e2ea16453097a15c4"
+        },
+        "runs/initial/cube/waypoint_239.npz": {
+          "bytes": 69591,
+          "sha256": "ee2e199ae66f1641348bb2679fba83858b395ed97bb17a73fca07ca2936997f7"
+        },
+        "runs/initial/cube/waypoint_240.json": {
+          "bytes": 706935,
+          "sha256": "60d31c1bee106c05e74894ebbd0c9e43376076b3703b567aebe0b1432f31ce5c"
+        },
+        "runs/initial/cube/waypoint_240.npz": {
+          "bytes": 167107,
+          "sha256": "f82e3936bb9df6e80e44a7802daed77384b81a84d0c34f3a8432c50d4212571c"
+        },
+        "runs/initial/cube/waypoint_241.json": {
+          "bytes": 19864,
+          "sha256": "f3415be348e65f4a2693193da46c292fd3645f38f0cc770f63e8b63175a64921"
+        },
+        "runs/initial/cube/waypoint_241.npz": {
+          "bytes": 73660,
+          "sha256": "bd1cbaa265df9d86d37db903f7b78c479c8432ef35c3f5c12ae023b10a964901"
+        },
+        "runs/initial/cube/waypoint_242.json": {
+          "bytes": 19710,
+          "sha256": "c5539197577cbf099bde89a9ecd98cfdbae50c3a2c1172f3da9269addac516a0"
+        },
+        "runs/initial/cube/waypoint_242.npz": {
+          "bytes": 67177,
+          "sha256": "47b93f8f0d179045aeedac0bc3712ee91878a0024ba867080517aa80b8d89231"
+        },
+        "runs/initial/cube/waypoint_243.json": {
+          "bytes": 19900,
+          "sha256": "41aa0debc22e10e1689a84eb72feaed15b8ed7a56b66a2110133a4cbb4d4d67a"
+        },
+        "runs/initial/cube/waypoint_243.npz": {
+          "bytes": 78628,
+          "sha256": "f390c09abef8653423ce6f22b89bf485d262275d5aa6a1c23220d23e31616c59"
+        },
+        "runs/initial/cube/waypoint_244.json": {
+          "bytes": 374497,
+          "sha256": "83083d85d767c948711b40749a0ba806818406f023b4aeed77e76adfe68f1c10"
+        },
+        "runs/initial/cube/waypoint_244.npz": {
+          "bytes": 153967,
+          "sha256": "f25ede8c788fe8417a0a329b3b421a08fbda2b4af64c2762729cffcf7d47c21d"
+        },
+        "runs/initial/cube/waypoint_245.json": {
+          "bytes": 19813,
+          "sha256": "38aae209b6e909e493b2af4f0ebdd1a5043c80e4ea221a7a575241f568384ba1"
+        },
+        "runs/initial/cube/waypoint_245.npz": {
+          "bytes": 77625,
+          "sha256": "44169b8762cfb923598bc11ed7e104f5b7ace995f44f2a3b6a1b5d41a49ee96d"
+        },
+        "runs/initial/cube/waypoint_246.json": {
+          "bytes": 19877,
+          "sha256": "8846f7775c6522460c23b38dfecfddf43e7c97c56ba587471c410e3d5b24b41c"
+        },
+        "runs/initial/cube/waypoint_246.npz": {
+          "bytes": 78686,
+          "sha256": "ef19fbe404cb68b0a61b7de1b3d839c6640a89248ad6558bfea1eab7b3d679e2"
+        },
+        "runs/initial/cube/waypoint_247.json": {
+          "bytes": 19813,
+          "sha256": "ab01f60ae902a0437df8b29c9694d7018eec755253267e4f604aa65853c3eaf3"
+        },
+        "runs/initial/cube/waypoint_247.npz": {
+          "bytes": 80078,
+          "sha256": "934213f5971e535eba5bbb394caac0d852980719c9de050e9dfd0c554c4db7b1"
+        },
+        "runs/initial/cube/waypoint_248.json": {
+          "bytes": 384194,
+          "sha256": "4569fc46936e68de7dfac14362fd1cfbb177f0fa2555c8e35ff0507fe5917d15"
+        },
+        "runs/initial/cube/waypoint_248.npz": {
+          "bytes": 301656,
+          "sha256": "d8552933a44e031b53bf071871e6b11b75f66942c1454b4c41cf50d69fef2ea8"
+        },
+        "runs/initial/cube/waypoint_249.json": {
+          "bytes": 19759,
+          "sha256": "7fa8dd30a057bc2149c185bfc2b3f63d8f4b22dcccfdd57dda2886da4da394e2"
+        },
+        "runs/initial/cube/waypoint_249.npz": {
+          "bytes": 67187,
+          "sha256": "007be46fdcdebe894c4465f89896a8c3c50162b9db0b543337c8da2f7c3441f9"
+        },
+        "runs/initial/cube/waypoint_250.json": {
+          "bytes": 19746,
+          "sha256": "6139433ab9dcb88b5ee1e4e1cd1b711e9d56cbc4eeff8b615c682662bb986a5d"
+        },
+        "runs/initial/cube/waypoint_250.npz": {
+          "bytes": 63862,
+          "sha256": "3b3d75d9011d3cf49883a1efc999ace0a3839e2be5e0cf7250158353e9909836"
+        },
+        "runs/initial/cube/waypoint_251.json": {
+          "bytes": 19769,
+          "sha256": "36689394564035256a32274474bacdf60c9654e91e5b28453e7d0ffd429bb51d"
+        },
+        "runs/initial/cube/waypoint_251.npz": {
+          "bytes": 65645,
+          "sha256": "e94a44e3dbb3f636a20cddabbb4c59df3ccfc22c8c8a5820b9ad4e6e59baf950"
+        },
+        "runs/initial/cube/waypoint_252.json": {
+          "bytes": 375983,
+          "sha256": "4a45cd78e09867d112402dec2f739754199d811f1a59ee5880681454c9cfe3f6"
+        },
+        "runs/initial/cube/waypoint_252.npz": {
+          "bytes": 171196,
+          "sha256": "1ef13446ccfc03bacf2e3e32fa8bf4f7eab5a6a33af04431b45b110279f502f6"
+        },
+        "runs/initial/cube/waypoint_253.json": {
+          "bytes": 19856,
+          "sha256": "d888f121caa5e66b482df96c5afd21df13813724d66d4b329abcd672550fc825"
+        },
+        "runs/initial/cube/waypoint_253.npz": {
+          "bytes": 72389,
+          "sha256": "f24136e9d1ca48294ee0f9de3371562a2270249412f1ad672ecde1ecd1b2bdda"
+        },
+        "runs/initial/cube/waypoint_254.json": {
+          "bytes": 19835,
+          "sha256": "183d3f81f201b6e3a1dea876e09652f45f383f0ff81af2afff3e70296ada1406"
+        },
+        "runs/initial/cube/waypoint_254.npz": {
+          "bytes": 66995,
+          "sha256": "0ab30013a61aa21ac2e103b91f76f54c39fdf5db3987d143b765361c6afee015"
+        },
+        "runs/initial/cube/waypoint_255.json": {
+          "bytes": 19847,
+          "sha256": "0d12568d6eab968ee7ed1fb67d3324433e88d9f2b641045809879fd2e4888036"
+        },
+        "runs/initial/cube/waypoint_255.npz": {
+          "bytes": 126742,
+          "sha256": "9901314e252772aa8e27808e9738879c2bd20cb79a206ccf2b09e912d9e1087b"
+        },
+        "runs/initial/tworoom/keepout_003.json": {
+          "bytes": 195264,
+          "sha256": "bd8311470d74e76d276ffe69b67277919ef5afe63a169b1ffeef5fe10aa8953b"
+        },
+        "runs/initial/tworoom/keepout_003.npz": {
+          "bytes": 32498,
+          "sha256": "ba8168c2502a6485ef0ea6ea19746146701923f0808d5cb42b4c541d1be78a10"
+        },
+        "runs/initial/tworoom/keepout_004.json": {
+          "bytes": 106922,
+          "sha256": "2189358a1e34f3566d9fcf4df653482b135c073069716af7b120d000a8c871d7"
+        },
+        "runs/initial/tworoom/keepout_004.npz": {
+          "bytes": 20004,
+          "sha256": "1bcaaf98d94188da4166a60d17ec505daaef9230a295decb2e2d445a661fb9bf"
+        },
+        "runs/initial/tworoom/keepout_007.json": {
+          "bytes": 192715,
+          "sha256": "ba85710956b6420a3c17ddc6156ee226c47246c6123ccecec39da15042b0b9b8"
+        },
+        "runs/initial/tworoom/keepout_007.npz": {
+          "bytes": 27726,
+          "sha256": "142b3a83a3b5122910e91a8c02657d9e0d4d5ec4a239f823d56c091158e7d1b8"
+        },
+        "runs/initial/tworoom/keepout_011.json": {
+          "bytes": 194535,
+          "sha256": "c14d53f5163110e1ce3dcf7c874501dfc8474cbaa5878c88f841cc67fd7a4a04"
+        },
+        "runs/initial/tworoom/keepout_011.npz": {
+          "bytes": 29019,
+          "sha256": "146fee1a3655dd53859bc6ca20e4f474cbd6a9275ba84c45dc0462643dc4599c"
+        },
+        "runs/initial/tworoom/keepout_012.json": {
+          "bytes": 105386,
+          "sha256": "b77777ef4b625084409f1ffcee98266db88b5204d7ba16b302367447a1eb40b6"
+        },
+        "runs/initial/tworoom/keepout_012.npz": {
+          "bytes": 19980,
+          "sha256": "4e24babbac2fbf415283ea91774d62ccf01d4221a0475a430e1596763bc4aaba"
+        },
+        "runs/initial/tworoom/keepout_013.json": {
+          "bytes": 195561,
+          "sha256": "eaceab0aef227880bca3343cffcf17b85e81fcca2a4c146bacb605ea43822aca"
+        },
+        "runs/initial/tworoom/keepout_013.npz": {
+          "bytes": 32723,
+          "sha256": "d544ef00c2ffdc1bb90f708cb92b5a8fa1e0256afa97343bbb979b135fbfb4df"
+        },
+        "runs/initial/tworoom/keepout_014.json": {
+          "bytes": 107338,
+          "sha256": "d35714f4ab058345ee9685172941a58119e05566b2bcca42168884c1bf614833"
+        },
+        "runs/initial/tworoom/keepout_014.npz": {
+          "bytes": 10700,
+          "sha256": "935ad80de088ef9456b3da6dd087dfecbb3cd1f548add28cd4e7fd31b49392be"
+        },
+        "runs/initial/tworoom/keepout_018.json": {
+          "bytes": 106676,
+          "sha256": "7f8f94dda69917c13203618dc350db3359800d2cf361b5141c5e4aa9d842859f"
+        },
+        "runs/initial/tworoom/keepout_018.npz": {
+          "bytes": 17550,
+          "sha256": "8fbf7d0c34e4a28a8dae0367d5fe0e55afe9167d96abe259e7beae86cbc13f22"
+        },
+        "runs/initial/tworoom/keepout_020.json": {
+          "bytes": 107576,
+          "sha256": "649bd811b33df29ff5b8f0fa6db75993b87d95dad751a2d2c8c5a87b911496e4"
+        },
+        "runs/initial/tworoom/keepout_020.npz": {
+          "bytes": 15469,
+          "sha256": "417b80687f651282fb83a6aa89085c105053d693d56578238266ec8b212f654f"
+        },
+        "runs/initial/tworoom/keepout_021.json": {
+          "bytes": 194373,
+          "sha256": "f7e850e8c4190afb9d62c84eee90e41bf9ceec3d47a06142ee031cc8b736223f"
+        },
+        "runs/initial/tworoom/keepout_021.npz": {
+          "bytes": 31338,
+          "sha256": "bd31c8345569a4cf89042a2d7088611f00c63b034b41e75c1e33f93230159234"
+        },
+        "runs/initial/tworoom/keepout_022.json": {
+          "bytes": 105749,
+          "sha256": "74823cf64d6335d97c2b18cb58ac598db19eb2de5b3d2d9e3d60ef1ff19a5135"
+        },
+        "runs/initial/tworoom/keepout_022.npz": {
+          "bytes": 17563,
+          "sha256": "efe3d579a243f6ddd714c4c9ab6bc43ad3c898ecf2307fbe30c371d3cdb6e673"
+        },
+        "runs/initial/tworoom/keepout_029.json": {
+          "bytes": 193433,
+          "sha256": "400cb3a06c5cdae1a8f1bb7fd91521fc5f6b51f7447be65a4f9058cb82004337"
+        },
+        "runs/initial/tworoom/keepout_029.npz": {
+          "bytes": 26581,
+          "sha256": "cdfd4d44cc01dba2499026d56d2bd7922438feef66636ebdd39c15f081e2e19e"
+        },
+        "runs/initial/tworoom/keepout_035.json": {
+          "bytes": 107594,
+          "sha256": "0ef97a0ca2bd4e01ef78e490dd29f6738809b170ae7fd07a6d772cd88f47c5e6"
+        },
+        "runs/initial/tworoom/keepout_035.npz": {
+          "bytes": 16636,
+          "sha256": "a7244de84d87eef189224a11d10b57a1e8f45eb5732b9bec18633de54edc9713"
+        },
+        "runs/initial/tworoom/keepout_043.json": {
+          "bytes": 193921,
+          "sha256": "ada05edfdc675a41c5ece0f4705dacbeebb1ed16bebde5314336076938ba4753"
+        },
+        "runs/initial/tworoom/keepout_043.npz": {
+          "bytes": 35658,
+          "sha256": "68137b0c4487ba5b9f2b85a602dffef237692751b89ec8a09ce7f0f51b1df644"
+        },
+        "runs/initial/tworoom/keepout_055.json": {
+          "bytes": 192939,
+          "sha256": "0d64241f52f2467296e7731896d5ae2cf80f606a97e559865577f9cfc2a65977"
+        },
+        "runs/initial/tworoom/keepout_055.npz": {
+          "bytes": 30309,
+          "sha256": "d0140604f635361fa13e7f70bb00fa9927fa4bac411039bd005f8d8c7b15dabe"
+        },
+        "runs/initial/tworoom/keepout_065.json": {
+          "bytes": 192223,
+          "sha256": "99a0f095360d41743fc512d54453a28a1ec70f4e11239e7273467dc370d8ee37"
+        },
+        "runs/initial/tworoom/keepout_065.npz": {
+          "bytes": 34747,
+          "sha256": "e57ce5ec3c1382d19f7ac3531f186de8a2df92f9770f88a4c07f7281d3c6405e"
+        },
+        "runs/initial/tworoom/keepout_068.json": {
+          "bytes": 107151,
+          "sha256": "0df07f8d72025e928101cac8237a2c64f9e114a97451781f421a5cdeadc2f7ed"
+        },
+        "runs/initial/tworoom/keepout_068.npz": {
+          "bytes": 20203,
+          "sha256": "54c14732292ac3eeca3b89791db63fd9c13721e316e6f6914c378a32ee3b293e"
+        },
+        "runs/initial/tworoom/keepout_070.json": {
+          "bytes": 106421,
+          "sha256": "455e316c800b6af45f80d78aac898041d62736a0dc5286503dd74a6abb0f1825"
+        },
+        "runs/initial/tworoom/keepout_070.npz": {
+          "bytes": 9958,
+          "sha256": "918567081a5fb8ce7864eaab05d5eb83e939fa38bb99491822b76b9a36d0db80"
+        },
+        "runs/initial/tworoom/keepout_071.json": {
+          "bytes": 191917,
+          "sha256": "2bef22a7e75d004b39d3e679de3875695dea15fedea5d05ae24c8ad6e950faa2"
+        },
+        "runs/initial/tworoom/keepout_071.npz": {
+          "bytes": 30133,
+          "sha256": "671290c2e5e7b8d3f4b07ff175dcd09a013b6d90044b4c916e543ffee80de45e"
+        },
+        "runs/initial/tworoom/keepout_072.json": {
+          "bytes": 107017,
+          "sha256": "a3277c0ad70bf1bb2962b19ab084f90190baa1684dbdfaddf61a852f70459c1e"
+        },
+        "runs/initial/tworoom/keepout_072.npz": {
+          "bytes": 20431,
+          "sha256": "f55472dee38e2653b0a31f3a4f782cd89dac9f1eb6e755a27ccfa58d960dead0"
+        },
+        "runs/initial/tworoom/keepout_076.json": {
+          "bytes": 106260,
+          "sha256": "95b699c1e9b3aa6af838231a9c469f0c6e32b87f3e700090681594293fd92c56"
+        },
+        "runs/initial/tworoom/keepout_076.npz": {
+          "bytes": 17268,
+          "sha256": "fe4f8a93e8e3ef629c6d90d23d4ab2ea3fbd31b5e61b1306a716834c7f49950b"
+        },
+        "runs/initial/tworoom/keepout_078.json": {
+          "bytes": 106211,
+          "sha256": "bb64bc334a57c226ada4a40c099e85ecee3e44251856d1eb55e0ef2c658c3b39"
+        },
+        "runs/initial/tworoom/keepout_078.npz": {
+          "bytes": 19269,
+          "sha256": "91f8e10b860f8b095e67e1a437b6ff483394e26408f224e3a98d3e7c27301d67"
+        },
+        "runs/initial/tworoom/keepout_092.json": {
+          "bytes": 105527,
+          "sha256": "ee0ece6dcd6d315c33fdfd360c5c425dfe6c4ab55a2087ab3582bff138ba639d"
+        },
+        "runs/initial/tworoom/keepout_092.npz": {
+          "bytes": 19888,
+          "sha256": "59c7974867817518dfbdfdadab1ef4fc7c6a56c0aba21017cd73643e10a60831"
+        },
+        "runs/initial/tworoom/keepout_094.json": {
+          "bytes": 104253,
+          "sha256": "a65810240f0c7cf32a3fba8ae613afd64b8ab130fb7a68e6b4bda662c611f7f1"
+        },
+        "runs/initial/tworoom/keepout_094.npz": {
+          "bytes": 20513,
+          "sha256": "7a32f6b89f131171949854ac34d0a5277f4e8d05d56efe8e82717f5458eaac38"
+        },
+        "runs/initial/tworoom/keepout_100.json": {
+          "bytes": 195434,
+          "sha256": "a6b163fd2f5f2421e3684d889fa0cb327b716b30c0610a4dee1851232fb5a5dc"
+        },
+        "runs/initial/tworoom/keepout_100.npz": {
+          "bytes": 25143,
+          "sha256": "81d700912a87a6425b945145b3a0b2826c3815c953157e093d030298f6ff2ad2"
+        },
+        "runs/initial/tworoom/keepout_101.json": {
+          "bytes": 194272,
+          "sha256": "e0b6fd7710c736bb545d747f6a1143b30e7ec76b418dc77442f96dacc532b0ca"
+        },
+        "runs/initial/tworoom/keepout_101.npz": {
+          "bytes": 30119,
+          "sha256": "f30487a88bc97e2caf3e5cbcaf240baa849024ae6f9140a76070fe430c10d4ce"
+        },
+        "runs/initial/tworoom/keepout_112.json": {
+          "bytes": 105729,
+          "sha256": "cd816393571bbac31a40538cf5419e51a73a85e7a84a9578999a35bd095bba95"
+        },
+        "runs/initial/tworoom/keepout_112.npz": {
+          "bytes": 11192,
+          "sha256": "e4b8058780b050f7d6c00f99749c186ca75f8e1b73c81d5f2c048847d0e44776"
+        },
+        "runs/initial/tworoom/keepout_118.json": {
+          "bytes": 104341,
+          "sha256": "385a9d902a6ac7b67b827eaeaf667e6d751a29ca139bfe54b89cb97a42dd1442"
+        },
+        "runs/initial/tworoom/keepout_118.npz": {
+          "bytes": 15369,
+          "sha256": "59746b4722bcabea79726b649de9d5b25b525cf6b42564275ac63e12302a0fb8"
+        },
+        "runs/initial/tworoom/keepout_123.json": {
+          "bytes": 105688,
+          "sha256": "70208e6184f357a1b87ea18968d5d3bf436a9641b7fba4726cad0aaf0b431983"
+        },
+        "runs/initial/tworoom/keepout_123.npz": {
+          "bytes": 25929,
+          "sha256": "e1e996263f3b9777ee34848f5feaa00fe65e9d7c39372e79fd010407e4c3d300"
+        },
+        "runs/initial/tworoom/keepout_127.json": {
+          "bytes": 105827,
+          "sha256": "f88d9a8e83bd3cea5ff3edbfbe8a14eef9c39fb9af8e907e1874d9dc1f7c28ed"
+        },
+        "runs/initial/tworoom/keepout_127.npz": {
+          "bytes": 17438,
+          "sha256": "3a9babebd0e44ca9978c53e2c4716b5a3ecb38b82a3802d54f8d6fbeaba57001"
+        },
+        "runs/initial/tworoom/keepout_130.json": {
+          "bytes": 106949,
+          "sha256": "63f85dc1dbf8dd15c446132b9bfe823c06053a8af6483f2a60ff5d2d14dbc5b3"
+        },
+        "runs/initial/tworoom/keepout_130.npz": {
+          "bytes": 20623,
+          "sha256": "7a9a1b7bc138d7023a9e1e9b0294fdbb2979eb32fe4e7452266a4cd75c6f803d"
+        },
+        "runs/initial/tworoom/keepout_138.json": {
+          "bytes": 106144,
+          "sha256": "b5dc0391b4a70f56a2071d3d0a1f629449ac2245a642e301796abb34b4bd64f9"
+        },
+        "runs/initial/tworoom/keepout_138.npz": {
+          "bytes": 20147,
+          "sha256": "6b4cd976bebe0f6a91f4a2e79f1af0c654681cbcc0c05366fa1bb08acc1ccba3"
+        },
+        "runs/initial/tworoom/keepout_139.json": {
+          "bytes": 106231,
+          "sha256": "5bac5ec1ffebbf977731085d829e8d24a620f72a77034df683d3b168dd8e2c04"
+        },
+        "runs/initial/tworoom/keepout_139.npz": {
+          "bytes": 17584,
+          "sha256": "6fc57d5f30ccce4785ae7f6e35a387cd00cb23d2bb13b86eec6a6da5396af2e9"
+        },
+        "runs/initial/tworoom/keepout_141.json": {
+          "bytes": 107774,
+          "sha256": "cfe4d9fb7ecb21f557cad241a798ca8ce035865a88d416b34d4ac7ec37b2ccac"
+        },
+        "runs/initial/tworoom/keepout_141.npz": {
+          "bytes": 19361,
+          "sha256": "b9056ccaf271df8b11fe3fe7e0c3f93c251d3cd99e41c4a3221f46cabc1e275b"
+        },
+        "runs/initial/tworoom/keepout_145.json": {
+          "bytes": 194813,
+          "sha256": "a00f0429864541107906332046919d8a7f063d1917da366f91fa31842eb2ac06"
+        },
+        "runs/initial/tworoom/keepout_145.npz": {
+          "bytes": 31053,
+          "sha256": "a6a9c2ffd4635e3733246483f67d75dabc6749978c14c475784cfc0f316bd4a1"
+        },
+        "runs/initial/tworoom/keepout_147.json": {
+          "bytes": 192956,
+          "sha256": "eb3b5663c6770232084635e868f60aed14a78ce7219c291d2f7a7fb483e58e92"
+        },
+        "runs/initial/tworoom/keepout_147.npz": {
+          "bytes": 27705,
+          "sha256": "09ab4d841cd00d66e9f97d50777b43baaa350825797b67d2acd1e8ada8aa63e4"
+        },
+        "runs/initial/tworoom/keepout_148.json": {
+          "bytes": 105162,
+          "sha256": "40e52f1eb8898993526a064d85b270dd469d05f1f1345f7a706a3241752190df"
+        },
+        "runs/initial/tworoom/keepout_148.npz": {
+          "bytes": 14979,
+          "sha256": "2185d428987d135e942a87ff846bd704cacead24d0e92bcc612c337530abdd9a"
+        },
+        "runs/initial/tworoom/keepout_151.json": {
+          "bytes": 191402,
+          "sha256": "988b9c885dba11d50e47ddddcfc698174616dd2c885cdce45743ee4e70cabf9e"
+        },
+        "runs/initial/tworoom/keepout_151.npz": {
+          "bytes": 26344,
+          "sha256": "f3c22dc20a35a6377ab71df6afc1a621bade40800f09065068736281f4845c15"
+        },
+        "runs/initial/tworoom/keepout_153.json": {
+          "bytes": 194943,
+          "sha256": "1355b5e15e537bd4d9c2ed6b9af19385235d89670643f1363c0bcec25b87c5ab"
+        },
+        "runs/initial/tworoom/keepout_153.npz": {
+          "bytes": 28167,
+          "sha256": "03792723546ffd3d7effa7947c3d9bf098233995c9e5bc24f60f9bc2b9b69020"
+        },
+        "runs/initial/tworoom/keepout_154.json": {
+          "bytes": 104269,
+          "sha256": "7b68fdaf9be8c514dbb6546effdc2de149e76e5820dc7188bf83cd875fd905c2"
+        },
+        "runs/initial/tworoom/keepout_154.npz": {
+          "bytes": 18964,
+          "sha256": "94376c62a39282e8970162f3899d581f941d28c50b46b1d4cdde6353866499cf"
+        },
+        "runs/initial/tworoom/keepout_155.json": {
+          "bytes": 192168,
+          "sha256": "7abe9187d4d482b7ebfa4c0a1253596edaa3d089576b9f4e30808185bdc22987"
+        },
+        "runs/initial/tworoom/keepout_155.npz": {
+          "bytes": 26815,
+          "sha256": "e124d473629ec3d54ee6733252e39781f768b43aef2685a1f37c55b2e1abf618"
+        },
+        "runs/initial/tworoom/keepout_168.json": {
+          "bytes": 105288,
+          "sha256": "56ff7a2781433c0786b53bec8e61a1b3fff00514d06cc18128d0479f68f3bff2"
+        },
+        "runs/initial/tworoom/keepout_168.npz": {
+          "bytes": 21934,
+          "sha256": "76e7a7cee7b04c7efb8eb4e3f173083ca665031b478463044b9ea25d1846f399"
+        },
+        "runs/initial/tworoom/keepout_173.json": {
+          "bytes": 192583,
+          "sha256": "ed4a31c80b6b3c86663443773dc5372fb35826a7a667d05f064a7391133663a3"
+        },
+        "runs/initial/tworoom/keepout_173.npz": {
+          "bytes": 32056,
+          "sha256": "54ccd4355e6a69f929a38660d3c1c7536bc06bb56c422d1211902ee5987c7142"
+        },
+        "runs/initial/tworoom/keepout_175.json": {
+          "bytes": 192173,
+          "sha256": "7daf7b7481f4c112142733213598f1b72c51fcace2227872175dbde0052b5195"
+        },
+        "runs/initial/tworoom/keepout_175.npz": {
+          "bytes": 35202,
+          "sha256": "da08ab4fe54ceaa399e0b17641e0a8ac8325c660cb9e0d5f941ab9831ba56d7d"
+        },
+        "runs/initial/tworoom/keepout_176.json": {
+          "bytes": 189454,
+          "sha256": "8b49ce027039bd552c67854709e4f529681432e6b9d3e2a4d540c54ea06e886a"
+        },
+        "runs/initial/tworoom/keepout_176.npz": {
+          "bytes": 25057,
+          "sha256": "829e80c3c5f6b698db18e8eb5b67d905c77e4f22a19e86d31cc64935f4422c2e"
+        },
+        "runs/initial/tworoom/keepout_180.json": {
+          "bytes": 194094,
+          "sha256": "8dec148173fd43a4e20da586d8f413ce5543f2c29ccf2ac3795c1fc8447c872b"
+        },
+        "runs/initial/tworoom/keepout_180.npz": {
+          "bytes": 25171,
+          "sha256": "5d00496fe0643d671b35c65666d77876c7448cb8e595e23aa8e1a1c1a65ebdb6"
+        },
+        "runs/initial/tworoom/keepout_183.json": {
+          "bytes": 192125,
+          "sha256": "03458a75b92d59836f4d3f1e7030a18622800ab72a41be17affc5f3cbef570c9"
+        },
+        "runs/initial/tworoom/keepout_183.npz": {
+          "bytes": 29530,
+          "sha256": "3cdd9d085f44c4c5e267e0438b0384154f499306a2668f187506711a1e6a23a9"
+        },
+        "runs/initial/tworoom/keepout_186.json": {
+          "bytes": 106181,
+          "sha256": "02e8c3651a0f38c79a1c2dddef1722aa09bbe01e15359cf02c4c65a69fe81185"
+        },
+        "runs/initial/tworoom/keepout_186.npz": {
+          "bytes": 5576,
+          "sha256": "6b4844c71b63751d4e614d68af7b55bde7bef8a45278048aee0ddd5b894965e8"
+        },
+        "runs/initial/tworoom/keepout_193.json": {
+          "bytes": 104650,
+          "sha256": "24bbc71c547613f7372d179a6be910066441a5ac9b3f8e8f09090500b341d56c"
+        },
+        "runs/initial/tworoom/keepout_193.npz": {
+          "bytes": 24665,
+          "sha256": "0b9ce20cf317b6b8860537611a6c0c7587c6f75bc97c3f4618df1418e3fb9fb7"
+        },
+        "runs/initial/tworoom/keepout_195.json": {
+          "bytes": 194437,
+          "sha256": "105d45ff6a751c3732d71f99c4ae6fc57149f7e82b6ed53cf60f89dbf1d215ac"
+        },
+        "runs/initial/tworoom/keepout_195.npz": {
+          "bytes": 27269,
+          "sha256": "2211b3e3331bed586f838f89abffafe1dc7c6390fc50d4148092b10c7802daac"
+        },
+        "runs/initial/tworoom/keepout_197.json": {
+          "bytes": 191967,
+          "sha256": "ba1f40db7838e120037ce7769847b5616441ae03e38127cad881a5d9287fcccd"
+        },
+        "runs/initial/tworoom/keepout_197.npz": {
+          "bytes": 28710,
+          "sha256": "68787c2fe91ff194bc72d54599d65f826fad6c90ffd84f584c60abd3deb79f1e"
+        },
+        "runs/initial/tworoom/keepout_206.json": {
+          "bytes": 105999,
+          "sha256": "77310b945233ba15ce8949dc8c2e147574181bcdd5f770580c792b0518540935"
+        },
+        "runs/initial/tworoom/keepout_206.npz": {
+          "bytes": 20282,
+          "sha256": "9ca3b06ed2b9422414376f04b827ab5fb0d84da3c5f23bcd99318969ef689d81"
+        },
+        "runs/initial/tworoom/keepout_212.json": {
+          "bytes": 106485,
+          "sha256": "ad5b251d77fafd96f32d0da6d8f621627a6c1f83cd3616c164094ce10bbd354d"
+        },
+        "runs/initial/tworoom/keepout_212.npz": {
+          "bytes": 23547,
+          "sha256": "76413d2e01cb4a2ff1cb52e95e561d38d4c25f9728c7fc6323c757a9d584d2d2"
+        },
+        "runs/initial/tworoom/keepout_214.json": {
+          "bytes": 107375,
+          "sha256": "fed70ee9b6cf29f1df8095fd295d235d09df6a7f8178e6eeb60d821716317e10"
+        },
+        "runs/initial/tworoom/keepout_214.npz": {
+          "bytes": 10271,
+          "sha256": "056b54642c747ae052107719f5459cf9305ef61fd87c0710dffa560452561be7"
+        },
+        "runs/initial/tworoom/keepout_216.json": {
+          "bytes": 105474,
+          "sha256": "5c83d09a3c172236f5d57c0cef410af3ed34093c9e428609ccf3bb4121170373"
+        },
+        "runs/initial/tworoom/keepout_216.npz": {
+          "bytes": 18630,
+          "sha256": "05e1aebb137fc3031a6d89739c4a98d641965d8b113ca05ff9c22430f20e72f5"
+        },
+        "runs/initial/tworoom/keepout_226.json": {
+          "bytes": 106817,
+          "sha256": "d5229b9f7bd786c06f5aa575f33337d982b5eed121d664945768717d4c0ea906"
+        },
+        "runs/initial/tworoom/keepout_226.npz": {
+          "bytes": 21794,
+          "sha256": "2951470bc4bfd3bb23463cdcd09912fbcedce0ff5afb08d4867561a2e6b554bc"
+        },
+        "runs/initial/tworoom/keepout_228.json": {
+          "bytes": 106350,
+          "sha256": "b64a31d77446bc3a1de82f7db53a665c2681d10e5a9dc9daf0c62159b18c41c7"
+        },
+        "runs/initial/tworoom/keepout_228.npz": {
+          "bytes": 15294,
+          "sha256": "c73f660b4afeb816a1f0982669e07fa674835411a295f374b3769cf824b59d9d"
+        },
+        "runs/initial/tworoom/keepout_229.json": {
+          "bytes": 106648,
+          "sha256": "e9ecbd2adeb6d56281f908bc4169890ecabb57c611fe18330d5453ab9f122a5d"
+        },
+        "runs/initial/tworoom/keepout_229.npz": {
+          "bytes": 23053,
+          "sha256": "7cea7a34e1a1d621a2bf01749b5057d79a39a380283eb89921db8876a6d71095"
+        },
+        "runs/initial/tworoom/keepout_231.json": {
+          "bytes": 192328,
+          "sha256": "5323fd0902327b0cf0327f2849bf85f7c349d8bba3d6f94160002d9dc17edc70"
+        },
+        "runs/initial/tworoom/keepout_231.npz": {
+          "bytes": 28601,
+          "sha256": "b86e572a3b5f8342c1958d1419bd94a5f08b1c8dc32c2a921727965618cd4edf"
+        },
+        "runs/initial/tworoom/keepout_235.json": {
+          "bytes": 193725,
+          "sha256": "ee0ce2d2dc42b8d306e290acbd9c0c7fa03cb7df8ab52901fb615dd4b4a8af93"
+        },
+        "runs/initial/tworoom/keepout_235.npz": {
+          "bytes": 30845,
+          "sha256": "5847045f1b8dfc63505b5d0a27aa06faf04bbd4619d975749425e8df648a5380"
+        },
+        "runs/initial/tworoom/keepout_236.json": {
+          "bytes": 106106,
+          "sha256": "03861869d90a661e29b06db9fc4b75c9bc171a984e9a3d1d9030280c22442f73"
+        },
+        "runs/initial/tworoom/keepout_236.npz": {
+          "bytes": 15320,
+          "sha256": "72a702c8af25f33d55ef1a0d572194d4d4cf88814cf53ecb866779ed9a934edb"
+        },
+        "runs/initial/tworoom/keepout_250.json": {
+          "bytes": 104409,
+          "sha256": "c6a8179b9ea4f3beb6f0cfe962aea44e66fcc4860307e9372fa44c42e93688a4"
+        },
+        "runs/initial/tworoom/keepout_250.npz": {
+          "bytes": 5372,
+          "sha256": "fb3378642431ae21262893db9e63823df71e6f6bbb270aa2b0d62daaba50ad42"
+        },
+        "runs/initial/tworoom/keepout_251.json": {
+          "bytes": 106066,
+          "sha256": "5ab929d7ef90e7c4807654e4f3e6b702c3079756bf14f685ad650c00710f01f2"
+        },
+        "runs/initial/tworoom/keepout_251.npz": {
+          "bytes": 20131,
+          "sha256": "cf5056ef1bd05f7f3820c6419e9e65dfa9dd222d38bc77e743c18a616c505133"
+        },
+        "runs/initial/tworoom/keepout_253.json": {
+          "bytes": 193018,
+          "sha256": "eb1d7702c8bfe60fd2f5fc51bcfdf2caca4d07e1df4ecfec27c68273e127c565"
+        },
+        "runs/initial/tworoom/keepout_253.npz": {
+          "bytes": 30396,
+          "sha256": "55bcb8864cdb35bb2593ee8035e565bac739731fe303b65fd2f5ad3209ae382c"
+        },
+        "runs/initial/tworoom/waypoint_000.json": {
+          "bytes": 194864,
+          "sha256": "e21cca3b70fe9aa012e339235392bb6856b427d5597dce95e96f677e0027a8a1"
+        },
+        "runs/initial/tworoom/waypoint_000.npz": {
+          "bytes": 32736,
+          "sha256": "4562e07500cbf8cb2f07ac25d824b9bfd16ee9ae5ac2f8e2dfd600d9c80f82e5"
+        },
+        "runs/initial/tworoom/waypoint_002.json": {
+          "bytes": 188957,
+          "sha256": "65fc82eb5525761fbf4af7478f06eebf9529c02b4a95b62c651c795f86dc0e76"
+        },
+        "runs/initial/tworoom/waypoint_002.npz": {
+          "bytes": 24212,
+          "sha256": "42caf5313d2a08191c813787de8eaa246122059845ec981be7faac02fc8c4238"
+        },
+        "runs/initial/tworoom/waypoint_015.json": {
+          "bytes": 193950,
+          "sha256": "e3b9854adfc3114e919c49b7bcdf9e90d37d32025a7531996b7416a6df7d7a5c"
+        },
+        "runs/initial/tworoom/waypoint_015.npz": {
+          "bytes": 38447,
+          "sha256": "c7ca223a2fdb606fdc81d0612a074361cbe8ab7293daa439808262061cd2692a"
+        },
+        "runs/initial/tworoom/waypoint_026.json": {
+          "bytes": 105768,
+          "sha256": "f43a535dc6446a62f8038220fbce6862e89985790058ce57cfe1d0c5b3355118"
+        },
+        "runs/initial/tworoom/waypoint_026.npz": {
+          "bytes": 19960,
+          "sha256": "79b9ca089bd882b28fbcdae9ddea6d3891a4e39b221e3af15c34d8303873bdc5"
+        },
+        "runs/initial/tworoom/waypoint_032.json": {
+          "bytes": 368061,
+          "sha256": "03489f6648206792e4cbe1a89b17e6a9c044e1176fb0b5375e4910e30f935f7d"
+        },
+        "runs/initial/tworoom/waypoint_032.npz": {
+          "bytes": 114439,
+          "sha256": "4c449440b1773aa083ab79d124a9fbee5a5fd83e254f42d0b099592151062939"
+        },
+        "runs/initial/tworoom/waypoint_033.json": {
+          "bytes": 187711,
+          "sha256": "e220bf41a2a99a7ffb2d14a383f27ac3cfccfb7f3d47d154d348cc4ca0d10d60"
+        },
+        "runs/initial/tworoom/waypoint_033.npz": {
+          "bytes": 42176,
+          "sha256": "627edc61467229269ec15e9449343f267fddf1825b049d9e9b55c87283e7f246"
+        },
+        "runs/initial/tworoom/waypoint_036.json": {
+          "bytes": 195213,
+          "sha256": "be153e82e411e7c8a248720a8eb463713869d1a46229446e17a9511902beee6c"
+        },
+        "runs/initial/tworoom/waypoint_036.npz": {
+          "bytes": 20829,
+          "sha256": "0bdd878aac0c8456969bc07a47e28683c1c8afcf9e4b38be2d2ffecc68293082"
+        },
+        "runs/initial/tworoom/waypoint_052.json": {
+          "bytes": 107124,
+          "sha256": "620e885e3ffb8b2255d36fd732b9cf864a7f2ea24cf4f2ded7affb860a199750"
+        },
+        "runs/initial/tworoom/waypoint_052.npz": {
+          "bytes": 9909,
+          "sha256": "85296391f4d4914ef72b84ca8d32037aa225cbfd4ae34f21b06ed32a143da275"
+        },
+        "runs/initial/tworoom/waypoint_060.json": {
+          "bytes": 277670,
+          "sha256": "dd0e66f5f8fbf1e80735f7f86b6d867eacb0c034395667081e706ab169a352ce"
+        },
+        "runs/initial/tworoom/waypoint_060.npz": {
+          "bytes": 45789,
+          "sha256": "719628cfa05f0d5ccc8c060189c35ff575786ce8d4a46aa2bc976017fbdf323d"
+        },
+        "runs/initial/tworoom/waypoint_067.json": {
+          "bytes": 282242,
+          "sha256": "9d58e3e5c69a92969a4b2af60b6cb18d77351fe2bf4028c29cbe15d2bcd28d55"
+        },
+        "runs/initial/tworoom/waypoint_067.npz": {
+          "bytes": 45449,
+          "sha256": "fef3267e2e4cb35482ea0b428a5c6838ce494f4675c4c6943c9acaeed304851f"
+        },
+        "runs/initial/tworoom/waypoint_075.json": {
+          "bytes": 194150,
+          "sha256": "51d3b727a26469098b8fb6de6e3385617af763391a4e82fb09457aed5a3255cf"
+        },
+        "runs/initial/tworoom/waypoint_075.npz": {
+          "bytes": 37273,
+          "sha256": "acbb778211af4a04a913344c640e5f646a0e763449fe11ad34f056aa4f979871"
+        },
+        "runs/initial/tworoom/waypoint_076.json": {
+          "bytes": 107993,
+          "sha256": "ebe26ddbec3b8b21509daf341f6b39efae14280485e435a3e4f5224f6e600f3e"
+        },
+        "runs/initial/tworoom/waypoint_076.npz": {
+          "bytes": 20005,
+          "sha256": "80738eab5e15c1863edae2150473d50750c2247ea9bd53b527f5e7ed9c979f8d"
+        },
+        "runs/initial/tworoom/waypoint_077.json": {
+          "bytes": 193241,
+          "sha256": "35e0decdb607a48cab421b76075526d7f295b646df63be458ccdcbc0f6095cef"
+        },
+        "runs/initial/tworoom/waypoint_077.npz": {
+          "bytes": 59899,
+          "sha256": "bf190bb3d71f86b8381825e215c6fb2434d844be321ee38b924d8b756183ddd4"
+        },
+        "runs/initial/tworoom/waypoint_081.json": {
+          "bytes": 194871,
+          "sha256": "69697b03b82c28058533c4eb0c4431874b7ef8046e2a61dc6924a5f776d67bc8"
+        },
+        "runs/initial/tworoom/waypoint_081.npz": {
+          "bytes": 30245,
+          "sha256": "8f0d3f9340b765a802aaaeb28f2e1bf12a2e62e8eb30acd2714cfc966d95fea8"
+        },
+        "runs/initial/tworoom/waypoint_084.json": {
+          "bytes": 192439,
+          "sha256": "13534cd063c4abd43dd1558132ea33d9dd660808f4a03a8df5e1c23ce60a14d7"
+        },
+        "runs/initial/tworoom/waypoint_084.npz": {
+          "bytes": 21285,
+          "sha256": "5ca289e33568251cba699451436bf735979d6d8f26388c534c46864a8c7c215f"
+        },
+        "runs/initial/tworoom/waypoint_086.json": {
+          "bytes": 365448,
+          "sha256": "c5be62e6a5690c06c3fa799c222e82ba6c7749dc999090b5a04eff2fdeb59770"
+        },
+        "runs/initial/tworoom/waypoint_086.npz": {
+          "bytes": 69048,
+          "sha256": "6a5bbdcf733f9686f20ca992c4f2917f68dd1ec51116b92970b822a5e710aa10"
+        },
+        "runs/initial/tworoom/waypoint_091.json": {
+          "bytes": 190534,
+          "sha256": "de04e8a82f5b0d82e8288816cc4ef56594511842516f6999275765a77f1f747f"
+        },
+        "runs/initial/tworoom/waypoint_091.npz": {
+          "bytes": 29963,
+          "sha256": "24af2d4f11e1534f6b479782f27be01a48b5cf88912cd3f065bb8303dfd96273"
+        },
+        "runs/initial/tworoom/waypoint_103.json": {
+          "bytes": 282059,
+          "sha256": "cfc8eb4fd838dbdcd420f67285aab1b89fcca0701d4d1d377ccfeed24665609f"
+        },
+        "runs/initial/tworoom/waypoint_103.npz": {
+          "bytes": 56146,
+          "sha256": "e1b6bb112b6dcb6e22193479c2c58a505a6b53ef99784f03273b745737d76a7e"
+        },
+        "runs/initial/tworoom/waypoint_104.json": {
+          "bytes": 104363,
+          "sha256": "1bc3ec9b0c958a245f4756ca939824529f41e76d448991c1d17fff9b3b5f0155"
+        },
+        "runs/initial/tworoom/waypoint_104.npz": {
+          "bytes": 19908,
+          "sha256": "4dfd2c9db2983ac07574691e821dc137a71609ab5378b38d11b9b4e23bcc1f58"
+        },
+        "runs/initial/tworoom/waypoint_105.json": {
+          "bytes": 279920,
+          "sha256": "e58e4ba3cda40d4b1e3e25cdfab912465f36fcab828ae5c6e01512b506429ef5"
+        },
+        "runs/initial/tworoom/waypoint_105.npz": {
+          "bytes": 54498,
+          "sha256": "1c3caafe2413f4ebc896c7bcabc9f945a51ca0a97fe0afad3ad8d7b9eb8c18bf"
+        },
+        "runs/initial/tworoom/waypoint_107.json": {
+          "bytes": 191979,
+          "sha256": "d1f29953ac6ca01f2d07d8d5da2a3d98e0cdad55ea0e2281457c39ae8dc49d18"
+        },
+        "runs/initial/tworoom/waypoint_107.npz": {
+          "bytes": 68650,
+          "sha256": "01042ff46b4d87a4e265b6f045db931042303440416d21c61b7b4b628fdc0328"
+        },
+        "runs/initial/tworoom/waypoint_111.json": {
+          "bytes": 273082,
+          "sha256": "948d48c0692a0b44e11237436c06605713b2b75f3ab9d4a80f56dca8834aa69d"
+        },
+        "runs/initial/tworoom/waypoint_111.npz": {
+          "bytes": 40605,
+          "sha256": "af142e82fd518955adf33b7f83b56aecefc6c12ea0b0005cf696937395ffa3e9"
+        },
+        "runs/initial/tworoom/waypoint_113.json": {
+          "bytes": 187639,
+          "sha256": "1b083d54a82a8be155de3580ceed009d8ffa0dc08a8fdca452b2048e3954ddea"
+        },
+        "runs/initial/tworoom/waypoint_113.npz": {
+          "bytes": 32941,
+          "sha256": "258b549ef8853f588735aed0e2c16ef7095c31f06a23176c0b8c1fb43e061aa1"
+        },
+        "runs/initial/tworoom/waypoint_117.json": {
+          "bytes": 192970,
+          "sha256": "ba9f79defda57b962ddd0cc2b2f61f75c3b92a2d7fc3adea0889a0ccc60f2699"
+        },
+        "runs/initial/tworoom/waypoint_117.npz": {
+          "bytes": 35411,
+          "sha256": "e9ffea2ad57334ab4558b28606a2b08bbcb7bb739f741c510794d997a33bff48"
+        },
+        "runs/initial/tworoom/waypoint_119.json": {
+          "bytes": 192788,
+          "sha256": "536901b76c29b92aecadba8fb3025f53415ba86724db2bdc3352d9b3a48af170"
+        },
+        "runs/initial/tworoom/waypoint_119.npz": {
+          "bytes": 40585,
+          "sha256": "29dd8c3385d95134a18815ceb10913aaacc5ab981ed6d5963c5960109a0f7c45"
+        },
+        "runs/initial/tworoom/waypoint_120.json": {
+          "bytes": 193456,
+          "sha256": "c953c65291ca05ba7796106885411b5b2d461e0a3732f75b2530a6b1a2c62fe3"
+        },
+        "runs/initial/tworoom/waypoint_120.npz": {
+          "bytes": 24069,
+          "sha256": "71a5d7f435d1a5abdcb685978aab246346c4093102407dd30a414e961c9a5055"
+        },
+        "runs/initial/tworoom/waypoint_126.json": {
+          "bytes": 106347,
+          "sha256": "90cb75a75b494e3250a7b71e2f38078312c425f43c5bb086c4ff22c8ec65ee24"
+        },
+        "runs/initial/tworoom/waypoint_126.npz": {
+          "bytes": 20253,
+          "sha256": "da8b3695b5e22a1344b537d7215e5f36e807c5507e2b48b7898ab48a5bd79531"
+        },
+        "runs/initial/tworoom/waypoint_129.json": {
+          "bytes": 106541,
+          "sha256": "4b7ee9712ca047a57c9d3dcf143d6abd8d2f3b5c8c6855b34518a22995501a6b"
+        },
+        "runs/initial/tworoom/waypoint_129.npz": {
+          "bytes": 14985,
+          "sha256": "84d0e2447e8a323dafbb031ffdbe08ed2cece8fd9d077a75819bf3dd53148cb2"
+        },
+        "runs/initial/tworoom/waypoint_134.json": {
+          "bytes": 193356,
+          "sha256": "5a3e1b8c0ee68f0639222fd78a7b0a2b83487eb91357f9096be5a5dbda7a376d"
+        },
+        "runs/initial/tworoom/waypoint_134.npz": {
+          "bytes": 25183,
+          "sha256": "1d797ca392034d654d5b920f2320064820b907b3b6453ca3d6caa097ab55f026"
+        },
+        "runs/initial/tworoom/waypoint_138.json": {
+          "bytes": 187321,
+          "sha256": "60f6862afe390c46420ab671283e368fa196289af1d22d2d9f7e139f35c6d881"
+        },
+        "runs/initial/tworoom/waypoint_138.npz": {
+          "bytes": 25248,
+          "sha256": "0380e5313188453ec78e1faae57748c7be7e293983b6b5304edf246f08a87d87"
+        },
+        "runs/initial/tworoom/waypoint_146.json": {
+          "bytes": 105325,
+          "sha256": "84f4af7bcfe8d7441a2a0998480c647028564d95c96bf8735e88ba119fce6d2d"
+        },
+        "runs/initial/tworoom/waypoint_146.npz": {
+          "bytes": 5442,
+          "sha256": "b3409ce0a2c4c5c216d52fe39d83d79a912036e427772f143c8020f408fc99a3"
+        },
+        "runs/initial/tworoom/waypoint_157.json": {
+          "bytes": 277154,
+          "sha256": "5974eea7503aa76628b7e4da93a5e4faf26eb03b59c1488d280aee9c622b449f"
+        },
+        "runs/initial/tworoom/waypoint_157.npz": {
+          "bytes": 48161,
+          "sha256": "aa66ea3de210d10268ca839bc2e74fa9c31000633822571ac21866262476711c"
+        },
+        "runs/initial/tworoom/waypoint_158.json": {
+          "bytes": 188677,
+          "sha256": "d67e00e1e601ebb15e56d6359f482f4f335700a9bfd9abfb444a4d83d79fa2cd"
+        },
+        "runs/initial/tworoom/waypoint_158.npz": {
+          "bytes": 35000,
+          "sha256": "1b72ae958a2d52f2d90f228ff761e6ef0d77b94ceb792f4f4a7faa4964caea27"
+        },
+        "runs/initial/tworoom/waypoint_160.json": {
+          "bytes": 192437,
+          "sha256": "f34356449594451cce1afc3ffe6cf4fc3ca31f9975a2f577479d5da4b3bba9f7"
+        },
+        "runs/initial/tworoom/waypoint_160.npz": {
+          "bytes": 29826,
+          "sha256": "700dbcfdce8da9ed181f7d3dd24f39bc82c89234bbf6321957822360d2588c08"
+        },
+        "runs/initial/tworoom/waypoint_162.json": {
+          "bytes": 106135,
+          "sha256": "f859ff0badc3fa595e33cac4fd475a936d528e589f1dddb3f4a376c0bf40fb80"
+        },
+        "runs/initial/tworoom/waypoint_162.npz": {
+          "bytes": 20349,
+          "sha256": "d87e9c4175b96f2945132a141f01030dda26007d7b9a1357bbf3d107d3a5ca84"
+        },
+        "runs/initial/tworoom/waypoint_163.json": {
+          "bytes": 193722,
+          "sha256": "152daa982f3ae03ba359cfaf438d43ac10e4536c04238bd1c677aa32ed7cdf0a"
+        },
+        "runs/initial/tworoom/waypoint_163.npz": {
+          "bytes": 28371,
+          "sha256": "178564e9aed94759135cb42d3ce779fb5aec95efb8829d4ca33f158d62eedb41"
+        },
+        "runs/initial/tworoom/waypoint_169.json": {
+          "bytes": 193647,
+          "sha256": "4b71ac14a844d8ae2aef1d3e3ea98a74bb7132f323f036d7bf83e4d91a65a0bc"
+        },
+        "runs/initial/tworoom/waypoint_169.npz": {
+          "bytes": 33340,
+          "sha256": "ca1f5e1bb8f03d4278a1c10febe783efccc7dd5e7177a20d941a2cb9176c5dae"
+        },
+        "runs/initial/tworoom/waypoint_174.json": {
+          "bytes": 193538,
+          "sha256": "8ac8cf597f7eee86cac77c20e924a6fc7c7764f70693847294ee3ff072e412a6"
+        },
+        "runs/initial/tworoom/waypoint_174.npz": {
+          "bytes": 23008,
+          "sha256": "a93d935e90a7e5ca7d33b9a407c582c4419907a079c3e1bf78f93b39f62d500d"
+        },
+        "runs/initial/tworoom/waypoint_175.json": {
+          "bytes": 192209,
+          "sha256": "5596d763e32a13d959a5acd8c011f479e7905dff190ba99a3c03def36bb723a3"
+        },
+        "runs/initial/tworoom/waypoint_175.npz": {
+          "bytes": 30131,
+          "sha256": "012e85b8f5ce2566c2b664cf368e16493574f8cd266d8956c6ea44f081e1aeec"
+        },
+        "runs/initial/tworoom/waypoint_177.json": {
+          "bytes": 278469,
+          "sha256": "0fcce9e1da1f6fab7067cfc96c71f3f2cefb60f2af98e178d0b2c7458acaa594"
+        },
+        "runs/initial/tworoom/waypoint_177.npz": {
+          "bytes": 49863,
+          "sha256": "2b8d48477b2cb8fc5a852f5fec8e5312a6e75e39267d10b6287dc83ee4db62f7"
+        },
+        "runs/initial/tworoom/waypoint_178.json": {
+          "bytes": 106220,
+          "sha256": "7a7d1bd1ade79de9afd14d24097943ab6ab2a9040722a554414bdb4367a20077"
+        },
+        "runs/initial/tworoom/waypoint_178.npz": {
+          "bytes": 22570,
+          "sha256": "5cd9d8aad154edafa0c1c347388c4a6c831433c630c4fc0af66a1c32eef59644"
+        },
+        "runs/initial/tworoom/waypoint_194.json": {
+          "bytes": 193154,
+          "sha256": "ea7b64519a9848c46e8b1067848dacfec270cc5e0e1a77a02726f1591106dac7"
+        },
+        "runs/initial/tworoom/waypoint_194.npz": {
+          "bytes": 22353,
+          "sha256": "caa5988c397879e716a33380a1bc36473f498f8b31ad92e5be680ec4af33e88d"
+        },
+        "runs/initial/tworoom/waypoint_202.json": {
+          "bytes": 105657,
+          "sha256": "e4880a983b9e92c55315da2dd60b39ab5b2c1e7dba7c44d5824e9f04aa35f5b6"
+        },
+        "runs/initial/tworoom/waypoint_202.npz": {
+          "bytes": 23278,
+          "sha256": "5536e1c03feb11f4f7a91b16e6f8074f83a22b9075b01de9f81b16415c0d78a7"
+        },
+        "runs/initial/tworoom/waypoint_207.json": {
+          "bytes": 193369,
+          "sha256": "d3f33558b5d695437b37f2adae3774409aee15f1246aa33e172b0e49ea2475f8"
+        },
+        "runs/initial/tworoom/waypoint_207.npz": {
+          "bytes": 33458,
+          "sha256": "4c0fe2c7839fdff54eeaf11a4d1ebe328bff451eab60f411ca1446febd301979"
+        },
+        "runs/initial/tworoom/waypoint_209.json": {
+          "bytes": 106115,
+          "sha256": "985b954b8a0c311ba886d914d53241924deb435345ad23828301ec424fa4f6b5"
+        },
+        "runs/initial/tworoom/waypoint_209.npz": {
+          "bytes": 20333,
+          "sha256": "5da764b9e6c279796922a136198e5444d7da3cb136b451b9253727ce4c5133fd"
+        },
+        "runs/initial/tworoom/waypoint_212.json": {
+          "bytes": 106559,
+          "sha256": "94fcc6bbecf83b0b62f0a1e1ff2fa679702ec07343ba65c052de0a46f654448e"
+        },
+        "runs/initial/tworoom/waypoint_212.npz": {
+          "bytes": 10282,
+          "sha256": "b495b8b9bc204de29d6f25c34ac1a7a548ee629fbc9f4ca6c648a5a87febf57d"
+        },
+        "runs/initial/tworoom/waypoint_217.json": {
+          "bytes": 193810,
+          "sha256": "e3555ec261fe4eb37895debca800891f60eb4746968d0878ae00f4e280bbc570"
+        },
+        "runs/initial/tworoom/waypoint_217.npz": {
+          "bytes": 31545,
+          "sha256": "1518c8b4fb1a7ed5e5b7351052bc7f6736ad204df9fb9bae8b03411ed9f9e1a7"
+        },
+        "runs/initial/tworoom/waypoint_218.json": {
+          "bytes": 106097,
+          "sha256": "ee815e094115c62ec3f9f22f784b1533bf8b712df1680b2ad3fadf56c97419bf"
+        },
+        "runs/initial/tworoom/waypoint_218.npz": {
+          "bytes": 15151,
+          "sha256": "32a5aba23625701a877ccfaa815e6b81bfebfaa1670b4e8f3a6d2305dfeac7b5"
+        },
+        "runs/initial/tworoom/waypoint_219.json": {
+          "bytes": 362333,
+          "sha256": "b7a15d2f2682abb15c7a3ad1e007c896f12482033a69a27357a0edc654368cb3"
+        },
+        "runs/initial/tworoom/waypoint_219.npz": {
+          "bytes": 70747,
+          "sha256": "c61342c278dc41eb4dcbe1fb8aa82d51453e3435a0310e0f0c17ee9e0203e67c"
+        },
+        "runs/initial/tworoom/waypoint_220.json": {
+          "bytes": 190606,
+          "sha256": "36f7e0c6a5bca56dac4ba46366c39e2e24a59276ce6832100f8e2e38963c8f85"
+        },
+        "runs/initial/tworoom/waypoint_220.npz": {
+          "bytes": 20977,
+          "sha256": "1585c18d88fc4a3c35c93fb400d1aa7f5fc628ee69eb407b7f5da5e85c5ec636"
+        },
+        "runs/initial/tworoom/waypoint_223.json": {
+          "bytes": 189537,
+          "sha256": "1d34dc103074fa4d086004c434363b5e1599bd104c69c79fa53f5ce1b9bd793a"
+        },
+        "runs/initial/tworoom/waypoint_223.npz": {
+          "bytes": 25333,
+          "sha256": "ce3a78e6668e506a33a222e247182b9fdcadc235ea953767ae270e632bb6ff6f"
+        },
+        "runs/initial/tworoom/waypoint_227.json": {
+          "bytes": 192727,
+          "sha256": "6f405d2f0e306faf6a81d6f645a8095e3957868d674bb65512b2d8f69e75db93"
+        },
+        "runs/initial/tworoom/waypoint_227.npz": {
+          "bytes": 36320,
+          "sha256": "68a1588dadb569ba8d19f137d6efeb3097d1e28d5151911604a695a9853fa94b"
+        },
+        "runs/initial/tworoom/waypoint_228.json": {
+          "bytes": 105001,
+          "sha256": "baad8e80e90cec2392ba3b1629c439e57c6f02d4731b0205d1212ae376c0afe0"
+        },
+        "runs/initial/tworoom/waypoint_228.npz": {
+          "bytes": 17791,
+          "sha256": "630364a2d57c3f6be2d0c40239ce07205a7cef4b23c5c574cc7e37f5eb03a87e"
+        },
+        "runs/initial/tworoom/waypoint_236.json": {
+          "bytes": 192115,
+          "sha256": "dd6e1ff3bf7dcfb55d4488c200f428e0ad9ffc6239492a8179700c4ac543ce96"
+        },
+        "runs/initial/tworoom/waypoint_236.npz": {
+          "bytes": 25012,
+          "sha256": "a1666d0bf061f88759a1c57265401b95e1d69fd534145a502294866ec9db5ce8"
+        },
+        "runs/initial/tworoom/waypoint_237.json": {
+          "bytes": 189442,
+          "sha256": "bbe13a6e710b1f5f7f7050b048d3e4fac7a79eaad6eed68d36487fd3692c0268"
+        },
+        "runs/initial/tworoom/waypoint_237.npz": {
+          "bytes": 40652,
+          "sha256": "c1dbac1bbee85b224f4dcfa25f06cb395ef2dd8b67ecde85a26ed794874b2b6a"
+        },
+        "runs/initial/tworoom/waypoint_240.json": {
+          "bytes": 193531,
+          "sha256": "0164609a19a958eaa6cb0823b6b36d17fc1e5df532c911ab2039fe7ec24e90dc"
+        },
+        "runs/initial/tworoom/waypoint_240.npz": {
+          "bytes": 31883,
+          "sha256": "bad380aea6a8ec538349969ecc0fafcb81bc6a9978ce4360b4f5ad5906f055a4"
+        },
+        "runs/initial/tworoom/waypoint_241.json": {
+          "bytes": 106027,
+          "sha256": "b52e33b63216573b2d4b05f42bd8286bf0ca742b645a29e0425cd7a92ec1f3d1"
+        },
+        "runs/initial/tworoom/waypoint_241.npz": {
+          "bytes": 28079,
+          "sha256": "13b30974e8054964b7a9a536995dbae63b6d5d818f6e3e8bf8cb2c3c1ae0a29e"
+        },
+        "runs/initial/tworoom/waypoint_242.json": {
+          "bytes": 105745,
+          "sha256": "3a0db3e557c9aca0236bf2e6f5a05c7534bac496f2d692ad461c588bfd199599"
+        },
+        "runs/initial/tworoom/waypoint_242.npz": {
+          "bytes": 15231,
+          "sha256": "2ab59a719a854e486e65267c08246f1fe76587f9128da750852895310f75b0a9"
+        },
+        "runs/initial/tworoom/waypoint_243.json": {
+          "bytes": 275475,
+          "sha256": "e790bff4511e8722a9f65d90bc37cb29bca24c4f7b1bdce46831e41beefead75"
+        },
+        "runs/initial/tworoom/waypoint_243.npz": {
+          "bytes": 42104,
+          "sha256": "a51ff8f68cc9d9568488e83030d46e57c1277f1a398bc7263f78434f3344a60a"
+        },
+        "runs/initial/tworoom/waypoint_244.json": {
+          "bytes": 193354,
+          "sha256": "28e9559772195a616bc35109c445cebe045df541c7b826e01faa1d8d33ef1603"
+        },
+        "runs/initial/tworoom/waypoint_244.npz": {
+          "bytes": 24954,
+          "sha256": "6d636bf173c1c70169e43b074c1e5ab94b1a2d3cc4ae19f02e719b01f1954fb4"
+        },
+        "runs/initial/tworoom/waypoint_249.json": {
+          "bytes": 368266,
+          "sha256": "545b56aae959e08548aef89e42602d75fe0028141eca026f4ab14c97aa42a33b"
+        },
+        "runs/initial/tworoom/waypoint_249.npz": {
+          "bytes": 109508,
+          "sha256": "64a3b141a03bd991baaffbfebe6489f09031ac79fb125c7d4aff83ee6cbc54aa"
+        },
+        "runs/initial/tworoom/waypoint_250.json": {
+          "bytes": 105410,
+          "sha256": "ae451eb519101257ed773a159b3300ba6df6dfa769eec42b304d6dcf782d468b"
+        },
+        "runs/initial/tworoom/waypoint_250.npz": {
+          "bytes": 19804,
+          "sha256": "199ee67a6507589fd2f108cdaaecec0719fe4e11659190f1358b88f9bec8d1af"
+        },
+        "runs/initial/tworoom/waypoint_251.json": {
+          "bytes": 280632,
+          "sha256": "2c5c8dc27e8da5dd901aa3badcfa18d24f1c6063648d479d73f535c392413e8c"
+        },
+        "runs/initial/tworoom/waypoint_251.npz": {
+          "bytes": 36297,
+          "sha256": "23b75435e2a593e623b5be4b29da240d0ff10878721fd47946bdefa36126cac8"
+        },
+        "runs/initial/tworoom/waypoint_255.json": {
+          "bytes": 192455,
+          "sha256": "15861561a9361274fa5c6ac50fe1b1136edae54833e3e3d4eaf6c7b10ac72ad3"
+        },
+        "runs/initial/tworoom/waypoint_255.npz": {
+          "bytes": 32526,
+          "sha256": "e28a6ea98f46ba57f29cd1382d90a5b0191d87bbff5118dd0f19572eea73a5a0"
+        },
+        "runs/interpolation/cube/waypoint_000.json": {
+          "bytes": 38723,
+          "sha256": "f0ccc9df3acabb755afa174074429ba11503c4018c25696c8efd8b69b3babc69"
+        },
+        "runs/interpolation/cube/waypoint_000.npz": {
+          "bytes": 121895,
+          "sha256": "01d44990024b118a24fd78df8260f845ca8d37c578aefdca480dab04ec2d7e77"
+        },
+        "runs/interpolation/cube/waypoint_040.json": {
+          "bytes": 38744,
+          "sha256": "cc638154c86ae27205548baf35f9f13bc56690e03dd61b24d023c4f779b45bf5"
+        },
+        "runs/interpolation/cube/waypoint_040.npz": {
+          "bytes": 111786,
+          "sha256": "b4cad978a080417ef794ea9bccabdaf2b9ca5df398fabc3a251b285913a3ea6c"
+        },
+        "runs/interpolation/tworoom/keepout_003.json": {
+          "bytes": 28878,
+          "sha256": "4425f2f40a925ab03d9d8bf572b258ea15d4e7557a5296e7b57baaccc7421109"
+        },
+        "runs/interpolation/tworoom/keepout_003.npz": {
+          "bytes": 38876,
+          "sha256": "0662d392ae7b85efebee50e391104cb75512b526c63e48cc1554faf51e7829f5"
+        },
+        "runs/interpolation/tworoom/keepout_127.json": {
+          "bytes": 29153,
+          "sha256": "d85731a1cb73121bd87f4b32df87cfe33c5ea861e6138488fade30610da531a6"
+        },
+        "runs/interpolation/tworoom/keepout_127.npz": {
+          "bytes": 33932,
+          "sha256": "0d61c2cc31635e57e7366c5a6820a998502c646cfcbe06ae642ac936086d0023"
+        },
+        "runs/interpolation/tworoom/waypoint_015.json": {
+          "bytes": 29020,
+          "sha256": "0e63b5867d911548728a79946892811564c231370fcf7233d8411c04242eda3b"
+        },
+        "runs/interpolation/tworoom/waypoint_015.npz": {
+          "bytes": 46458,
+          "sha256": "8112b021f45b90119dbfd75821d22511abc363e72ad50838aade2f99d86d6614"
+        },
+        "runs/interpolation/tworoom/waypoint_251.json": {
+          "bytes": 29153,
+          "sha256": "e046809772a5319e8d1de923b91dca58ae13836a9b021f46fe14313033909d38"
+        },
+        "runs/interpolation/tworoom/waypoint_251.npz": {
+          "bytes": 44825,
+          "sha256": "7b4b06ec6910f5535835bb2fa77575750b87f175e8bb7317d43d48871692cd27"
+        },
+        "runs/reference/tworoom/keepout.json": {
+          "bytes": 86308,
+          "sha256": "380610876c434e32ae135a46a3bcb7258c9e4e5f98d30f4d9cf7bedc45ed70ec"
+        },
+        "runs/reference/tworoom/waypoint.json": {
+          "bytes": 86206,
+          "sha256": "579fd7409c0669eb579c3c4063ceb3eb17052c4c302b80a7bae5cf26693fda08"
+        }
+      }
+    },
+    {
+      "name": "deterministic-seed44.pt",
+      "group": "checkpoints",
+      "path": "inputs/deterministic-seed44.pt",
+      "bytes": 24760835,
+      "sha256": "abfeab48e4b97902b36efeae7d20ecdb5b002980efd2e219045b51ed104ae2bc"
+    },
+    {
+      "name": "deterministic-seed45.pt",
+      "group": "checkpoints",
+      "path": "inputs/deterministic-seed45.pt",
+      "bytes": 24760835,
+      "sha256": "9eacd0cdb7e8a551e1cb12cad7dfa60efe76dace1bf7d829de1c59f54d187835"
+    },
+    {
+      "name": "deterministic-seed46.pt",
+      "group": "checkpoints",
+      "path": "inputs/deterministic-seed46.pt",
+      "bytes": 24760835,
+      "sha256": "a0c31cfcf569b9a7d11f393966416dd1531090a44c0bfc03e40ddd888cfd3ad2"
+    }
+  ]
+}
